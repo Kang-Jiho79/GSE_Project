@@ -4,7 +4,11 @@
 
 ```
 SimpleGame/
-├─ SimpleGame.cpp          GLFW 진입점(창·컨텍스트·vsync), 입력 처리(GLFW 키 코드를 글자/특수 키로 바꿔 기존 핸들러에 전달 — `TypedKey`), 메인 루프(PollEvents → Idle(Update → Render) → SwapBuffers)
+├─ SimpleGame.cpp          GLFW 진입점: 창·컨텍스트·vsync, 화면 크기 맞춤, 콜백 등록, 메인 루프(PollEvents → Idle → SwapBuffers)
+├─ GameState.h/.cpp        파일들이 함께 쓰는 전역(창 크기, 렌더러, `g_Scene`, 화면들, 키 눌림 상태)을 한 곳에서 정의하고 `extern`으로 공유, 여러 파일이 부르는 함수의 프로토타입
+├─ GameFlow.cpp            화면 열고 닫기(`IsOverlayOpen`/`CloseOverlays`/월드맵·게시판), 저장·자동 저장, 새 게임·이어하기, 타이틀·엔딩 진행
+├─ GameInput.cpp           키·마우스 처리: 화면이 열렸을 때(`OverlayKey`)와 아닐 때, GLFW 키 코드를 글자/특수 키로 바꿔 기존 핸들러에 전달(`TypedKey`/`OnKey`)
+├─ GameFrame.cpp           한 프레임: 월드·화면 그리기(`RenderScene`), 입력 모아 업데이트(`Idle`)
 ├─ 엔진/렌더링
 │  ├─ Renderer             인스턴싱 배치 렌더러 (프레임당 드로우콜 4~6회), 쿼드마다 빛남·캐릭터 표시
 │  ├─ PostProcess          화면 밖 버퍼 → 블룸(빛 표시된 픽셀만) → 캐릭터 외곽선·림라이트 → 색보정

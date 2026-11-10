@@ -251,6 +251,7 @@
     <ClInclude Include="QuestBoard.h" />
     <ClInclude Include="QuestLog.h" />
     <ClInclude Include="Models.h" />
+    <ClInclude Include="GameState.h" />
     <ClInclude Include="Traces.h" />
     <ClInclude Include="TracesActor.h" />
     <ClInclude Include="JsonWriter.h" />
@@ -349,6 +350,10 @@
     <ClCompile Include="QuestBoard.cpp" />
     <ClCompile Include="QuestLog.cpp" />
     <ClCompile Include="Models.cpp" />
+    <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="GameFlow.cpp" />
+    <ClCompile Include="GameInput.cpp" />
+    <ClCompile Include="GameFrame.cpp" />
     <ClCompile Include="Traces.cpp" />
     <ClCompile Include="TracesActor.cpp" />
     <ClCompile Include="JsonWriter.cpp" />

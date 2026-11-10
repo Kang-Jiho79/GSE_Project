@@ -6,7 +6,7 @@
 ## 프로젝트 요약
 - 장르: 2.5D 액션 RPG, 쿼터뷰, PC
 - 그래픽: OpenGL 자체 엔진 (GLFW 3.4 기반 — 정적 링크, `SimpleGame/Dependencies/GLFW/`에 헤더·x86/x64 lib·라이선스, 아이소 64×32 타일, 직교 투영, 1픽셀 = 1픽셀)
-- 창 크기: 1600×900 (화면이 작으면 비율을 지켜 화면의 90% 안으로 줄임, `SimpleGame.cpp`). 지역별 안개·빛 거리는 창 높이 640 기준으로 정해져 있고 창 높이에 비례해 늘어남
+- 창 크기: 1600×900 (화면이 작으면 비율을 지켜 화면의 90% 안으로 줄임, `SimpleGame.cpp` main). 지역별 안개·빛 거리는 창 높이 640 기준으로 정해져 있고 창 높이에 비례해 늘어남
 - 창 제목(프로토타입): "The Darkest Light - Prototype"
 - 이 프로젝트는 **이미 구현된 기존 프로젝트**이며, GDD.md 설계를 이 위에 단계적으로 반영한다
 - 기준: 브랜치 `iss01_Actor_SceneGraph_Renderer`, GDD v1.0 + 변경 요청서 v1.1 (`Docs/CHANGES.md`, 단계별 반영 중)
@@ -18,7 +18,7 @@
 
 ## 코드 지도
 - 전체 파일별 역할: **`Docs/CodeMap.md`** (파일을 찾을 때 `grep`). 아래는 층별 요약
-- 진입·입력·화면: `SimpleGame.cpp`, `InputMap.h`, `*Screen`/`Panel`/`DialogueBox`/`Hud`
+- 진입·입력·화면: `SimpleGame.cpp`(창·`main`) / `GameState`(공유 전역) / `GameFlow`(화면 열고 닫기·저장·새 게임) / `GameInput`(키·마우스) / `GameFrame`(한 프레임), `InputMap.h`, `*Screen`/`Panel`/`DialogueBox`/`Hud`
 - 엔진: `Renderer`, `DrawList`(깊이 정렬 큐), `PostProcess`, `Models`(OBJ 로더), `Shader`, `TextRenderer`, `Profiler`, `Monitor`
 - 월드: `Scene`(월드 구성·지역·컷신·미니맵), `SceneGraph`/`Actor`, `WorldGrid`, `Regions`, `Settlement`, `Props`, `Traces`
 - 액터: 플레이어 `PlayerActor`, 몬스터 `MonsterActor`, 보스 `BossActor` 계열(`Bosses` 배치), 마을·건물 `*Actor`, NPC `NpcActor`/`Npcs`
