@@ -303,3 +303,137 @@ Kd 0.200 0.200 0.210
 Ka 0 0 0
 Ks 0 0 0
 d 1.0
+
+newmtl hero_cloak
+Kd 0.060 0.060 0.075
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_cloak_shade
+Kd 0.035 0.035 0.045
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_tunic
+Kd 0.080 0.080 0.095
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_trousers
+Kd 0.045 0.045 0.055
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_boot
+Kd 0.035 0.035 0.040
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_glove
+Kd 0.050 0.050 0.060
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_strap
+Kd 0.040 0.035 0.040
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_steel
+Kd 0.200 0.200 0.260
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_hood_shadow
+Kd 0.015 0.015 0.020
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_eye_gold
+Kd 1.000 0.850 0.350
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 1.000 0.850 0.350
+
+newmtl hero_eye_violet
+Kd 0.650 0.400 1.000
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.650 0.400 1.000
+
+newmtl hero_hem_dark
+Kd 0.300 0.180 0.500
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.120 0.060 0.250
+
+newmtl hero_hem_light
+Kd 0.850 0.680 0.280
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.300 0.220 0.060
+
+newmtl hero_blade_dark
+Kd 0.170 0.150 0.220
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_blade_edge
+Kd 0.600 0.350 1.000
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.500 0.250 0.900
+
+newmtl hero_scythe_blade
+Kd 0.720 0.740 0.780
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_haft
+Kd 0.300 0.220 0.150
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_metal
+Kd 0.450 0.450 0.500
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl hero_shard
+Kd 1.000 0.850 0.350
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 1.000 0.850 0.350
+
+newmtl hero_aura_dark
+Kd 0.500 0.300 0.850
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.350 0.180 0.650
+
+newmtl hero_aura_ash
+Kd 0.750 0.780 0.820
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.250 0.260 0.280

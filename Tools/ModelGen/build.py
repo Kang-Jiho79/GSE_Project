@@ -21,6 +21,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "Assets", "Models")
 
 import env_models
+import hero_parts as HP
 import materials as M
 import npc_parts as NP
 import npc_presets as PR
@@ -208,10 +209,65 @@ def preview(npc_lib, env_lib):
         print("preview", gname)
 
 
+def hero_manifest():
+    return {
+        "convention": "Y up, +Z forward, metres, origin = ground point between the feet; 1.8 m, three heads tall. "
+                      "R = the +X side (the weapon hand, the gold eye, the light half of the hem)",
+        "files": {"body": "Hero/Hero_Body.obj", "forms": "Hero/Hero_Forms.obj"},
+        "bodyParts": ["Hero_" + p for p in HP.BODY_PARTS],
+        "joints": {k: list(v) for k, v in HP.JOINTS.items()},
+        "jointNote": "swing arms/legs round their joints; the cloak pieces hang from the shoulders and swing together",
+        "forms": {f: {"weapon": "Hero_%s_Weapon" % f, "aura": "Hero_Aura_%s" % f} for f in HP.FORMS},
+        "weaponNote": "weapon origin = the grip: place it at joints.HandGrip. Light = shards + orb to orbit the hand, "
+                      "Dark = blade (blade points up), Ash = scythe (haft up, blade curls toward +Z). Auras are at the feet/chest",
+        "recolour": {
+            "hero_eye_gold": "right eye", "hero_eye_violet": "left eye",
+            "hero_hem_dark": "-X half of the hem (dark; brightens as dark leads)",
+            "hero_hem_light": "+X half of the hem (light; brightens as light leads)",
+            "hero_shard": "light form shards (glow)", "hero_aura_dark": "dark form aura", "hero_aura_ash": "ash form aura",
+        },
+        "glowMaterials": [k for k, v in M.HERO.items() if v[1]],
+    }
+
+
+def write_hero(hero_lib):
+    os.makedirs(os.path.join(OUT, "Hero"), exist_ok=True)
+    for name, objs in hero_lib.items():
+        write_obj(os.path.join(OUT, "Hero", name + ".obj"), objs,
+                  "Protagonist: %s. Objects: %s" % (name, ", ".join(o.name for o in objs)), "../Materials.mtl")
+    with open(os.path.join(OUT, "HeroParts.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(hero_manifest(), fh, ensure_ascii=False, indent=1)
+
+
+def preview_hero(hero_lib):
+    os.makedirs(os.path.join(OUT, "Preview"), exist_ok=True)
+    colors = {k: v[0] for k, v in M.HERO.items()}
+    body = hero_lib["Hero_Body"]
+    forms = {o.name: o for o in hero_lib["Hero_Forms"]}
+    cv = R.Canvas(1500, 760, (0.62, 0.64, 0.70))
+    cell = 250
+    views = [(25, 15), (205, 15)]   # front-ish, back-ish
+    for row, (yaw, pitch) in enumerate(views):
+        for i, f in enumerate(HP.FORMS):
+            wpn = forms["Hero_%s_Weapon" % f].copy_as("w", lambda fs: move(fs, HP.SH_X, .54, .02))
+            objs = body + [wpn, forms["Hero_Aura_%s" % f]]
+            R.draw_objs(cv, objs, colors, i * cell + cell // 2 + (0 if row == 0 else 750), 700, 190, yaw, pitch)
+    R.write_png(os.path.join(OUT, "Preview", "Hero.png"), cv.w, cv.h, cv.pix)
+    print("preview Hero.png")
+
+
 def main():
     check_unique(PR.PRESETS)
     npc_lib = NP.build_all()
     env_lib = env_models.build_all()
+    hero_lib = HP.build_all()
+    clash = {o.name for v in hero_lib.values() for o in v} & {o.name for v in list(npc_lib.values()) + list(env_lib.values()) for o in v}
+    if clash:
+        raise SystemExit("hero mesh names clash: %s" % sorted(clash))
+    write_hero(hero_lib)
+    print("Hero meshes: %d (%d tris)" % (sum(len(v) for v in hero_lib.values()), sum(o.tris() for v in hero_lib.values() for o in v)))
+    if "--no-preview" not in sys.argv:
+        preview_hero(hero_lib)
     # every mesh a preset names must exist
     have = {o.name for objs in npc_lib.values() for o in objs}
     for p in PR.PRESETS:

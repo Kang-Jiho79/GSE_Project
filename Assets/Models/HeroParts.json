@@ -1,0 +1,111 @@
+{
+ "convention": "Y up, +Z forward, metres, origin = ground point between the feet; 1.8 m, three heads tall. R = the +X side (the weapon hand, the gold eye, the light half of the hem)",
+ "files": {
+  "body": "Hero/Hero_Body.obj",
+  "forms": "Hero/Hero_Forms.obj"
+ },
+ "bodyParts": [
+  "Hero_Hood",
+  "Hero_Scarf",
+  "Hero_Torso",
+  "Hero_Cloak",
+  "Hero_CloakHemDark",
+  "Hero_CloakHemLight",
+  "Hero_ArmL",
+  "Hero_ArmR",
+  "Hero_LegL",
+  "Hero_LegR"
+ ],
+ "joints": {
+  "Hood": [
+   0.0,
+   1.14,
+   0.0
+  ],
+  "Scarf": [
+   0.0,
+   1.12,
+   -0.05
+  ],
+  "Torso": [
+   0.0,
+   0.6,
+   0.0
+  ],
+  "Cloak": [
+   0.0,
+   1.12,
+   -0.12
+  ],
+  "CloakHemDark": [
+   0.0,
+   1.12,
+   -0.12
+  ],
+  "CloakHemLight": [
+   0.0,
+   1.12,
+   -0.12
+  ],
+  "ArmR": [
+   0.26,
+   1.1,
+   0.0
+  ],
+  "ArmL": [
+   -0.26,
+   1.1,
+   0.0
+  ],
+  "LegR": [
+   0.1,
+   0.62,
+   0.0
+  ],
+  "LegL": [
+   -0.1,
+   0.62,
+   0.0
+  ],
+  "HandGrip": [
+   0.26,
+   0.54,
+   0.02
+  ]
+ },
+ "jointNote": "swing arms/legs round their joints; the cloak pieces hang from the shoulders and swing together",
+ "forms": {
+  "Light": {
+   "weapon": "Hero_Light_Weapon",
+   "aura": "Hero_Aura_Light"
+  },
+  "Dark": {
+   "weapon": "Hero_Dark_Weapon",
+   "aura": "Hero_Aura_Dark"
+  },
+  "Ash": {
+   "weapon": "Hero_Ash_Weapon",
+   "aura": "Hero_Aura_Ash"
+  }
+ },
+ "weaponNote": "weapon origin = the grip: place it at joints.HandGrip. Light = shards + orb to orbit the hand, Dark = blade (blade points up), Ash = scythe (haft up, blade curls toward +Z). Auras are at the feet/chest",
+ "recolour": {
+  "hero_eye_gold": "right eye",
+  "hero_eye_violet": "left eye",
+  "hero_hem_dark": "-X half of the hem (dark; brightens as dark leads)",
+  "hero_hem_light": "+X half of the hem (light; brightens as light leads)",
+  "hero_shard": "light form shards (glow)",
+  "hero_aura_dark": "dark form aura",
+  "hero_aura_ash": "ash form aura"
+ },
+ "glowMaterials": [
+  "hero_eye_gold",
+  "hero_eye_violet",
+  "hero_hem_dark",
+  "hero_hem_light",
+  "hero_blade_edge",
+  "hero_shard",
+  "hero_aura_dark",
+  "hero_aura_ash"
+ ]
+}

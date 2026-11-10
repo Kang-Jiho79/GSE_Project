@@ -73,10 +73,31 @@ ENV = {
 }
 
 
+# The protagonist (colours follow Palette.h: kCloak, kTunic, ...). The hem
+# halves and eyes are meant to be recoloured by the game (balance, form).
+HERO = {
+    "hero_cloak": ((0.060, 0.060, 0.075), None), "hero_cloak_shade": ((0.035, 0.035, 0.045), None),
+    "hero_tunic": ((0.080, 0.080, 0.095), None), "hero_trousers": ((0.045, 0.045, 0.055), None),
+    "hero_boot": ((0.035, 0.035, 0.040), None), "hero_glove": ((0.050, 0.050, 0.060), None),
+    "hero_strap": ((0.040, 0.035, 0.040), None), "hero_steel": ((0.20, 0.20, 0.26), None),
+    "hero_hood_shadow": ((0.015, 0.015, 0.020), None),
+    "hero_eye_gold": ((1.00, 0.85, 0.35), (1.00, 0.85, 0.35)),
+    "hero_eye_violet": ((0.65, 0.40, 1.00), (0.65, 0.40, 1.00)),
+    "hero_hem_dark": ((0.30, 0.18, 0.50), (0.12, 0.06, 0.25)),
+    "hero_hem_light": ((0.85, 0.68, 0.28), (0.30, 0.22, 0.06)),
+    "hero_blade_dark": ((0.17, 0.15, 0.22), None), "hero_blade_edge": ((0.60, 0.35, 1.00), (0.50, 0.25, 0.90)),
+    "hero_scythe_blade": ((0.72, 0.74, 0.78), None), "hero_haft": ((0.30, 0.22, 0.15), None),
+    "hero_metal": ((0.45, 0.45, 0.50), None),
+    "hero_shard": ((1.00, 0.85, 0.35), (1.00, 0.85, 0.35)),
+    "hero_aura_dark": ((0.50, 0.30, 0.85), (0.35, 0.18, 0.65)),
+    "hero_aura_ash": ((0.75, 0.78, 0.82), (0.25, 0.26, 0.28)),
+}
+
+
 def write_mtl(path):
     lines = ["# The Darkest Light - material slots (neutral defaults).",
              "# npc_* slots are recoloured per NPC by the game (see NpcParts.json)."]
-    for name, (kd, ke) in list(NPC_SLOTS.items()) + list(ENV.items()):
+    for name, (kd, ke) in list(NPC_SLOTS.items()) + list(ENV.items()) + list(HERO.items()):
         lines += ["", "newmtl %s" % name, "Kd %.3f %.3f %.3f" % kd, "Ka 0 0 0", "Ks 0 0 0", "d 1.0"]
         if ke:
             lines.append("Ke %.3f %.3f %.3f" % ke)

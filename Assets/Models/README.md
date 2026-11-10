@@ -20,6 +20,9 @@
 | `NPC/NPC_Headgear.obj` | 후드, 투구, 주교관, 왕관, 모자, 머리띠 |
 | `NPC/NPC_Beard.obj` | 짧은/긴 수염 |
 | `NPC/NPC_Prop.obj` | 지팡이, 단장, 등불, 배낭, 망치 |
+| `Hero/Hero_Body.obj` | 주인공 몸: Hood, Torso, Cloak, CloakHemDark(-X), CloakHemLight(+X), ArmL/R, LegL/R |
+| `Hero/Hero_Forms.obj` | 폼별 무기(원점 = 손잡이)와 아우라: Light(광탄 파편+구슬) / Dark(그림자 검) / Ash(낫) |
+| `HeroParts.json` | 주인공 파츠 목록, 관절, 폼별 무기·아우라 이름, 다시 칠할 재질 |
 | `Env/*.obj` | 나무·바위·폐허·집·신전·제단·수도·알현실·마을 소품·볼거리·보스 자리 |
 | `NpcParts.json` | 슬롯 목록(인덱스 순서), 메시 이름 규칙, 관절 위치, 팔레트·피부·머리색 |
 | `NpcPresets.json` / `.md` | **NPC별 파츠 인덱스** (게임이 읽을 정보) |
