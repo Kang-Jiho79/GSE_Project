@@ -3,6 +3,9 @@
 #include "DrawList.h"
 #include "WorldGrid.h"
 #include "Props.h"
+#include "Models.h"
+#include "Regions.h"
+#include "Tuning.h"
 #include <algorithm>
 #include <cmath>
 
@@ -29,6 +32,64 @@ namespace
 	{
 		outX = -tiles * WorldGrid::kTileWidth / 2.f;
 		outY = -tiles * WorldGrid::kTileHeight / 2.f;
+	}
+
+	// The models standing in for what is drawn by hand below, looked up once.
+	// -1 where a model is missing: that thing is drawn the old way.
+	struct PropMeshes
+	{
+		bool looked = false;
+		int deadTrees[3] = { -1, -1, -1 };
+		int lightTree = -1;
+		int darkTree = -1;
+		int bigBoulders[2] = { -1, -1 };
+		int smallBoulders[2] = { -1, -1 };
+	};
+
+	const PropMeshes& Meshes()
+	{
+		static PropMeshes meshes;
+		if (!meshes.looked)
+		{
+			meshes.looked = true;
+			meshes.deadTrees[0] = Models::Find("Env_Trees_Dead_A");
+			meshes.deadTrees[1] = Models::Find("Env_Trees_Dead_B");
+			meshes.deadTrees[2] = Models::Find("Env_Trees_Dead_C");
+			meshes.lightTree = Models::Find("Env_Trees_Light_A");
+			meshes.darkTree = Models::Find("Env_Trees_Dark_A");
+			meshes.bigBoulders[0] = Models::Find("Env_Rocks_Boulder_M_A");
+			meshes.bigBoulders[1] = Models::Find("Env_Rocks_Boulder_M_B");
+			meshes.smallBoulders[0] = Models::Find("Env_Rocks_Boulder_S_A");
+			meshes.smallBoulders[1] = Models::Find("Env_Rocks_Boulder_S_B");
+		}
+		return meshes;
+	}
+
+	// Which way a prop's model is turned: a few steps round, by its variant.
+	float PropYaw(int variant)
+	{
+		return variant * 0.785398f;
+	}
+
+	// A tree's model by the land it grows in: the light's and the dark's own
+	// where they hold the land, bare and dead everywhere else.
+	int TreeMesh(int col, int row, int variant)
+	{
+		const PropMeshes& meshes = Meshes();
+		int zone = WorldGrid::ZoneAt(col, row);
+		if (zone >= 0 && zone < Regions::Count)
+		{
+			Regions::Style style = Regions::Get(zone).style;
+			if (style == Regions::Style::Light && meshes.lightTree >= 0 && variant % 2 == 0)
+			{
+				return meshes.lightTree;
+			}
+			if (style == Regions::Style::Dark && meshes.darkTree >= 0 && variant % 2 == 0)
+			{
+				return meshes.darkTree;
+			}
+		}
+		return meshes.deadTrees[variant % 3];
 	}
 }
 
@@ -74,7 +135,19 @@ void PropsActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			{
 			case Props::Kind::Tree:
 			{
-				DrawTree(out, depth, x, groundY, variant, kWood + shadeGrain);
+				int mesh = TreeMesh(col, row, variant);
+				if (mesh >= 0)
+				{
+					// Its shadow laid with the ground, under the model.
+					out.SetGround(true);
+					out.AddShadow(depth, x, groundY, 30.f, 15.f);
+					out.SetGround(false);
+					out.AddMesh(mesh, worldX, worldY, x, groundY, PropYaw(variant), Tuning::Model::kTreeScale);
+				}
+				else
+				{
+					DrawTree(out, depth, x, groundY, variant, kWood + shadeGrain);
+				}
 				break;
 			}
 			case Props::Kind::Wall:
@@ -99,7 +172,22 @@ void PropsActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			}
 			case Props::Kind::Boulder:
 			{
-				DrawBoulder(out, depth, x, groundY, variant, shade);
+				// The big ones - those that stand in the way - and the small.
+				const PropMeshes& meshes = Meshes();
+				bool big = (variant % 2) == 0;
+				int mesh = big ? meshes.bigBoulders[(variant / 2) % 2] : meshes.smallBoulders[(variant / 2) % 2];
+				if (mesh >= 0)
+				{
+					out.SetGround(true);
+					out.AddShadow(depth, x, groundY, big ? 34.f : 22.f, big ? 17.f : 11.f);
+					out.SetGround(false);
+					out.AddMesh(mesh, worldX, worldY, x, groundY, PropYaw(variant),
+						big ? Tuning::Model::kBigBoulderScale : Tuning::Model::kSmallBoulderScale);
+				}
+				else
+				{
+					DrawBoulder(out, depth, x, groundY, variant, shade);
+				}
 				break;
 			}
 			default:

@@ -1,6 +1,9 @@
 #include "stdafx.h"
 #include "Renderer.h"
+#include "Models.h"
+#include "Tuning.h"
 #include <cstddef>
+#include <iostream>
 
 namespace
 {
@@ -18,6 +21,8 @@ Renderer::~Renderer()
 {
 	glDeleteVertexArrays(1, &m_VAO);
 	glDeleteBuffers(1, &m_VBOInstances);
+	glDeleteVertexArrays(1, &m_MeshVAO);
+	glDeleteBuffers(1, &m_MeshInstances);
 }
 
 void Renderer::Initialize(int windowSizeX, int windowSizeY)
@@ -38,6 +43,67 @@ void Renderer::Initialize(int windowSizeX, int windowSizeY)
 		m_Pending.reserve(kPendingReserve);
 		m_Initialized = true;
 	}
+
+	InitializeMeshes();
+}
+
+void Renderer::InitializeMeshes()
+{
+	// Only once the models are in: without them nothing asks for meshes.
+	if (!Models::IsLoaded())
+	{
+		return;
+	}
+	if (!m_MeshShader.Load("./Shaders/Mesh.vs", "./Shaders/Mesh.fs"))
+	{
+		std::cout << "Mesh shader failed to load - drawing the world the old way\n";
+		// So that nothing asks for a mesh it would never see.
+		Models::Unload();
+		return;
+	}
+
+	glGenVertexArrays(1, &m_MeshVAO);
+	glBindVertexArray(m_MeshVAO);
+
+	const GLsizei stride = sizeof(float) * Models::kVertexFloats;
+	glBindBuffer(GL_ARRAY_BUFFER, Models::VertexBuffer());
+	const char* vertexAttribs[4] = { "a_Position", "a_Normal", "a_Color", "a_Glow" };
+	const int vertexSizes[4] = { 3, 3, 3, 1 };
+	const int vertexOffsets[4] = { 0, 3, 6, 9 };
+	for (int i = 0; i < 4; i++)
+	{
+		GLint location = m_MeshShader.GetAttribLocation(vertexAttribs[i]);
+		if (location < 0)
+		{
+			continue;
+		}
+		glEnableVertexAttribArray(location);
+		glVertexAttribPointer(location, vertexSizes[i], GL_FLOAT, GL_FALSE, stride,
+			(const void*)(sizeof(float) * vertexOffsets[i]));
+	}
+
+	glGenBuffers(1, &m_MeshInstances);
+	glBindBuffer(GL_ARRAY_BUFFER, m_MeshInstances);
+	const char* instanceAttribs[4] = { "i_Base", "i_Look", "i_Tint", "i_Extra" };
+	for (int i = 0; i < 4; i++)
+	{
+		GLint location = m_MeshShader.GetAttribLocation(instanceAttribs[i]);
+		if (location < 0)
+		{
+			continue;
+		}
+		glEnableVertexAttribArray(location);
+		glVertexAttribPointer(location, 4, GL_FLOAT, GL_FALSE, sizeof(MeshInstance),
+			(const void*)(sizeof(float) * 4 * i));
+		glVertexAttribDivisor(location, 1);
+	}
+	glBindVertexArray(0);
+
+	m_UniformScale = m_MeshShader.GetUniformLocation("u_Scale");
+	m_UniformTilesPerMetre = m_MeshShader.GetUniformLocation("u_TilesPerMetre");
+	m_UniformPixelsPerMetreUp = m_MeshShader.GetUniformLocation("u_PixelsPerMetreUp");
+	m_UniformFogColor = m_MeshShader.GetUniformLocation("u_FogColor");
+	m_MeshesReady = true;
 }
 
 bool Renderer::IsInitialized()
@@ -64,6 +130,7 @@ void Renderer::CacheShaderLocations()
 	m_AttribCornerHi = m_Shader.GetAttribLocation("a_CornerHi");
 	m_AttribColor = m_Shader.GetAttribLocation("a_Color");
 	m_AttribMaterial = m_Shader.GetAttribLocation("a_Material");
+	m_AttribDepth = m_Shader.GetAttribLocation("a_Depth");
 }
 
 void Renderer::CreateVertexArray()
@@ -101,6 +168,14 @@ void Renderer::CreateVertexArray()
 	glVertexAttribPointer(m_AttribMaterial, 2, GL_FLOAT, GL_FALSE, sizeof(Instance),
 		(const void*)offsetof(Instance, material));
 	glVertexAttribDivisor(m_AttribMaterial, 1);
+
+	if (m_AttribDepth >= 0)
+	{
+		glEnableVertexAttribArray(m_AttribDepth);
+		glVertexAttribPointer(m_AttribDepth, 1, GL_FLOAT, GL_FALSE, sizeof(Instance),
+			(const void*)offsetof(Instance, depth));
+		glVertexAttribDivisor(m_AttribDepth, 1);
+	}
 
 	glBindVertexArray(0);
 }
@@ -175,6 +250,7 @@ void Renderer::QueueCorners(const float corners[8], float r, float g, float b, f
 	instance.color[3] = a;
 	instance.material[0] = m_Glow;
 	instance.material[1] = m_Figure;
+	instance.depth = m_Depth;
 
 	m_Pending.push_back(instance);
 	m_QuadCount++;
@@ -200,6 +276,93 @@ void Renderer::Flush()
 
 	glBindVertexArray(0);
 	m_Pending.clear();
+}
+
+void Renderer::SetQuadDepth(float depth)
+{
+	m_Depth = depth;
+}
+
+void Renderer::SetDepthMode(DepthMode mode)
+{
+	if (mode == m_DepthMode)
+	{
+		return;
+	}
+	Flush();
+	m_DepthMode = mode;
+	switch (mode)
+	{
+	case DepthMode::Solid:
+	{
+		glEnable(GL_DEPTH_TEST);
+		glDepthFunc(GL_LEQUAL);
+		glDepthMask(GL_TRUE);
+		break;
+	}
+	default:
+	{
+		glDisable(GL_DEPTH_TEST);
+		glDepthMask(GL_FALSE);
+		break;
+	}
+	}
+}
+
+void Renderer::SetFogColor(float r, float g, float b)
+{
+	m_FogColor[0] = r;
+	m_FogColor[1] = g;
+	m_FogColor[2] = b;
+}
+
+void Renderer::QueueMesh(int mesh, const MeshInstance& instance)
+{
+	if (!m_MeshesReady || mesh < 0)
+	{
+		return;
+	}
+	if (mesh >= (int)m_MeshQueues.size())
+	{
+		m_MeshQueues.resize(mesh + 1);
+	}
+	std::vector<MeshInstance>& queue = m_MeshQueues[mesh];
+	if (queue.empty())
+	{
+		m_MeshesQueued.push_back(mesh);
+	}
+	queue.push_back(instance);
+}
+
+void Renderer::FlushMeshes()
+{
+	if (m_MeshesQueued.empty())
+	{
+		return;
+	}
+	Flush();
+
+	m_MeshShader.Use();
+	glUniform2f(m_UniformScale, 2.f * m_Zoom / m_WindowSizeX, 2.f * m_Zoom / m_WindowSizeY);
+	glUniform1f(m_UniformTilesPerMetre, 1.f / Tuning::Model::kMetresPerTile);
+	glUniform1f(m_UniformPixelsPerMetreUp, Tuning::Model::kPixelsPerMetreUp);
+	glUniform3f(m_UniformFogColor, m_FogColor[0], m_FogColor[1], m_FogColor[2]);
+	glBindVertexArray(m_MeshVAO);
+	glBindBuffer(GL_ARRAY_BUFFER, m_MeshInstances);
+
+	// One instanced call for every mesh that has anything queued.
+	for (size_t i = 0; i < m_MeshesQueued.size(); i++)
+	{
+		int mesh = m_MeshesQueued[i];
+		std::vector<MeshInstance>& queue = m_MeshQueues[mesh];
+		glBufferData(GL_ARRAY_BUFFER, queue.size() * sizeof(MeshInstance), queue.data(), GL_STREAM_DRAW);
+		glDrawArraysInstanced(GL_TRIANGLES, Models::First(mesh), Models::Count(mesh), (GLsizei)queue.size());
+		m_DrawCallCount++;
+		m_QuadCount += (unsigned int)queue.size();
+		queue.clear();
+	}
+	m_MeshesQueued.clear();
+	glBindVertexArray(0);
 }
 
 void Renderer::SetClip(float left, float bottom, float width, float height)

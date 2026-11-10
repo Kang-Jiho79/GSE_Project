@@ -3,12 +3,14 @@
 #include "Renderer.h"
 #include "WorldGrid.h"
 #include "Palette.h"
+#include "Models.h"
 #include <algorithm>
 #include <cmath>
 
 void DrawList::Clear()
 {
 	m_Quads.clear();
+	m_Meshes.clear();
 	ResetMaterial();
 }
 
@@ -64,9 +66,20 @@ void DrawList::Sort()
 
 void DrawList::Submit(Renderer* renderer)
 {
+	// The flat ground first, under everything and leaving no depth; then the
+	// models, writing theirs; then everything standing, tested against them.
+	renderer->SetFogColor(m_FogR, m_FogG, m_FogB);
+	renderer->SetDepthMode(Renderer::DepthMode::Ground);
+	bool standing = false;
 	for (size_t i = 0; i < m_Quads.size(); i++)
 	{
 		const Quad& quad = m_Quads[i];
+		if (!quad.ground && !standing)
+		{
+			standing = true;
+			SubmitMeshes(renderer);
+		}
+		renderer->SetQuadDepth(quad.depth);
 		renderer->SetGlow(quad.glow);
 		renderer->SetFigure(quad.figure);
 		if (quad.useCorners)
@@ -80,8 +93,56 @@ void DrawList::Submit(Renderer* renderer)
 		}
 	}
 
+	if (!standing)
+	{
+		SubmitMeshes(renderer);
+	}
+
 	renderer->SetGlow(0.f);
 	renderer->SetFigure(false);
+	renderer->SetQuadDepth(0.f);
+	renderer->SetDepthMode(Renderer::DepthMode::Off);
+}
+
+void DrawList::SubmitMeshes(Renderer* renderer)
+{
+	renderer->SetDepthMode(Renderer::DepthMode::Solid);
+	for (size_t i = 0; i < m_Meshes.size(); i++)
+	{
+		renderer->QueueMesh(m_Meshes[i].mesh, m_Meshes[i].instance);
+	}
+	renderer->FlushMeshes();
+}
+
+void DrawList::AddMesh(int mesh, float worldX, float worldY, float screenX, float screenY, float yaw, float scale,
+	float glow, const Palette::Color* tint)
+{
+	if (mesh < 0)
+	{
+		return;
+	}
+	float col, row;
+	WorldGrid::InverseIso(worldX, worldY, col, row);
+
+	Mesh entry;
+	entry.mesh = mesh;
+	Renderer::MeshInstance& instance = entry.instance;
+	instance.x = screenX;
+	instance.y = screenY;
+	instance.depth = col + row;
+	instance.yaw = yaw;
+	instance.scale = scale;
+	WeatherAt(screenX, screenY, instance.shade, instance.fog);
+	instance.flash = m_Flash;
+	instance.tintR = (tint != nullptr) ? tint->r : 1.f;
+	instance.tintG = (tint != nullptr) ? tint->g : 1.f;
+	instance.tintB = (tint != nullptr) ? tint->b : 1.f;
+	instance.glow = glow;
+	instance.figure = m_Figure ? 1.f : 0.f;
+	instance.unused0 = 0.f;
+	instance.unused1 = 0.f;
+	instance.unused2 = 0.f;
+	m_Meshes.push_back(entry);
 }
 
 size_t DrawList::Count() const
@@ -102,6 +163,20 @@ void DrawList::SetAtmosphere(float lightRadius, float fogStart, float fogEnd,
 
 void DrawList::Weather(float x, float y, float& r, float& g, float& b) const
 {
+	float shade, fog;
+	WeatherAt(x, y, shade, fog);
+	r *= shade;
+	g *= shade;
+	b *= shade;
+	r += (m_FogR - r) * fog;
+	g += (m_FogG - g) * fog;
+	b += (m_FogB - b) * fog;
+}
+
+void DrawList::WeatherAt(float x, float y, float& shade, float& fog) const
+{
+	shade = 1.f;
+	fog = 0.f;
 	if (m_FogEnd <= m_FogStart)
 	{
 		return;
@@ -117,14 +192,11 @@ void DrawList::Weather(float x, float y, float& r, float& g, float& b) const
 	// toward the fog rather than staying evenly lit to the horizon.
 	if (distance > m_LightRadius)
 	{
-		float shade = 1.f - (distance - m_LightRadius) / (m_FogEnd - m_LightRadius) * 0.45f;
+		shade = 1.f - (distance - m_LightRadius) / (m_FogEnd - m_LightRadius) * 0.45f;
 		if (shade < 0.55f)
 		{
 			shade = 0.55f;
 		}
-		r *= shade;
-		g *= shade;
-		b *= shade;
 	}
 
 	if (distance <= m_FogStart)
@@ -132,15 +204,11 @@ void DrawList::Weather(float x, float y, float& r, float& g, float& b) const
 		return;
 	}
 
-	float fog = (distance - m_FogStart) / (m_FogEnd - m_FogStart);
+	fog = (distance - m_FogStart) / (m_FogEnd - m_FogStart);
 	if (fog > 1.f)
 	{
 		fog = 1.f;
 	}
-
-	r += (m_FogR - r) * fog;
-	g += (m_FogG - g) * fog;
-	b += (m_FogB - b) * fog;
 }
 
 void DrawList::ApplyFlash(float& r, float& g, float& b) const

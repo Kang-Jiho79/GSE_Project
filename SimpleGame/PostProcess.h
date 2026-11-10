@@ -65,6 +65,8 @@ private:
 	GLuint m_SceneFramebuffer = 0;
 	GLuint m_SceneColor = 0;
 	GLuint m_SceneAux = 0;
+	// Depth, shared by the world's models and shapes.
+	GLuint m_SceneDepth = 0;
 
 	// Two half-size targets the blur ping-pongs between.
 	GLuint m_BloomFramebuffer[2] = { 0, 0 };

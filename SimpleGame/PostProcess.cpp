@@ -28,6 +28,7 @@ PostProcess::~PostProcess()
 	glDeleteFramebuffers(2, m_BloomFramebuffer);
 	glDeleteTextures(1, &m_SceneColor);
 	glDeleteTextures(1, &m_SceneAux);
+	glDeleteRenderbuffers(1, &m_SceneDepth);
 	glDeleteTextures(2, m_BloomTexture);
 	glDeleteVertexArrays(1, &m_TriangleVAO);
 	glDeleteBuffers(1, &m_TriangleVBO);
@@ -122,6 +123,11 @@ bool PostProcess::CreateTargets()
 	glBindFramebuffer(GL_FRAMEBUFFER, m_SceneFramebuffer);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_SceneColor, 0);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, m_SceneAux, 0);
+	glGenRenderbuffers(1, &m_SceneDepth);
+	glBindRenderbuffer(GL_RENDERBUFFER, m_SceneDepth);
+	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, m_Width, m_Height);
+	glBindRenderbuffer(GL_RENDERBUFFER, 0);
+	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_SceneDepth);
 	const GLenum drawBuffers[2] = { GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1 };
 	glDrawBuffers(2, drawBuffers);
 	bool complete = CheckFramebuffer("scene");
@@ -170,11 +176,15 @@ void PostProcess::BindTexture(int unit, GLuint texture)
 
 void PostProcess::BeginScene(float clearR, float clearG, float clearB)
 {
+	// Depth can only be cleared while it may be written.
+	glDepthMask(GL_TRUE);
 	if (!IsEnabled())
 	{
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 		glClearColor(clearR, clearG, clearB, 1.f);
-		glClear(GL_COLOR_BUFFER_BIT);
+		glClearDepth(1.0);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		glDepthMask(GL_FALSE);
 		return;
 	}
 
@@ -185,6 +195,9 @@ void PostProcess::BeginScene(float clearR, float clearG, float clearB)
 	const float clearAux[4] = { 0.f, 0.f, 0.f, 0.f };
 	glClearBufferfv(GL_COLOR, 0, clearColor);
 	glClearBufferfv(GL_COLOR, 1, clearAux);
+	const float clearDepth = 1.f;
+	glClearBufferfv(GL_DEPTH, 0, &clearDepth);
+	glDepthMask(GL_FALSE);
 }
 
 void PostProcess::EndScene()

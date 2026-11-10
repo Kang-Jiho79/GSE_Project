@@ -288,6 +288,9 @@
     <ClInclude Include="QuestLog.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="Models.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="Traces.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -518,6 +521,9 @@
     <ClCompile Include="QuestLog.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="Models.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
     <ClCompile Include="Traces.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
@@ -647,6 +653,12 @@
       <Filter>소스 파일\Shaders</Filter>
     </None>
     <None Include="Shaders\Composite.fs">
+      <Filter>소스 파일\Shaders</Filter>
+    </None>
+    <None Include="Shaders\Mesh.vs">
+      <Filter>소스 파일\Shaders</Filter>
+    </None>
+    <None Include="Shaders\Mesh.fs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
   </ItemGroup>

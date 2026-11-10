@@ -44,6 +44,7 @@ but WITHOUT ANY WARRANTY.
 #include <string>
 #include "Regions.h"
 #include "Progress.h"
+#include "Models.h"
 
 // The window: this large where the screen has room, shrunk to fit (keeping
 // its shape) where it does not. Set once in main, before anything is made.
@@ -1269,6 +1270,8 @@ int main(int argc, char **argv)
 		std::cout << "OpenGL 3.3 not supported - instanced rendering will not work\n";
 	}
 
+	// The models first: the renderer sets up their drawing only if they are in.
+	Models::Load();
 	g_Renderer = new Renderer(WINDOW_SIZE_X, WINDOW_SIZE_Y);
 	if (!g_Renderer->IsInitialized())
 	{
@@ -1303,6 +1306,7 @@ int main(int argc, char **argv)
 	delete g_Text;
 	delete g_PostProcess;
 	delete g_Renderer;
+	Models::Unload();
 
 	glfwDestroyWindow(g_Window);
 	glfwTerminate();

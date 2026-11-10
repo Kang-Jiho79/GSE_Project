@@ -268,6 +268,23 @@ namespace Tuning
 		const int kLogEntries = 200;       // lines the log keeps
 	}
 
+	// The models (Models), made in metres, set into the tile grid.
+	namespace Model
+	{
+		// One tile is this many metres on a side - a person of 1.8 m stands
+		// about as tall as the figures drawn by hand.
+		const float kMetresPerTile = 1.25f;
+		// A metre straight up, on screen: the grid's own quarter view (a tile
+		// side of 45.25 px seen from 30 degrees above) scaled to metres.
+		const float kPixelsPerMetreUp = 31.35f;
+
+		// The field's props, a little under life size so the land does not
+		// crowd the figures.
+		const float kTreeScale = 0.7f;
+		const float kBigBoulderScale = 0.6f;
+		const float kSmallBoulderScale = 0.8f;
+	}
+
 	// Watching the game from a browser on this machine (F4).
 	namespace Monitor
 	{

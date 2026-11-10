@@ -2,7 +2,9 @@
 
 #include <vector>
 
-class Renderer;
+#include "Renderer.h"
+#include "Palette.h"
+
 
 // One light direction for the whole world. Shared so terrain walls and the
 // side faces of every box agree about which way the light comes from.
@@ -19,6 +21,11 @@ namespace SurfaceLight
 //
 // The composite shapes live here too, so no actor has to build a lit box or a
 // soft glow out of raw quads by itself.
+//
+// So do the models (Models): placed by their foot on the ground and drawn
+// after the flat ground and before everything standing, against a depth
+// buffer they share with the shapes - each hides what is behind it by its
+// place on the ground, as the shapes' sorting does.
 class DrawList
 {
 public:
@@ -109,6 +116,14 @@ public:
 		float dirCol, float dirRow, float fromTiles, float toTiles, float widthTiles,
 		float r, float g, float b, float a);
 
+	// A model (Models::Find) with its foot at a world point - screenX/Y is that
+	// point on screen, ground height included - turned by yaw radians about
+	// the up axis and scaled by scale (1 is its size in metres). Lit, fogged
+	// and flashed like any shape; a glowing material glows by glow, and
+	// SetFigure outlines it. tint multiplies its colours.
+	void AddMesh(int mesh, float worldX, float worldY, float screenX, float screenY, float yaw, float scale,
+		float glow = 1.f, const Palette::Color* tint = nullptr);
+
 	// A dark patch on the ground, so a standing thing does not look pasted on.
 	void AddShadow(float depth, float x, float baseY, float width, float height);
 
@@ -118,6 +133,10 @@ public:
 	void AddGlow(float depth, float x, float y, float radius, float r, float g, float b, float strength);
 
 private:
+	// The models, between the ground and everything standing.
+	void SubmitMeshes(Renderer* renderer);
+	// How much light falls off and how much fog there is at a screen point.
+	void WeatherAt(float x, float y, float& shade, float& fog) const;
 	// Returns the colour after light falloff and fog at that screen point.
 	void Weather(float x, float y, float& r, float& g, float& b) const;
 	void ApplyFlash(float& r, float& g, float& b) const;
@@ -150,4 +169,11 @@ private:
 
 	// Kept across frames so collecting does not reallocate every time.
 	std::vector<Quad> m_Quads;
+
+	struct Mesh
+	{
+		int mesh;
+		Renderer::MeshInstance instance;
+	};
+	std::vector<Mesh> m_Meshes;
 };

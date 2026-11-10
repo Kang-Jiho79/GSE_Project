@@ -250,6 +250,7 @@
     <ClInclude Include="Quests.h" />
     <ClInclude Include="QuestBoard.h" />
     <ClInclude Include="QuestLog.h" />
+    <ClInclude Include="Models.h" />
     <ClInclude Include="Traces.h" />
     <ClInclude Include="TracesActor.h" />
     <ClInclude Include="JsonWriter.h" />
@@ -347,6 +348,7 @@
     <ClCompile Include="Quests.cpp" />
     <ClCompile Include="QuestBoard.cpp" />
     <ClCompile Include="QuestLog.cpp" />
+    <ClCompile Include="Models.cpp" />
     <ClCompile Include="Traces.cpp" />
     <ClCompile Include="TracesActor.cpp" />
     <ClCompile Include="JsonWriter.cpp" />
@@ -378,6 +380,8 @@
     <None Include="Shaders\BloomExtract.fs" />
     <None Include="Shaders\Blur.fs" />
     <None Include="Shaders\Composite.fs" />
+    <None Include="Shaders\Mesh.vs" />
+    <None Include="Shaders\Mesh.fs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
