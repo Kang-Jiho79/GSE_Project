@@ -252,6 +252,7 @@
     <ClInclude Include="QuestLog.h" />
     <ClInclude Include="Models.h" />
     <ClInclude Include="GameState.h" />
+    <ClInclude Include="SceneInternal.h" />
     <ClInclude Include="Traces.h" />
     <ClInclude Include="TracesActor.h" />
     <ClInclude Include="JsonWriter.h" />
@@ -354,6 +355,13 @@
     <ClCompile Include="GameFlow.cpp" />
     <ClCompile Include="GameInput.cpp" />
     <ClCompile Include="GameFrame.cpp" />
+    <ClCompile Include="SceneBuild.cpp" />
+    <ClCompile Include="SceneRegions.cpp" />
+    <ClCompile Include="SceneInteract.cpp" />
+    <ClCompile Include="SceneCutscene.cpp" />
+    <ClCompile Include="SceneRender.cpp" />
+    <ClCompile Include="SceneMinimap.cpp" />
+    <ClCompile Include="SceneMonitor.cpp" />
     <ClCompile Include="Traces.cpp" />
     <ClCompile Include="TracesActor.cpp" />
     <ClCompile Include="JsonWriter.cpp" />

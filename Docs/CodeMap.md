@@ -21,7 +21,15 @@ SimpleGame/
 │  └─ Monitor, JsonWriter, MonitorPage  모니터링(F4, 기본 꺼짐): 127.0.0.1:7777의 작은 웹 서버(Winsock `ws2_32`, 스레드 없이 매 프레임 비차단), "/" = 모니터 페이지(exe 안의 HTML), "/events" = SSE로 0.5초마다 JSON 스냅숏(`Scene::WriteSnapshot` — 지금 지역, 종류·소속별 몬스터 수, NPC별 종류·양식·위치·지금 대사·대화 중·신의 영향·오류 반응, 마을별 신전·NPC·몬스터·가 봄·의뢰 수). 수치는 `Tuning::Monitor`
 ├─ 월드/씬
 │  ├─ Actor, SceneGraph    부모-자식 트리, 지연 생성/삭제, ForEach<T>
-│  ├─ Scene                월드 구성(하나로 이어진 월드 BuildWorld / 따로 불러오는 맵 BuildIsolated), 현재 지역, 지역별 몬스터·보스를 가까워지면 놓고 멀어지면 치움(Activate/Deactivate, 신전에서 쉬면 전체), 리미나·보스 자리 봉쇄, 경계에서 섞이는 분위기, 미니맵
+│  ├─ Scene*.cpp           `Scene` 클래스 하나의 구현을 8개 파일로 나눔 (공유 상수·include는 `SceneInternal.h`)
+│  │   ├─ Scene.cpp          생성자, 접근자, `CurrentAtmosphere`(경계 분위기 섞기), `MakeContext`, `Update`, `RecordPopulation`
+│  │   ├─ SceneBuild.cpp     `NewGame`/`Continue`, 도착·부활 자리, 월드 만들기(`BuildWorld`/`BuildIsolated`/`BuildSettlement`), `EnterRegion`/`SetCurrent`
+│  │   ├─ SceneRegions.cpp   가까워지면 몬스터·보스를 놓고 멀어지면 치움(`UpdatePlaces`/`Activate`/`Deactivate`/`RefillAll`), 봉쇄(`UpdateSeals`), `SpawnMonsters`
+│  │   ├─ SceneInteract.cpp  `AvailableInteraction`, 문·신전·대화·결투·이동 시작, 암전(`UpdateFade`/`FadeTimes`)
+│  │   ├─ SceneCutscene.cpp  컷신 재생, 필살기 시작(`BeginLimit`), 카메라(`SettleCamera`), 컷신 신호(`PlayCue`)
+│  │   ├─ SceneRender.cpp    `Render`, `RenderText`(이름 배너·목표·왕의 말), `DrawFade`, `DrawErosionTint`
+│  │   ├─ SceneMinimap.cpp   미니맵(`RenderMinimap`), 보스 막대(`RenderBossBar`)
+│  │   └─ SceneMonitor.cpp   모니터 스냅숏(`WriteSnapshot`)
 │  ├─ DrawList             깊이 정렬 큐 + 박스·테이퍼 박스·바닥 고리/띠·그림자·발광 도형, 안개, 재질 상태(SetGlow/SetFigure/SetFlash)
 │  ├─ Impact               히트 스톱, 화면 흔들림
 │  ├─ Cutscene, Cutscenes  컷신 재생기(컷마다 카메라 위치·줌, 레터박스, 검게/하얗게 번짐, 자막, 세계 시간 그대로/느리게/멈춤, 신호(cue)·대화 대기, F·Space·Enter 1초 눌러 넘기기)와 컷신 데이터 표(시험, 신의 개입, 필살기 컷인 3종). 컷마다 얼굴 띠(`portrait`)·흑백(`gray`)도 지정. 기준점은 웨이스톤 또는 지정한 지점(`Scene::PlayCutscene(id, x, y)`)

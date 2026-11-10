@@ -20,7 +20,7 @@
 - 전체 파일별 역할: **`Docs/CodeMap.md`** (파일을 찾을 때 `grep`). 아래는 층별 요약
 - 진입·입력·화면: `SimpleGame.cpp`(창·`main`) / `GameState`(공유 전역) / `GameFlow`(화면 열고 닫기·저장·새 게임) / `GameInput`(키·마우스) / `GameFrame`(한 프레임), `InputMap.h`, `*Screen`/`Panel`/`DialogueBox`/`Hud`
 - 엔진: `Renderer`, `DrawList`(깊이 정렬 큐), `PostProcess`, `Models`(OBJ 로더), `Shader`, `TextRenderer`, `Profiler`, `Monitor`
-- 월드: `Scene`(월드 구성·지역·컷신·미니맵), `SceneGraph`/`Actor`, `WorldGrid`, `Regions`, `Settlement`, `Props`, `Traces`
+- 월드: `Scene`(`Scene*.cpp` 8개: 본체·Build·Regions·Interact·Cutscene·Render·Minimap·Monitor — 함수 이름으로 `grep`), `SceneGraph`/`Actor`, `WorldGrid`, `Regions`, `Settlement`, `Props`, `Traces`
 - 액터: 플레이어 `PlayerActor`, 몬스터 `MonsterActor`, 보스 `BossActor` 계열(`Bosses` 배치), 마을·건물 `*Actor`, NPC `NpcActor`/`Npcs`
 - 전투: `Combat`, `*FormMoves`, `Growth`, `PlayerStatus`
 - 이야기: `Dialogue`(모든 대사), `Story.h`, `StoryEvents`, `Quests`, `Cutscene`/`Cutscenes`, `SaveGame`
