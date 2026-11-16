@@ -297,6 +297,21 @@
     <ClInclude Include="SceneInternal.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="PlayerActorInternal.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="LuciusActorInternal.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="NoctisActorInternal.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="GodActorInternal.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="KinisActorInternal.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="Traces.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -561,6 +576,24 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="SceneMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerActorDraw.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="LuciusActorDraw.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="NoctisActorDraw.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="GodActorDraw.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="KinisActorDraw.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="DialogueLogic.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="Traces.cpp">

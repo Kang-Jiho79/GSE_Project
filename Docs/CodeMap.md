@@ -1,5 +1,7 @@
 # 코드 지도 (파일별 역할)
 
+> **나뉜 파일**: `PlayerActor`·`LuciusActor`·`NoctisActor`·`GodActor`·`KinisActor`는 로직 `X.cpp`와 그리기 `XDraw.cpp`(`OnDraw`/`Draw*`)로 나뉘어 있고, 둘 이상이 쓰는 상수는 `XInternal.h`에 있다. 대사 표는 `Dialogue.cpp`, 이야기 로직(`Resolve`/`Finish`)은 `DialogueLogic.cpp`. `Scene`은 `Scene*.cpp` 8개.
+
 `CLAUDE.md`에서 옮김. 파일을 찾을 때만 읽는다 (`grep -n "이름" Docs/CodeMap.md`). 새 파일을 만들거나 역할이 바뀌면 여기를 고친다.
 
 ```

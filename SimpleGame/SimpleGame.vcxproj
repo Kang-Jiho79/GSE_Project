@@ -253,6 +253,11 @@
     <ClInclude Include="Models.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="SceneInternal.h" />
+    <ClInclude Include="PlayerActorInternal.h" />
+    <ClInclude Include="LuciusActorInternal.h" />
+    <ClInclude Include="NoctisActorInternal.h" />
+    <ClInclude Include="GodActorInternal.h" />
+    <ClInclude Include="KinisActorInternal.h" />
     <ClInclude Include="Traces.h" />
     <ClInclude Include="TracesActor.h" />
     <ClInclude Include="JsonWriter.h" />
@@ -362,6 +367,12 @@
     <ClCompile Include="SceneRender.cpp" />
     <ClCompile Include="SceneMinimap.cpp" />
     <ClCompile Include="SceneMonitor.cpp" />
+    <ClCompile Include="PlayerActorDraw.cpp" />
+    <ClCompile Include="LuciusActorDraw.cpp" />
+    <ClCompile Include="NoctisActorDraw.cpp" />
+    <ClCompile Include="GodActorDraw.cpp" />
+    <ClCompile Include="KinisActorDraw.cpp" />
+    <ClCompile Include="DialogueLogic.cpp" />
     <ClCompile Include="Traces.cpp" />
     <ClCompile Include="TracesActor.cpp" />
     <ClCompile Include="JsonWriter.cpp" />

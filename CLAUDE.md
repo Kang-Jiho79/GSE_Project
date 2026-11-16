@@ -14,7 +14,7 @@
 ## 문서 안내 (토큰 절약: 필요한 문서만, 필요한 부분만 읽을 것)
 - `Docs/CodeMap.md` 파일별 역할 / `Docs/Design.md` 시스템 설계 상세 (고치는 시스템의 절만) / `Docs/Progress.md` 구현 이력
 - `Docs/CHANGES.md` 변경 요청서·결정·남은 일 / `Docs/GDD.md` 게임 내용 / `Docs/*Draft.md` 대사 초안
-- 큰 파일(`Scene.cpp`, `PlayerActor.cpp` 등)은 **통째로 읽지 말고** `grep -n "함수이름"`으로 줄 번호를 찾아 그 범위만 읽을 것
+- 큰 액터는 로직 `X.cpp` / 그리기 `XDraw.cpp`로 나뉨 (`PlayerActor`, `LuciusActor`, `NoctisActor`, `GodActor`, `KinisActor`), 이야기 로직은 `DialogueLogic.cpp`, `Scene`은 `Scene*.cpp`. 큰 파일은 **통째로 읽지 말고** `grep -n "함수이름"`으로 줄 번호를 찾아 그 범위만 읽을 것
 
 ## 코드 지도
 - 전체 파일별 역할: **`Docs/CodeMap.md`** (파일을 찾을 때 `grep`). 아래는 층별 요약
