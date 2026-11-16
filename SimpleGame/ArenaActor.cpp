@@ -4,6 +4,8 @@
 #include "DrawList.h"
 #include "WorldGrid.h"
 #include "Palette.h"
+#include "Models.h"
+#include "Tuning.h"
 #include <cmath>
 #include <cstdlib>
 
@@ -30,6 +32,36 @@ namespace
 	const float kLandmarkScale = 3.4f;
 
 	const float kSealAlpha = 0.55f;
+	const float kHalfPi = 1.5707963f;
+
+	// Its walls, threshold pillars and statues, as models.
+	struct Meshes
+	{
+		bool looked = false;
+		int wall = -1;
+		int pillar = -1;
+		int pieces[3][2] = { { -1, -1 }, { -1, -1 }, { -1, -1 } };   // pawn, rook, king; white, black
+		int giantKing = -1;
+	};
+
+	const Meshes& Get()
+	{
+		static Meshes meshes;
+		if (!meshes.looked)
+		{
+			meshes.looked = true;
+			meshes.wall = Models::Find("Env_Arena_Wall_Segment");
+			meshes.pillar = Models::Find("Env_Arena_Threshold_Pillar");
+			meshes.pieces[0][0] = Models::Find("Env_Arena_Chess_Pawn_White");
+			meshes.pieces[0][1] = Models::Find("Env_Arena_Chess_Pawn_Black");
+			meshes.pieces[1][0] = Models::Find("Env_Arena_Chess_Rook_White");
+			meshes.pieces[1][1] = Models::Find("Env_Arena_Chess_Rook_Black");
+			meshes.pieces[2][0] = Models::Find("Env_Arena_Chess_King_White");
+			meshes.pieces[2][1] = Models::Find("Env_Arena_Chess_King_Black");
+			meshes.giantKing = Models::Find("Env_Arena_KingStatue_Giant");
+		}
+		return meshes;
+	}
 }
 
 ArenaActor::ArenaActor(int region)
@@ -129,6 +161,23 @@ void ArenaActor::DrawStatue(DrawList& out, const ActorContext& ctx, float col, f
 	float depth = WorldGrid::TileDepth(worldX, worldY) + 0.5f;
 	const Palette::Color& c = white ? kPale : kDark;
 
+	// A small piece or the great king, as a model, turned to face the board.
+	{
+		const Meshes& meshes = Get();
+		bool giant = (scale > 2.f);
+		int mesh = giant ? meshes.giantKing : meshes.pieces[kind % 3][white ? 0 : 1];
+		if (mesh >= 0)
+		{
+			float yaw = giant ? atan2f((float)m_DirCol, (float)m_DirRow) : atan2f((float)-m_DirCol, (float)-m_DirRow);
+			float modelScale = giant ? Tuning::Model::kGiantKingScale : Tuning::Model::kStatueScale;
+			out.SetGround(true);
+			out.AddShadow(depth - 0.01f, x, groundY, (giant ? 110.f : 40.f), (giant ? 55.f : 20.f));
+			out.SetGround(false);
+			out.AddMesh(mesh, worldX, worldY, x, groundY, yaw, modelScale);
+			return;
+		}
+	}
+
 	out.AddShadow(depth - 0.01f, x, groundY, 40.f * scale, 20.f * scale);
 	out.AddTaperedBox(depth, x, groundY, 0.9f * scale, 0.9f * scale, 6.f * scale, 0.9f, 0.f, 0.f, c.r * 0.9f, c.g * 0.9f, c.b * 0.9f);
 	out.AddTaperedBox(depth + 0.005f, x, groundY + 6.f * scale, 0.5f * scale, 0.5f * scale, 22.f * scale, 0.75f, 0.f, 0.f,
@@ -211,10 +260,23 @@ void ArenaActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			bool threshold = (normalCol == m_DirCol && normalRow == m_DirRow && abs(a) == kOpeningHalf + 1);
 			if (threshold)
 			{
+				if (Get().pillar >= 0)
+				{
+					out.AddMesh(Get().pillar, worldX, worldY, wx, groundY, 0.f, Tuning::Model::kArenaPillarScale);
+					continue;
+				}
 				out.AddBox(depth, wx, groundY, 0.9f, 0.9f, 8.f, kPale.r * 0.8f, kPale.g * 0.8f, kPale.b * 0.8f);
 				out.AddTaperedBox(depth + 0.005f, wx, groundY + 8.f, 0.65f, 0.65f, kPillarHeight - 16.f, 0.85f, 0.f, 0.f,
 					kPale.r, kPale.g, kPale.b);
 				out.AddBox(depth + 0.01f, wx, groundY + kPillarHeight - 8.f, 0.85f, 0.85f, 8.f, kPale.r, kPale.g, kPale.b);
+				continue;
+			}
+			if (Get().wall >= 0)
+			{
+				// A wall along the board's side runs along the columns; one down
+				// its side, along the rows.
+				float yaw = (normalCol != 0) ? kHalfPi : 0.f;
+				out.AddMesh(Get().wall, worldX, worldY, wx, groundY, yaw, Tuning::Model::kArenaWallScale);
 				continue;
 			}
 			out.AddBox(depth, wx, groundY, 0.95f, 0.95f, kWallHeight, kWall.r, kWall.g, kWall.b);

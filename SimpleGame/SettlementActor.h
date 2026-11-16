@@ -28,6 +28,8 @@ private:
 	bool DrawHouseModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
 	bool DrawTempleModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
 	bool DrawBoardModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
+	bool DrawPalaceModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
+	bool DrawGateModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
 	bool DrawAltarModel(DrawList& out, float worldX, float worldY, float x, float groundY, float bob) const;
 
 	void DrawSquare(DrawList& out, const ActorContext& ctx) const;

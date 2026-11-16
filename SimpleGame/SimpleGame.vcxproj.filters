@@ -578,6 +578,9 @@
     <ClCompile Include="SceneMonitor.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="LandmarkModels.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
     <ClCompile Include="SettlementModels.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

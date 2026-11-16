@@ -158,12 +158,18 @@ void SettlementActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		}
 		case Settlement::BuildingType::Palace:
 		{
-			DrawPalace(out, depth, x, groundY, building);
+			if (!DrawPalaceModel(out, x, groundY, building))
+			{
+				DrawPalace(out, depth, x, groundY, building);
+			}
 			break;
 		}
 		case Settlement::BuildingType::CityGate:
 		{
-			DrawGateTower(out, depth, x, groundY, building);
+			if (!DrawGateModel(out, x, groundY, building))
+			{
+				DrawGateTower(out, depth, x, groundY, building);
+			}
 			break;
 		}
 		default:

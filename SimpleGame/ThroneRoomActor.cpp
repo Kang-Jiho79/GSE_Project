@@ -4,6 +4,8 @@
 #include "WorldGrid.h"
 #include "Palette.h"
 #include "Alignment.h"
+#include "Models.h"
+#include "Tuning.h"
 #include <cmath>
 #include <cstdlib>
 
@@ -29,6 +31,30 @@ namespace
 	const float kPillarFirst = kThroneRow + 3.f;
 	const float kPillarGap = 4.f;
 	const float kPillarRadius = 0.4f;
+
+	// The hall's pillars, the dais and the throne, as models.
+	struct Meshes
+	{
+		bool looked = false;
+		int pillar[2] = { -1, -1 };   // light, dark
+		int throne[2] = { -1, -1 };
+		int dais = -1;
+	};
+
+	const Meshes& Get()
+	{
+		static Meshes meshes;
+		if (!meshes.looked)
+		{
+			meshes.looked = true;
+			meshes.pillar[0] = Models::Find("Env_ThroneRoom_HallPillar_Light");
+			meshes.pillar[1] = Models::Find("Env_ThroneRoom_HallPillar_Dark");
+			meshes.throne[0] = Models::Find("Env_ThroneRoom_Throne_Light");
+			meshes.throne[1] = Models::Find("Env_ThroneRoom_Throne_Dark");
+			meshes.dais = Models::Find("Env_ThroneRoom_Dais");
+		}
+		return meshes;
+	}
 
 	struct Look
 	{
@@ -227,6 +253,18 @@ void ThroneRoomActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			{
 				continue;
 			}
+			int pillarMesh = Get().pillar[light ? 0 : 1];
+			if (pillarMesh >= 0)
+			{
+				float pillarCol = kCenter + side * kPillarSide;
+				float worldX, worldY;
+				WorldGrid::IsoPosition(pillarCol, row, worldX, worldY);
+				out.SetGround(true);
+				out.AddShadow(depth - 0.01f, x, y, 34.f, 17.f);
+				out.SetGround(false);
+				out.AddMesh(pillarMesh, worldX, worldY, x, y, 0.f, Tuning::Model::kHallPillarScale);
+				continue;
+			}
 			out.AddShadow(depth - 0.01f, x, y, 34.f, 17.f);
 			out.AddBox(depth, x, y, 0.9f, 0.9f, 6.f, look.stone.r * 0.9f, look.stone.g * 0.9f, look.stone.b * 0.9f);
 			out.AddTaperedBox(depth + 0.005f, x, y + 6.f, 0.7f, 0.7f, 70.f, 0.9f, 0.f, 0.f, look.stone.r, look.stone.g, look.stone.b);
@@ -237,6 +275,19 @@ void ThroneRoomActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	// The dais and the throne on it, its back high, the land's mark above.
 	if (Place(ctx, (float)kCenter, kThroneRow, x, y, depth))
 	{
+		const Meshes& meshes = Get();
+		int throneMesh = meshes.throne[light ? 0 : 1];
+		if (meshes.dais >= 0 && throneMesh >= 0)
+		{
+			float worldX, worldY;
+			WorldGrid::IsoPosition((float)kCenter, kThroneRow, worldX, worldY);
+			float scale = Tuning::Model::kThroneScale;
+			float daisHeight = 0.65f * scale * Tuning::Model::kPixelsPerMetreUp;
+			out.AddMesh(meshes.dais, worldX, worldY, x, y, 0.f, scale);
+			// The throne on the dais, facing down the hall.
+			out.AddMesh(throneMesh, worldX, worldY, x, y + daisHeight, 0.f, scale);
+			return;
+		}
 		out.AddBox(depth - 0.2f, x, y, 3.f, 1.6f, 8.f, look.stone.r, look.stone.g, look.stone.b);
 		out.AddBox(depth, x, y + 8.f, 1.f, 0.9f, 14.f, look.cloth.r * 0.6f, look.cloth.g * 0.6f, look.cloth.b * 0.6f);
 		out.AddTaperedBox(depth - 0.05f, x, y + 8.f, 1.1f, 0.3f, 52.f, 0.8f, 0.f, 0.f, look.trim.r, look.trim.g, look.trim.b);

@@ -33,6 +33,10 @@ namespace
 		int altarLarge = -1;
 		int altarMarkLarge = -1;
 		int board = -1;
+		int castleLight = -1;
+		int castleDark = -1;
+		int gateLight = -1;
+		int gateDark = -1;
 	};
 
 	const Meshes& Get()
@@ -56,6 +60,10 @@ namespace
 			meshes.altarLarge = Models::Find("Env_Altar_Altar_Large");
 			meshes.altarMarkLarge = Models::Find("Env_Altar_Mark_Large");
 			meshes.board = Models::Find("Env_Props_NoticeBoard");
+			meshes.castleLight = Models::Find("Env_Capital_Castle_Light");
+			meshes.castleDark = Models::Find("Env_Capital_Castle_Dark");
+			meshes.gateLight = Models::Find("Env_Capital_GateTower_Light");
+			meshes.gateDark = Models::Find("Env_Capital_GateTower_Dark");
 		}
 		return meshes;
 	}
@@ -182,5 +190,48 @@ bool SettlementActor::DrawAltarModel(DrawList& out, float worldX, float worldY, 
 	{
 		out.AddMesh(mark, worldX, worldY, x, groundY + bob, m_Time * 0.8f, scale);
 	}
+	return true;
+}
+
+bool SettlementActor::DrawPalaceModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const
+{
+	const Meshes& meshes = Get();
+	int mesh = (m_Style == Regions::Style::Dark) ? meshes.castleDark : meshes.castleLight;
+	if (mesh < 0)
+	{
+		return false;
+	}
+	float worldX, worldY;
+	WorldGrid::IsoPosition(building.col, building.row, worldX, worldY);
+	Shadow(out, building.col + building.row, x, groundY, building.footprint);
+	// Its door on the face toward the square, where the carpet runs to it.
+	out.AddMesh(mesh, worldX, worldY, x, groundY, 0.f, Models::FitScale(mesh, building.footprint));
+	return true;
+}
+
+bool SettlementActor::DrawGateModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const
+{
+	const Meshes& meshes = Get();
+	int mesh = (m_Style == Regions::Style::Dark) ? meshes.gateDark : meshes.gateLight;
+	if (mesh < 0)
+	{
+		return false;
+	}
+	// One model holds both towers and the arch between them: drawn once, from
+	// the tower on the right, at the middle of the way through.
+	if (building.variant <= 0)
+	{
+		return true;
+	}
+	float towerX, towerY, middleX, middleY;
+	WorldGrid::IsoPosition(building.col, building.row, towerX, towerY);
+	WorldGrid::IsoPosition(m_Layout.squareCol, building.row, middleX, middleY);
+	float centreX = x + (middleX - towerX);
+	float centreY = groundY + (middleY - towerY);
+	float scale = Tuning::Model::kGateScale;
+	// Both towers and the way between: three tower-widths across.
+	float width = 3.f * building.footprint;
+	Shadow(out, m_Layout.squareCol + building.row, centreX, centreY, width);
+	out.AddMesh(mesh, middleX, middleY, centreX, centreY, 0.f, scale);
 	return true;
 }

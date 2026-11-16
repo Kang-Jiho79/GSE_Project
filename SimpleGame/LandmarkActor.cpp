@@ -91,6 +91,11 @@ void LandmarkActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		return;
 	}
 
+	if (DrawModels(out, ctx))
+	{
+		return;
+	}
+
 	switch (m_Feature)
 	{
 	case Regions::Feature::Camp:

@@ -298,6 +298,33 @@ namespace Tuning
 		const float kBoardScale = 0.8f;
 		const float kAltarScale = 0.5f;
 		const float kWaystoneScale = 0.7f;
+
+		// The capital's gate: one model, towers and arch, drawn this large.
+		// Its two towers stand this many metres (at its own size) either side
+		// of the way through, and are as wide - what the capital's collision
+		// is laid out from.
+		const float kGateScale = 0.9f;
+		const float kGateTowerOffset = 2.6f;
+
+		// The throne room's hall pillars and the throne and dais at its end.
+		const float kHallPillarScale = 0.45f;
+		const float kThroneScale = 0.5f;
+
+		// What stands in a square with no name.
+		const float kFallenKingScale = 1.1f;
+		const float kCampScale = 1.f;
+		const float kWreckScale = 1.f;
+		const float kRiftScale = 0.9f;
+		const float kHideoutScale = 0.6f;
+		const float kPilgrimScale = 0.9f;
+		const float kRuinPillarScale = 0.6f;
+
+		// A boss's walled ground: each square of wall, the threshold's pillars,
+		// the small pieces along the way in and the great king behind.
+		const float kArenaWallScale = 0.3f;
+		const float kArenaPillarScale = 0.45f;
+		const float kStatueScale = 0.8f;
+		const float kGiantKingScale = 0.8f;
 	}
 
 	// Watching the game from a browser on this machine (F4).

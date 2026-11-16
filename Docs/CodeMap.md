@@ -53,6 +53,7 @@ SimpleGame/
 │  ├─ SparkActor           타격 불꽃, 폼 전환 불꽃, 구르기 먼지
 │  ├─ TerrainActor         보이는 범위의 지형만 그림 (체스판 무늬 AddBoard — 보스 자리·진입로, 신의 영역은 판 전체). 지역 밖은 그리지 않음(안개)
 │  ├─ LandmarkActor        이름 없는 판의 볼거리: 야영지·쓰러진 킹 조각상·전쟁터 잔해·잿빛 웅덩이·무너진 신전 기둥·은신처·순례자 쉼터
+│  ├─ LandmarkModels       위 볼거리를 모델로 그림 (`DrawModels`, `PlaceMesh`), 모델이 없으면 false → 예전 그림
 │  ├─ ArenaActor           벽으로 둘러싼 보스 자리: 벽(블로커), 문턱 기둥, 진입로 조각상, 멀리서 보이는 킹 조각상, 전투 중 입구 봉쇄
 │  ├─ TracesActor, Traces  빛·어둠의 흔적(금빛/보랏빛 균열, 등불, 후광 석상, 깃발 조각, 빛 입자 / 덩굴·가시, 잔불, 결정, 그림자 입자 / 두 색 잔해, 번갈아 깜빡이는 균열). 타일 해시로 계산(저장 없음), 지역별 농도(`Regions::Info::traceDensity`)와 기울기(`lightShare`), 지역 안 얼룩(`LightLean`). 가운데부터 그리고 화면당 상한(`Tuning::Trace`)
 │  ├─ PropsActor, Props    나무, 바위, 기둥, 벽, 탑, 집 (지역별 밀도 SetDensity, 빈터 AddClearing — 웨이스톤·마을·보스 자리·진입로). Props가 타일마다 무엇이 있는지 계산 — 그리기와 충돌(큰 것만)이 같은 계산을 씀

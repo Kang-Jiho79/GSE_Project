@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Settlement.h"
 #include "Regions.h"
+#include "Tuning.h"
 #include <cmath>
 
 namespace
@@ -24,8 +25,10 @@ namespace
 	const float kTempleWest = 13.f;
 	const float kTempleSouth = 2.f;
 	const float kGateReach = 26.f;      // from the square's centre to the gate
-	const float kGateHalfWidth = 3.5f;
-	const float kGateTower = 2.f;
+	// The gate's two towers are laid out to fit its model: as far either side
+	// of the way through as they are wide.
+	const float kGateHalfWidth = Tuning::Model::kGateTowerOffset * Tuning::Model::kGateScale / Tuning::Model::kMetresPerTile;
+	const float kGateTower = kGateHalfWidth;
 	const float kStreetHalfWidth = 3.f; // kept clear down the middle
 	const float kStreetHouseOffset = 6.f;
 	const float kStreetFirst = 9.f;

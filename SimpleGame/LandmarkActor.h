@@ -27,6 +27,12 @@ private:
 	// A screen point for a tile offset from the landmark, with its ground,
 	// and its depth; false if it is off screen.
 	bool Place(const ActorContext& ctx, float dc, float dr, float& x, float& y, float& depth) const;
+	// The feature as models (LandmarkModels.cpp); false if one is missing.
+	bool DrawModels(DrawList& out, const ActorContext& ctx) const;
+	// One model set down dc, dr tiles from the landmark's spot, with a patch
+	// of shade of this width laid under it (none if 0).
+	bool PlaceMesh(DrawList& out, const ActorContext& ctx, int mesh, float dc, float dr, float yaw, float scale,
+		float shadow) const;
 
 	void DrawCamp(DrawList& out, const ActorContext& ctx) const;
 	void DrawFallenKing(DrawList& out, const ActorContext& ctx) const;
