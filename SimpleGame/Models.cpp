@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Models.h"
+#include "Tuning.h"
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
@@ -342,6 +343,14 @@ void Models::Bounds(int mesh, float min[3], float max[3])
 		min[axis] = s_Meshes[mesh].min[axis];
 		max[axis] = s_Meshes[mesh].max[axis];
 	}
+}
+
+float Models::FitScale(int mesh, float tiles)
+{
+	float across = s_Meshes[mesh].max[0] - s_Meshes[mesh].min[0];
+	float deep = s_Meshes[mesh].max[2] - s_Meshes[mesh].min[2];
+	float longer = (across > deep) ? across : deep;
+	return (longer > 0.f) ? tiles * Tuning::Model::kMetresPerTile / longer : 1.f;
 }
 
 GLuint Models::VertexBuffer()

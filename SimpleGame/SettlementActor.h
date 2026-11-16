@@ -23,6 +23,13 @@ protected:
 	void OnDraw(DrawList& out, const ActorContext& ctx) const override;
 
 private:
+	// The buildings as models (SettlementModels.cpp), fitted to their
+	// footprints; false if the model is not there.
+	bool DrawHouseModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
+	bool DrawTempleModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
+	bool DrawBoardModel(DrawList& out, float x, float groundY, const Settlement::Building& building) const;
+	bool DrawAltarModel(DrawList& out, float worldX, float worldY, float x, float groundY, float bob) const;
+
 	void DrawSquare(DrawList& out, const ActorContext& ctx) const;
 	void DrawHouse(DrawList& out, float depth, float x, float groundY, const Settlement::Building& building) const;
 	void DrawTemple(DrawList& out, float depth, float x, float groundY, const Settlement::Building& building) const;

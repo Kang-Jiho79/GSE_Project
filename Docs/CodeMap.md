@@ -59,6 +59,7 @@ SimpleGame/
 │  ├─ AfterimageActor      돌진·섬광 이동의 잔상
 │  ├─ BladeFieldActor, BladeActor  어둠폼 Q 칼날 솟음 범위와 솟는 칼날
 │  ├─ SettlementActor      마을 건물 4양식 (빛·어둠·경계인·잿빛 폐허), 광장, 제단(수도는 큰 제단), 성·성문 탑·카펫
+│  ├─ SettlementModels.cpp SettlementActor의 모델 그리기: 집·신전·게시판·제단을 `Models`로(충돌 크기 `footprint`에 `FitScale`로 맞춤, 모델 없으면 false → 예전 코드 그림)
 │  ├─ ThroneRoomActor      성 내부 알현실(따로 불러오는 맵 `LumenCastle`/`TenebraeCastle`): 체스판 바닥, 벽·문, 기둥, 카펫, 단과 왕좌, 깃발·창(빛)/화로(어둠). 왕 자리(Layout)·들어오는 곳·나가는 문
 │  ├─ GodMarkActor         신의 흰 표식(제단의 마름모와 같은 모양, 회전) — 신의 개입 때 왕 위에, `DrawMark`는 신의 얼굴에도 씀
 │  └─ WaystoneActor        이동 지점 돌기둥

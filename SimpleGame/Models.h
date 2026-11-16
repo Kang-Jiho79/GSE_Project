@@ -30,6 +30,9 @@ namespace Models
 	int Count(int mesh);
 	// Its bounds, in metres.
 	void Bounds(int mesh, float min[3], float max[3]);
+	// The scale that makes its longer side along the ground this many tiles
+	// across, for fitting a model to the footprint something already has.
+	float FitScale(int mesh, float tiles);
 
 	GLuint VertexBuffer();
 }

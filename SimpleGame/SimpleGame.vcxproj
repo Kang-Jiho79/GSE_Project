@@ -367,6 +367,7 @@
     <ClCompile Include="SceneRender.cpp" />
     <ClCompile Include="SceneMinimap.cpp" />
     <ClCompile Include="SceneMonitor.cpp" />
+    <ClCompile Include="SettlementModels.cpp" />
     <ClCompile Include="PlayerActorDraw.cpp" />
     <ClCompile Include="LuciusActorDraw.cpp" />
     <ClCompile Include="NoctisActorDraw.cpp" />

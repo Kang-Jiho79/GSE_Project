@@ -142,12 +142,18 @@ void SettlementActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		{
 		case Settlement::BuildingType::Temple:
 		{
-			DrawTemple(out, depth, x, groundY, building);
+			if (!DrawTempleModel(out, x, groundY, building))
+			{
+				DrawTemple(out, depth, x, groundY, building);
+			}
 			break;
 		}
 		case Settlement::BuildingType::NoticeBoard:
 		{
-			DrawBoard(out, depth, x, groundY);
+			if (!DrawBoardModel(out, x, groundY, building))
+			{
+				DrawBoard(out, depth, x, groundY);
+			}
 			break;
 		}
 		case Settlement::BuildingType::Palace:
@@ -162,7 +168,10 @@ void SettlementActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		}
 		default:
 		{
-			DrawHouse(out, depth, x, groundY, building);
+			if (!DrawHouseModel(out, x, groundY, building))
+			{
+				DrawHouse(out, depth, x, groundY, building);
+			}
 			break;
 		}
 		}
@@ -493,6 +502,12 @@ void SettlementActor::DrawAltar(DrawList& out, const ActorContext& ctx) const
 
 	float groundY = y + WorldGrid::GroundHeightAt(worldX, worldY);
 	float depth = WorldGrid::TileDepth(worldX, worldY) + 0.5f;
+
+	float bobModel = sinf(m_Time * kAltarBobRate) * 6.f;
+	if (DrawAltarModel(out, worldX, worldY, x, groundY, bobModel))
+	{
+		return;
+	}
 
 	// A capital's great altar stands larger - but its mark is the same.
 	float s = m_Capital ? kGreatAltarScale : 1.f;

@@ -29,3 +29,4 @@
 - B2단계 (v1.1): 폼별 필살기(R) — 게이지(`PlayerStatus::limit`, 준 피해·받은 피해로 충전, 저장), 컷신 시스템을 쓴 약 1초 컷인(세계 정지, 레터박스, 검게 번짐, 코드로 그린 두 눈의 얼굴 띠, 잿빛은 흑백), 빛 기둥 폭격 / 붙잡아 연타 후 폭발(피흡 2배) / 흑백 정지 베기, 보스 상한 최대 체력 20%, HUD R 마름모
 - 프레임워크 전환 (v1.1 이후): freeglut → GLFW 3.4 (정적 링크, `SimpleGame/Dependencies/GLFW/`), vsync, `glfwGetTime` 프레임 시간, GLFW 키 → 글자/특수 키 변환(`TypedKey`)
 - G1단계 (3D 모델 교체): `Models`(OBJ·MTL 로더, GPU 버퍼 하나), `Shaders/Mesh`(아이소 투영·면 법선 조명·안개·번쩍임·빛남), 후처리 버퍼에 깊이 버퍼, `DrawList::AddMesh`(바닥 → 모델 → 서 있는 도형 순), 들판의 나무·바위가 모델. 모델 에셋은 `Assets/Models`(`Tools/ModelGen`이 만듦). 다음 G2(환경 전체)·G3(NPC)
+- G2a단계 (3D 모델 교체): 마을 집(양식별)·신전·대신전·제단(표식이 떠서 돎)·게시판, 들판의 벽·기둥·탑·무너진 집·잔해, 웨이스톤을 모델로(`SettlementModels.cpp`, `PropsActor`, `WaystoneActor`). 크기는 충돌 크기에 맞춤(`Models::FitScale`, `Tuning::Model`), 모델이 없으면 예전 코드 그림. 다음 G2b(수도·알현실·볼거리·보스 자리), G3(NPC), G4(주인공)

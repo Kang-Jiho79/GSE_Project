@@ -44,6 +44,14 @@ namespace
 		int darkTree = -1;
 		int bigBoulders[2] = { -1, -1 };
 		int smallBoulders[2] = { -1, -1 };
+		// By the land they stand in - the light's, the dark's, the gray's - and
+		// whole or broken.
+		int walls[3][2] = { { -1, -1 }, { -1, -1 }, { -1, -1 } };
+		int pillars[3][2] = { { -1, -1 }, { -1, -1 }, { -1, -1 } };
+		int towers[3][2] = { { -1, -1 }, { -1, -1 }, { -1, -1 } };
+		int fallenHouses[2] = { -1, -1 };
+		int rubble = -1;
+		int fallenColumn = -1;
 	};
 
 	const PropMeshes& Meshes()
@@ -61,6 +69,27 @@ namespace
 			meshes.bigBoulders[1] = Models::Find("Env_Rocks_Boulder_M_B");
 			meshes.smallBoulders[0] = Models::Find("Env_Rocks_Boulder_S_A");
 			meshes.smallBoulders[1] = Models::Find("Env_Rocks_Boulder_S_B");
+
+			const char* const lands[3] = { "Light", "Dark", "Ashen" };
+			for (int i = 0; i < 3; i++)
+			{
+				char name[64];
+				snprintf(name, sizeof(name), "Env_Wall_Segment_%s", lands[i]);
+				meshes.walls[i][0] = Models::Find(name);
+				snprintf(name, sizeof(name), "Env_Wall_Broken_%s", lands[i]);
+				meshes.walls[i][1] = Models::Find(name);
+				snprintf(name, sizeof(name), "Env_Pillar_Standing_%s", lands[i]);
+				meshes.pillars[i][0] = Models::Find(name);
+				snprintf(name, sizeof(name), "Env_Pillar_Broken_%s", lands[i]);
+				meshes.pillars[i][1] = Models::Find(name);
+				snprintf(name, sizeof(name), "Env_Tower_%s", lands[i]);
+				meshes.towers[i][0] = Models::Find(name);
+			}
+			meshes.towers[2][1] = Models::Find("Env_Tower_Ashen_Ruined");
+			meshes.fallenHouses[0] = Models::Find("Env_House_Ruin_A");
+			meshes.fallenHouses[1] = Models::Find("Env_House_Ruin_B");
+			meshes.rubble = Models::Find("Env_Ruins_Rubble_Pile");
+			meshes.fallenColumn = Models::Find("Env_Ruins_Column_Fallen");
 		}
 		return meshes;
 	}
@@ -69,6 +98,85 @@ namespace
 	float PropYaw(int variant)
 	{
 		return variant * 0.785398f;
+	}
+
+	// 0 the light's land, 1 the dark's, 2 anyone else's: the gray's.
+	int LandAt(int col, int row)
+	{
+		int zone = WorldGrid::ZoneAt(col, row);
+		if (zone < 0 || zone >= Regions::Count)
+		{
+			return 2;
+		}
+		Regions::Style style = Regions::Get(zone).style;
+		return (style == Regions::Style::Light) ? 0 : ((style == Regions::Style::Dark) ? 1 : 2);
+	}
+
+	// What stands on a tile, as a model, or false if it has none (or the
+	// model is missing): then it is drawn by hand.
+	bool DrawPropModel(DrawList& out, Props::Kind kind, int col, int row, int variant, float worldX, float worldY,
+		float x, float groundY, float depth)
+	{
+		const PropMeshes& meshes = Meshes();
+		int land = LandAt(col, row);
+		int mesh = -1;
+		float scale = 1.f;
+		float yaw = PropYaw(variant);
+		float shadowWidth = 24.f;
+		switch (kind)
+		{
+		case Props::Kind::Wall:
+		{
+			mesh = meshes.walls[land][(variant % 3 == 0) ? 1 : 0];
+			scale = Tuning::Model::kWallScale;
+			// Along the column axis or the row axis, as the wall is in the grid.
+			yaw = (variant % 2 == 0) ? 0.f : 1.5707963f;
+			shadowWidth = 44.f;
+			break;
+		}
+		case Props::Kind::Pillar:
+		{
+			mesh = meshes.pillars[land][variant % 2];
+			scale = Tuning::Model::kPillarScale;
+			shadowWidth = 24.f;
+			break;
+		}
+		case Props::Kind::Tower:
+		{
+			mesh = (land == 2 && variant % 2 == 1) ? meshes.towers[2][1] : meshes.towers[land][0];
+			scale = Tuning::Model::kTowerScale;
+			shadowWidth = 34.f;
+			break;
+		}
+		case Props::Kind::House:
+		{
+			mesh = meshes.fallenHouses[variant % 2];
+			scale = Tuning::Model::kRuinHouseScale;
+			shadowWidth = 56.f;
+			break;
+		}
+		case Props::Kind::Rubble:
+		{
+			bool column = (variant % 4 == 0);
+			mesh = column ? meshes.fallenColumn : meshes.rubble;
+			scale = column ? Tuning::Model::kFallenColumnScale : Tuning::Model::kRubbleScale;
+			shadowWidth = column ? 40.f : 26.f;
+			break;
+		}
+		default:
+		{
+			return false;
+		}
+		}
+		if (mesh < 0)
+		{
+			return false;
+		}
+		out.SetGround(true);
+		out.AddShadow(depth, x, groundY, shadowWidth, shadowWidth * 0.5f);
+		out.SetGround(false);
+		out.AddMesh(mesh, worldX, worldY, x, groundY, yaw, scale);
+		return true;
 	}
 
 	// A tree's model by the land it grows in: the light's and the dark's own
@@ -130,6 +238,11 @@ void PropsActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			float groundY = y + WorldGrid::Elevation(col, row);
 			float depth = (float)(col + row);
 			float shade = kStone + shadeGrain;
+
+			if (DrawPropModel(out, kind, col, row, variant, worldX, worldY, x, groundY, depth))
+			{
+				continue;
+			}
 
 			switch (kind)
 			{

@@ -3,6 +3,8 @@
 #include "DrawList.h"
 #include "WorldGrid.h"
 #include "Palette.h"
+#include "Models.h"
+#include "Tuning.h"
 #include <cmath>
 
 namespace
@@ -35,6 +37,17 @@ void WaystoneActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	float pulse = 0.25f + 0.12f * sinf(m_Time * kPulseRate);
 	out.AddGroundArc(WorldX(), WorldY(), x, groundY + 1.f, kRingRadius - kRingWidth, kRingRadius,
 		0.f, 6.2831853f, 24, Palette::kUiBone.r, Palette::kUiBone.g, Palette::kUiBone.b, pulse);
+
+	// The stone as a model, if it is there.
+	static int mesh = Models::Find("Env_Props_Waystone");
+	if (mesh >= 0)
+	{
+		out.SetGround(true);
+		out.AddShadow(depth - 0.01f, x, groundY, 30.f, 15.f);
+		out.SetGround(false);
+		out.AddMesh(mesh, WorldX(), WorldY(), x, groundY, 0.f, Tuning::Model::kWaystoneScale);
+		return;
+	}
 
 	out.AddShadow(depth - 0.01f, x, groundY, 30.f, 15.f);
 

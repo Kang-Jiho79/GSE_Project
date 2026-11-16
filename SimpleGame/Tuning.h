@@ -283,6 +283,21 @@ namespace Tuning
 		const float kTreeScale = 0.7f;
 		const float kBigBoulderScale = 0.6f;
 		const float kSmallBoulderScale = 0.8f;
+		const float kWallScale = 0.45f;
+		const float kPillarScale = 0.6f;
+		const float kTowerScale = 0.4f;
+		const float kRuinHouseScale = 0.45f;
+		const float kRubbleScale = 0.8f;
+		const float kFallenColumnScale = 0.4f;
+
+		// A settlement's buildings, fitted to the ground each already takes
+		// (its footprint, in tiles): how far past it the model may reach.
+		const float kHouseFit = 1.15f;
+		const float kTempleFit = 1.25f;
+		// What stands in a square, at the models' own size times this.
+		const float kBoardScale = 0.8f;
+		const float kAltarScale = 0.5f;
+		const float kWaystoneScale = 0.7f;
 	}
 
 	// Watching the game from a browser on this machine (F4).
