@@ -44,12 +44,18 @@ public:
 	Regions::Style Dress() const;
 	// Sunk to the floor - a queen whose pair has been broken.
 	void SetFallen(bool fallen);
+	// Which of NpcLooks he is made of as a model, by id; one not found leaves
+	// the look his kind and people give him.
+	void SetLook(const char* id);
 
 protected:
 	void OnUpdate(const ActorContext& ctx) override;
 	void OnDraw(DrawList& out, const ActorContext& ctx) const override;
 
 private:
+	// The model: a person from NpcLooks, or the thing lying there; false if
+	// there is none, and he is drawn by hand.
+	bool DrawModel(DrawList& out, float depth, float x, float groundY) const;
 	void DrawKinis(DrawList& out, float depth, float x, float groundY) const;
 	void DrawThing(DrawList& out, float depth, float x, float groundY) const;
 
@@ -58,5 +64,8 @@ private:
 	int m_Conversation;
 	bool m_Fallen = false;
 	float m_Facing = 1.f;
+	// The model's look, and which way it is turned (radians, 0 = down the rows).
+	int m_Look = -1;
+	float m_Yaw = 0.7853982f;
 	float m_Time = 0.f;
 };

@@ -297,6 +297,9 @@
     <ClInclude Include="SceneInternal.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="NpcLooks.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="PlayerActorInternal.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -576,6 +579,12 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="SceneMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="NpcActorDraw.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="NpcLooks.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="LandmarkModels.cpp">

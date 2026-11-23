@@ -299,6 +299,15 @@ namespace Tuning
 		const float kAltarScale = 0.5f;
 		const float kWaystoneScale = 0.7f;
 
+		// A person as a model, at a grown man's real height times this, how
+		// fast he turns to face someone coming near (radians a second), how far
+		// he rises and sinks in breathing (pixels); and a signpost, a note's
+		// stone or a lost lantern.
+		const float kNpcScale = 0.8f;
+		const float kNpcTurnSpeed = 6.f;
+		const float kNpcBreathPixels = 0.6f;
+		const float kThingScale = 1.f;
+
 		// The capital's gate: one model, towers and arch, drawn this large.
 		// Its two towers stand this many metres (at its own size) either side
 		// of the way through, and are as wide - what the capital's collision

@@ -35,4 +35,24 @@ namespace Models
 	float FitScale(int mesh, float tiles);
 
 	GLuint VertexBuffer();
+
+	// The paint a person's mesh is made with: what the npc_* materials
+	// (their cloth, skin, hair...) are coloured, in this order. A slot not
+	// set keeps the colour Materials.mtl gives it.
+	enum NpcSlot
+	{
+		SlotMain, SlotUnder, SlotTrim, SlotMetal, SlotLeather, SlotAccent, SlotSkin, SlotHair, SlotEye, SlotWood,
+		NpcSlotCount
+	};
+	struct Paint
+	{
+		bool set[NpcSlotCount] = {};
+		float color[NpcSlotCount][3] = {};
+	};
+
+	// One new mesh out of the named meshes put together, their npc_* materials
+	// repainted. Returns its id, or -1. Call Commit when all are made.
+	int Compose(const char* name, const char* const* parts, int partCount, const Paint& paint);
+	// Sends what Compose made to the GPU.
+	void Commit();
 }

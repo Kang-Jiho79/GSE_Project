@@ -253,6 +253,7 @@
     <ClInclude Include="Models.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="SceneInternal.h" />
+    <ClInclude Include="NpcLooks.h" />
     <ClInclude Include="PlayerActorInternal.h" />
     <ClInclude Include="LuciusActorInternal.h" />
     <ClInclude Include="NoctisActorInternal.h" />
@@ -367,6 +368,8 @@
     <ClCompile Include="SceneRender.cpp" />
     <ClCompile Include="SceneMinimap.cpp" />
     <ClCompile Include="SceneMonitor.cpp" />
+    <ClCompile Include="NpcActorDraw.cpp" />
+    <ClCompile Include="NpcLooks.cpp" />
     <ClCompile Include="LandmarkModels.cpp" />
     <ClCompile Include="SettlementModels.cpp" />
     <ClCompile Include="PlayerActorDraw.cpp" />

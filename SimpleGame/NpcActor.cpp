@@ -11,6 +11,7 @@
 #include "Progress.h"
 #include "Quests.h"
 #include "Tuning.h"
+#include "NpcLooks.h"
 #include <cmath>
 
 namespace
@@ -45,12 +46,89 @@ namespace
 	}
 }
 
+namespace
+{
+	// Who he is as a model when nobody says: by his kind, and for a grown
+	// man by his people.
+	const char* DefaultLook(NpcActor::Kind kind, Regions::Style style)
+	{
+		bool light = (style != Regions::Style::Dark);
+		switch (kind)
+		{
+		case NpcActor::Kind::Kinis:
+		{
+			return "kinis";
+		}
+		case NpcActor::Kind::Queen:
+		{
+			return light ? "queen_solena" : "queen_nocta";
+		}
+		case NpcActor::Kind::Priest:
+		{
+			return light ? "priest_light_hamlet" : "priest_dark_hamlet";
+		}
+		case NpcActor::Kind::Merchant:
+		{
+			return "merchant";
+		}
+		case NpcActor::Kind::Child:
+		{
+			return "limina_child";
+		}
+		case NpcActor::Kind::Elder:
+		{
+			return "limina_elder";
+		}
+		case NpcActor::Kind::Adult:
+		{
+			switch (style)
+			{
+			case Regions::Style::Light:
+			{
+				return "treuga_light_neighbour";
+			}
+			case Regions::Style::Dark:
+			{
+				return "treuga_dark_neighbour";
+			}
+			case Regions::Style::Ashen:
+			{
+				return "refugee_widow";
+			}
+			case Regions::Style::Mixed:
+			{
+				return "treuga_guide";
+			}
+			default:
+			{
+				return "wayfarer";
+			}
+			}
+		}
+		default:
+		{
+			return nullptr;
+		}
+		}
+	}
+}
+
 NpcActor::NpcActor(Kind kind, Regions::Style style, int conversation)
 	: m_Kind(kind)
 	, m_Style(style)
 	, m_Conversation(conversation)
 {
 	m_Time = Random::Unit() * 10.f;
+	m_Look = NpcLooks::Find(DefaultLook(kind, style));
+}
+
+void NpcActor::SetLook(const char* id)
+{
+	int look = NpcLooks::Find(id);
+	if (look >= 0)
+	{
+		m_Look = look;
+	}
 }
 
 int NpcActor::Conversation() const
@@ -123,6 +201,22 @@ void NpcActor::OnUpdate(const ActorContext& ctx)
 	{
 		m_Facing = (ctx.playerX < WorldX()) ? -1.f : 1.f;
 	}
+	// The model turns toward him by the shorter way, at its own speed.
+	if (dc * dc + dr * dr <= kNoticeRange * kNoticeRange && dc * dc + dr * dr > 0.01f)
+	{
+		const float kPi = 3.14159265f;
+		float turn = atan2f(dc, dr) - m_Yaw;
+		while (turn > kPi)
+		{
+			turn -= 2.f * kPi;
+		}
+		while (turn < -kPi)
+		{
+			turn += 2.f * kPi;
+		}
+		float step = Tuning::Model::kNpcTurnSpeed * ctx.deltaTime;
+		m_Yaw += (turn > step) ? step : ((turn < -step) ? -step : turn);
+	}
 }
 
 void NpcActor::OnDraw(DrawList& out, const ActorContext& ctx) const
@@ -137,6 +231,10 @@ void NpcActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	float groundY = y + WorldGrid::GroundHeightAt(WorldX(), WorldY());
 	float depth = WorldGrid::TileDepth(WorldX(), WorldY()) + 0.6f;
 
+	if (DrawModel(out, depth, x, groundY))
+	{
+		return;
+	}
 	if (m_Kind == Kind::Kinis)
 	{
 		DrawKinis(out, depth, x, groundY);

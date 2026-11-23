@@ -48,6 +48,14 @@ namespace
 	{
 		float color[3] = { 0.5f, 0.5f, 0.5f };
 		float glow = 0.f;
+		// Which npc_* slot it is, or -1: those are repainted per person.
+		int slot = -1;
+	};
+
+	const char* const kNpcSlotNames[Models::NpcSlotCount] =
+	{
+		"npc_main", "npc_under", "npc_trim", "npc_metal", "npc_leather", "npc_accent", "npc_skin", "npc_hair",
+		"npc_eye", "npc_wood",
 	};
 
 	struct Mesh
@@ -58,6 +66,11 @@ namespace
 		float max[3] = { 0.f, 0.f, 0.f };
 	};
 
+	// Every vertex, kept after loading so persons can be put together from
+	// them, and the npc_* slot each came from (-1 for any other).
+	std::vector<float> s_Vertices;
+	std::vector<signed char> s_Slots;
+	bool s_Dirty = false;
 	std::vector<Mesh> s_Meshes;
 	std::unordered_map<std::string, int> s_Names;
 	GLuint s_Buffer = 0;
@@ -84,6 +97,13 @@ namespace
 			{
 				words >> current;
 				materials[current] = Material();
+				for (int slot = 0; slot < Models::NpcSlotCount; slot++)
+				{
+					if (current == kNpcSlotNames[slot])
+					{
+						materials[current].slot = slot;
+					}
+				}
 			}
 			else if (key == "Kd" && !current.empty())
 			{
@@ -242,6 +262,7 @@ namespace
 						vertices.push_back(material.color[1]);
 						vertices.push_back(material.color[2]);
 						vertices.push_back(material.glow);
+						s_Slots.push_back((signed char)material.slot);
 
 						Mesh& entry = s_Meshes[mesh];
 						for (int axis = 0; axis < 3; axis++)
@@ -277,7 +298,7 @@ bool Models::Load()
 	}
 
 	std::unordered_map<std::string, Material> materials = ReadMaterials(root + "Materials.mtl");
-	std::vector<float> vertices;
+	std::vector<float>& vertices = s_Vertices;
 	for (size_t i = 0; i < sizeof(kFiles) / sizeof(kFiles[0]); i++)
 	{
 		ReadObj(root + kFiles[i], materials, vertices);
@@ -308,6 +329,9 @@ void Models::Unload()
 	}
 	s_Meshes.clear();
 	s_Names.clear();
+	s_Vertices.clear();
+	s_Slots.clear();
+	s_Dirty = false;
 	s_Loaded = false;
 }
 
@@ -356,4 +380,74 @@ float Models::FitScale(int mesh, float tiles)
 GLuint Models::VertexBuffer()
 {
 	return s_Buffer;
+}
+
+int Models::Compose(const char* name, const char* const* parts, int partCount, const Paint& paint)
+{
+	if (!s_Loaded)
+	{
+		return -1;
+	}
+	Mesh entry;
+	entry.first = (int)(s_Vertices.size() / kVertexFloats);
+	entry.min[0] = entry.min[1] = entry.min[2] = 1e9f;
+	entry.max[0] = entry.max[1] = entry.max[2] = -1e9f;
+
+	for (int i = 0; i < partCount; i++)
+	{
+		int part = Find(parts[i]);
+		if (part < 0)
+		{
+			continue;
+		}
+		int from = s_Meshes[part].first;
+		int count = s_Meshes[part].count;
+		for (int v = from; v < from + count; v++)
+		{
+			// Copied out first: the vector may move when it grows.
+			float copy[kVertexFloats];
+			for (int k = 0; k < kVertexFloats; k++)
+			{
+				copy[k] = s_Vertices[(size_t)v * kVertexFloats + k];
+			}
+			size_t at = s_Vertices.size();
+			s_Vertices.insert(s_Vertices.end(), copy, copy + kVertexFloats);
+			int slot = s_Slots[v];
+			s_Slots.push_back((signed char)slot);
+			if (slot >= 0 && paint.set[slot])
+			{
+				s_Vertices[at + 6] = paint.color[slot][0];
+				s_Vertices[at + 7] = paint.color[slot][1];
+				s_Vertices[at + 8] = paint.color[slot][2];
+			}
+			for (int axis = 0; axis < 3; axis++)
+			{
+				float p = s_Vertices[at + axis];
+				entry.min[axis] = (p < entry.min[axis]) ? p : entry.min[axis];
+				entry.max[axis] = (p > entry.max[axis]) ? p : entry.max[axis];
+			}
+		}
+	}
+	entry.count = (int)(s_Vertices.size() / kVertexFloats) - entry.first;
+	if (entry.count == 0)
+	{
+		return -1;
+	}
+	int mesh = (int)s_Meshes.size();
+	s_Meshes.push_back(entry);
+	s_Names[name] = mesh;
+	s_Dirty = true;
+	return mesh;
+}
+
+void Models::Commit()
+{
+	if (!s_Dirty || s_Buffer == 0)
+	{
+		return;
+	}
+	glBindBuffer(GL_ARRAY_BUFFER, s_Buffer);
+	glBufferData(GL_ARRAY_BUFFER, s_Vertices.size() * sizeof(float), s_Vertices.data(), GL_STATIC_DRAW);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	s_Dirty = false;
 }

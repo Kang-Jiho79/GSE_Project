@@ -10,6 +10,8 @@ but WITHOUT ANY WARRANTY.
 
 #include "stdafx.h"
 #include "GameState.h"
+#include "Models.h"
+#include "NpcLooks.h"
 
 const float kScreenShare = 0.9f; // the most of the screen the window may take
 
@@ -98,6 +100,8 @@ int main(int argc, char **argv)
 
 	// The models first: the renderer sets up their drawing only if they are in.
 	Models::Load();
+	// The people put together from its pieces: before the renderer reads the buffer.
+	NpcLooks::Build();
 	g_Renderer = new Renderer(WINDOW_SIZE_X, WINDOW_SIZE_Y);
 	if (!g_Renderer->IsInitialized())
 	{
