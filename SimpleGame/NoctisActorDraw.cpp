@@ -19,6 +19,7 @@
 #include "Random.h"
 #include <cmath>
 #include "NoctisActorInternal.h"
+#include "BossRig.h"
 
 // How the dark's king is drawn: his body and blade, his telegraphs, and his likenesses.
 
@@ -59,9 +60,60 @@ namespace
 	}
 }
 
-void NoctisActor::DrawLikeness(DrawList& out, float depth, float x, float groundY) const
+void NoctisActor::DrawLikeness(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY,
+	float worldX, float worldY) const
 {
-	DrawBody(out, depth, x, groundY, false);
+	if (!DrawModel(out, ctx, depth, x, groundY, worldX, worldY, false))
+	{
+		DrawBody(out, depth, x, groundY, false);
+	}
+}
+
+bool NoctisActor::DrawModel(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY, float worldX,
+	float worldY, bool shadow) const
+{
+	BossRig::Pose pose;
+	pose.x = x;
+	pose.groundY = groundY;
+	pose.depth = depth;
+	pose.worldX = worldX;
+	pose.worldY = worldY;
+	pose.shadow = shadow;
+	BossRig::FaceToward(pose, ctx.playerX, ctx.playerY);
+	pose.gait = m_Gait;
+	pose.moving = m_Moving;
+	pose.time = Time();
+	pose.strike = (m_StrikeFlash > 0.f) ? m_StrikeFlash : 0.f;
+	pose.kneel = Kneel();
+	if (m_State == State::Windup && m_Windup > 0.f)
+	{
+		pose.windup = (m_StateTime < m_Windup) ? m_StateTime / m_Windup : 1.f;
+	}
+
+	bool windup = (m_State == State::Windup);
+	if (m_State == State::Lunge || (windup && m_Blow == Blow::Lunge))
+	{
+		pose.move = BossRig::Move::Lunging;
+	}
+	else if (m_State == State::Counter)
+	{
+		pose.move = BossRig::Move::Counter;
+	}
+	else if (windup && m_Blow == Blow::Cut)
+	{
+		pose.move = BossRig::Move::Cut;
+	}
+	else if (windup && (m_Blow == Blow::Snares || m_Blow == Blow::Shades || m_Blow == Blow::Orbs))
+	{
+		pose.move = BossRig::Move::Casting;
+	}
+	// A cut or a lunge goes the way it was aimed - his own, not a likeness's.
+	if (shadow && (pose.move == BossRig::Move::Cut || pose.move == BossRig::Move::Lunging))
+	{
+		pose.faceCol = m_DirCol;
+		pose.faceRow = m_DirRow;
+	}
+	return BossRig::Draw(out, BossRig::Noctis, pose);
 }
 
 void NoctisActor::DrawTelegraph(DrawList& out, float x, float groundY) const
@@ -259,5 +311,8 @@ void NoctisActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	{
 		out.SetFlash(HitFlash() * 0.75f);
 	}
-	DrawBody(out, depth, x, groundY, true);
+	if (!DrawModel(out, ctx, depth, x, groundY, WorldX(), WorldY(), true))
+	{
+		DrawBody(out, depth, x, groundY, true);
+	}
 }

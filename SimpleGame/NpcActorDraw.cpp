@@ -4,6 +4,7 @@
 #include "WorldGrid.h"
 #include "Models.h"
 #include "NpcLooks.h"
+#include "BossRig.h"
 #include "Palette.h"
 #include "Tuning.h"
 #include <cmath>
@@ -57,6 +58,22 @@ bool NpcActor::DrawModel(DrawList& out, float depth, float x, float groundY) con
 		Shade(out, depth, x, groundY, 22.f);
 		out.AddMesh(mesh, WorldX(), WorldY(), x, groundY, 0.f, Tuning::Model::kThingScale);
 		return true;
+	}
+
+	// Kinis, met on the road, is the same figure he is when he fights.
+	if (m_Kind == Kind::Kinis && BossRig::Ready(BossRig::Kinis))
+	{
+		BossRig::Pose pose;
+		pose.x = x;
+		pose.groundY = groundY;
+		pose.depth = depth;
+		pose.worldX = WorldX();
+		pose.worldY = WorldY();
+		pose.faceCol = sinf(m_Yaw);
+		pose.faceRow = cosf(m_Yaw);
+		pose.time = m_Time;
+		out.AddGlow(depth - 0.02f, x, groundY, 60.f, Palette::kAshVeil.r, Palette::kAshVeil.g, Palette::kAshVeil.b, 0.5f);
+		return BossRig::Draw(out, BossRig::Kinis, pose);
 	}
 
 	// Sunk to the floor in her gown: drawn by hand.

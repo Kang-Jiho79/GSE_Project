@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ShadeActor.h"
+#include "BossRig.h"
 #include "KingActor.h"
 #include "Alignment.h"
 #include "SparkActor.h"
@@ -190,6 +191,27 @@ void ShadeActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	float gr, gg, gb;
 	AlignmentColor::Glow(Alignment::Dark, gr, gg, gb);
 	out.AddGlow(depth - 0.02f, x, groundY, 34.f, gr, gg, gb, 0.7f * height);
+
+	BossRig::Pose pose;
+	pose.x = x;
+	pose.groundY = groundY;
+	pose.depth = depth;
+	pose.worldX = WorldX();
+	pose.worldY = WorldY();
+	BossRig::FaceToward(pose, ctx.playerX, ctx.playerY);
+	if (m_State == State::Windup)
+	{
+		pose.faceCol = m_DirCol;
+		pose.faceRow = m_DirRow;
+	}
+	pose.moving = (m_State == State::Stalk);
+	pose.gait = m_Gait;
+	pose.time = m_Age;
+	pose.windup = windup;
+	if (BossRig::DrawShade(out, pose, (height < 1.f) ? height : 1.f))
+	{
+		return;
+	}
 
 	out.SetFigure(true);
 	const Palette::Color& c = Palette::kShade;

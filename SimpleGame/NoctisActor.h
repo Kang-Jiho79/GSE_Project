@@ -26,7 +26,8 @@ public:
 	// A likeness of his burst on him: the king drinks from it.
 	void Drink(float amount);
 	// Drawn as he stands now, for a likeness of him: no shadow under it.
-	void DrawLikeness(DrawList& out, float depth, float x, float groundY) const;
+	void DrawLikeness(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY, float worldX,
+		float worldY) const;
 
 protected:
 	void Fight(const ActorContext& ctx) override;
@@ -73,6 +74,9 @@ private:
 
 	void DrawTelegraph(DrawList& out, float x, float groundY) const;
 	void DrawBody(DrawList& out, float depth, float x, float groundY, bool shadow) const;
+	// As the model, standing at worldX, worldY; false if there is none.
+	bool DrawModel(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY, float worldX,
+		float worldY, bool shadow) const;
 
 	State m_State = State::Stalk;
 	Blow m_Blow = Blow::Cut;

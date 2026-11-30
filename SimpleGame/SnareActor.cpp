@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "SnareActor.h"
+#include "BossRig.h"
 #include "KingActor.h"
 #include "Alignment.h"
 #include "SparkActor.h"
@@ -111,6 +112,14 @@ void SnareActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	float r, g, b;
 	AlignmentColor::Warning(Alignment::Dark, Palette::kHostileSpellWash, r, g, b);
 
+	// Its thorns, once sprung: pushing up out of the floor, then sinking back.
+	BossRig::Pose pose;
+	pose.x = x;
+	pose.groundY = groundY - kLift;
+	pose.depth = WorldGrid::TileDepth(WorldX(), WorldY()) + 0.6f;
+	pose.worldX = WorldX();
+	pose.worldY = WorldY();
+
 	if (m_Struck)
 	{
 		// The burst: dark welling up out of the ground and draining away.
@@ -118,6 +127,10 @@ void SnareActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		AlignmentColor::Core(Alignment::Dark, r, g, b);
 		out.AddGroundArc(WorldX(), WorldY(), x, groundY, 0.f, Tuning::Noctis::kSnareRadius, 0.f, 2.f * kPi, kSegments,
 			r, g, b, 0.6f * fade);
+		if (fade > 0.f)
+		{
+			BossRig::DrawSnare(out, pose, fade);
+		}
 		return;
 	}
 
@@ -128,6 +141,7 @@ void SnareActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		float radius = Tuning::Noctis::kSnareRadius;
 		out.AddGroundArc(WorldX(), WorldY(), x, groundY, 0.f, radius * progress, 0.f, 2.f * kPi, kSegments, r, g, b, 0.3f);
 		out.AddGroundArc(WorldX(), WorldY(), x, groundY, radius - 0.08f, radius, 0.f, 2.f * kPi, kSegments, r, g, b, 0.7f);
+		BossRig::DrawSnare(out, pose, (progress < 1.f) ? progress : 1.f);
 		return;
 	}
 

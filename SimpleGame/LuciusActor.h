@@ -73,6 +73,8 @@ private:
 	void DrawJudgment(DrawList& out, const ActorContext& ctx, float fill, float alpha, bool burning) const;
 	void DrawSanctuary(DrawList& out, float depth, float x, float groundY) const;
 	void DrawBody(DrawList& out, float depth, float x, float groundY, float worldX, float worldY) const;
+	// As the model; false if there is none, and DrawBody draws him by hand.
+	bool DrawModel(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY) const;
 
 	State m_State = State::Walk;
 	Blow m_Blow = Blow::Volley;

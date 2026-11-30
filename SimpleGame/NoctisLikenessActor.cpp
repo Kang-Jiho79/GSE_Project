@@ -160,5 +160,5 @@ void NoctisLikenessActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	}
 
 	// The king to the life - but no shadow, and a hair off the ground.
-	m_Owner->DrawLikeness(out, depth, x, groundY + Tuning::Noctis::kLikenessLift);
+	m_Owner->DrawLikeness(out, ctx, depth, x, groundY + Tuning::Noctis::kLikenessLift, WorldX(), WorldY());
 }

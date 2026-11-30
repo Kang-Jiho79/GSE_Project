@@ -16,6 +16,7 @@
 #include "ThroneRoomActor.h"
 #include <cmath>
 #include "LuciusActorInternal.h"
+#include "BossRig.h"
 
 // How the light's king is drawn: his body, spear and halo, his telegraphs, judgment and sanctuary.
 
@@ -288,6 +289,40 @@ void LuciusActor::DrawBody(DrawList& out, float depth, float x, float groundY, f
 	out.SetGlow(0.f);
 }
 
+bool LuciusActor::DrawModel(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY) const
+{
+	BossRig::Pose pose;
+	pose.x = x;
+	pose.groundY = groundY;
+	pose.depth = depth;
+	pose.worldX = WorldX();
+	pose.worldY = WorldY();
+	BossRig::FaceToward(pose, ctx.playerX, ctx.playerY);
+	pose.gait = m_Gait;
+	pose.moving = m_Moving;
+	pose.time = Time();
+	pose.strike = (m_StrikeFlash > 0.f) ? m_StrikeFlash : 0.f;
+	pose.kneel = Kneel();
+	pose.reeling = (m_State == State::Stagger);
+	if (m_State == State::Windup && m_Windup > 0.f)
+	{
+		pose.windup = (m_StateTime < m_Windup) ? m_StateTime / m_Windup : 1.f;
+		if (m_Blow == Blow::Volley)
+		{
+			pose.move = BossRig::Move::Volley;
+		}
+		else if (m_Blow == Blow::Judgment)
+		{
+			pose.move = BossRig::Move::Judgment;
+		}
+	}
+	else if (m_State == State::Volley)
+	{
+		pose.move = BossRig::Move::Throwing;
+	}
+	return BossRig::Draw(out, BossRig::Lucius, pose);
+}
+
 void LuciusActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 {
 	float x, y;
@@ -341,7 +376,10 @@ void LuciusActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	{
 		out.SetFlash(HitFlash() * 0.75f);
 	}
-	DrawBody(out, depth, x, groundY, WorldX(), WorldY());
+	if (!DrawModel(out, ctx, depth, x, groundY))
+	{
+		DrawBody(out, depth, x, groundY, WorldX(), WorldY());
+	}
 
 	if (fighting && m_State == State::Sanctuary)
 	{

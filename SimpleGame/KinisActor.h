@@ -58,6 +58,8 @@ private:
 
 	void DrawTelegraph(DrawList& out, float x, float groundY) const;
 	void DrawBody(DrawList& out, float depth, float x, float groundY) const;
+	// As the model; false if there is none.
+	bool DrawModel(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY) const;
 
 	bool m_Provoked = false;
 	bool m_Fallen = false;

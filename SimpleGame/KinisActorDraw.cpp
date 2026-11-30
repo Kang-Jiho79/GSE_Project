@@ -3,6 +3,7 @@
 #include "EnemyProjectileActor.h"
 #include "SceneGraph.h"
 #include "DrawList.h"
+#include "BossRig.h"
 #include "WorldGrid.h"
 #include "Combat.h"
 #include "Impact.h"
@@ -170,6 +171,47 @@ void KinisActor::DrawBody(DrawList& out, float depth, float x, float groundY) co
 	}
 }
 
+bool KinisActor::DrawModel(DrawList& out, const ActorContext& ctx, float depth, float x, float groundY) const
+{
+	if (!BossRig::Ready(BossRig::Kinis))
+	{
+		return false;
+	}
+	BossRig::Pose pose;
+	pose.x = x;
+	pose.groundY = groundY;
+	pose.depth = depth;
+	pose.worldX = WorldX();
+	pose.worldY = WorldY();
+	BossRig::FaceToward(pose, ctx.playerX, ctx.playerY);
+	pose.moving = m_Moving;
+	pose.time = m_Breath;
+	pose.kneel = m_Fallen ? ((m_FallenTime < kKneelTime) ? m_FallenTime / kKneelTime : 1.f) : 0.f;
+	if (!m_Fallen)
+	{
+		pose.strike = (m_StrikeFlash > 0.f) ? m_StrikeFlash : 0.f;
+		if (m_State == State::Windup && m_Windup > 0.f)
+		{
+			pose.windup = (m_StateTime < m_Windup) ? m_StateTime / m_Windup : 1.f;
+		}
+		bool acting = (m_State == State::Windup || pose.strike > 0.f);
+		if (acting)
+		{
+			pose.move = (m_Blow == Blow::Cleave) ? BossRig::Move::Cleave
+				: ((m_Blow == Blow::Lance) ? BossRig::Move::Lance : BossRig::Move::Ring);
+			// The blow goes the way it was aimed.
+			pose.faceCol = m_DirCol;
+			pose.faceRow = m_DirRow;
+		}
+	}
+
+	// The gray pooled about his feet - thinner as he falls.
+	out.AddGlow(depth - 0.02f, x, groundY, 70.f, Palette::kAshVeil.r, Palette::kAshVeil.g, Palette::kAshVeil.b,
+		0.55f * (1.f - pose.kneel * 0.5f));
+	DrawFury(out, depth - 0.005f, x, groundY, 70.f);
+	return BossRig::Draw(out, BossRig::Kinis, pose);
+}
+
 void KinisActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 {
 	float x, y;
@@ -193,5 +235,8 @@ void KinisActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	{
 		out.SetFlash(HitFlash() * 0.75f);
 	}
-	DrawBody(out, depth, x, groundY);
+	if (!DrawModel(out, ctx, depth, x, groundY))
+	{
+		DrawBody(out, depth, x, groundY);
+	}
 }

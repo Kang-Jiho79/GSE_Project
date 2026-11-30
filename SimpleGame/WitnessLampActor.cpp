@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "WitnessLampActor.h"
+#include "BossRig.h"
 #include "KingActor.h"
 #include "SparkActor.h"
 #include "SceneGraph.h"
@@ -104,9 +105,23 @@ void WitnessLampActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	}
 
 	// The lamp itself, hanging in the air, and its light.
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 20.f, 10.f);
+	out.SetGround(false);
 	out.SetGlow(m_Lit ? 0.9f * flicker : 0.f);
 	out.AddGlow(depth + 0.01f, x, groundY + kHang, 34.f * fade, gold.r, gold.g, gold.b, 0.6f * fade * flicker);
+	BossRig::Pose pose;
+	pose.x = x;
+	pose.groundY = groundY;
+	pose.depth = depth;
+	pose.worldX = WorldX();
+	pose.worldY = WorldY();
+	pose.time = m_Age;
+	if (BossRig::DrawLamp(out, pose, fade * flicker))
+	{
+		out.SetGlow(0.f);
+		return;
+	}
 	out.AddDiamond(depth + 0.02f, x, groundY + kHang, 10.f, 16.f, gold.r * fade, gold.g * fade, gold.b * fade, 1.f);
 	out.SetGlow(0.f);
 	out.AddBox(depth + 0.015f, x, groundY + kHang + 8.f, 0.14f, 0.14f, 4.f, 0.5f, 0.45f, 0.35f);

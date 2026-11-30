@@ -59,6 +59,12 @@ namespace
 		"Boss/Boss_LightQueen.obj",
 		"Boss/Boss_DarkKing.obj",
 		"Boss/Boss_DarkQueen.obj",
+		"Boss/Boss_Lucius.obj",
+		"Boss/Boss_Noctis.obj",
+		"Boss/Boss_Kinis.obj",
+		"Boss/Boss_WitnessLamp.obj",
+		"Boss/Boss_Snare.obj",
+		"Boss/Boss_Shade.obj",
 	};
 
 	struct Material
