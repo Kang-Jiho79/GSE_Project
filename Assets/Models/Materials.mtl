@@ -437,3 +437,109 @@ Ka 0 0 0
 Ks 0 0 0
 d 1.0
 Ke 0.250 0.260 0.280
+
+newmtl mon_ash
+Kd 0.460 0.460 0.480
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl mon_ash_dark
+Kd 0.300 0.300 0.330
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl mon_steel
+Kd 0.560 0.570 0.620
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl mon_cloth
+Kd 0.360 0.360 0.390
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl mon_leather
+Kd 0.220 0.200 0.200
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl mon_crack
+Kd 0.090 0.090 0.110
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl mon_light_faded
+Kd 0.800 0.700 0.420
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.400 0.330 0.120
+
+newmtl mon_dark_faded
+Kd 0.480 0.340 0.720
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.220 0.130 0.400
+
+newmtl tp_white
+Kd 0.595 0.595 0.615
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl tp_black
+Kd 0.238 0.231 0.251
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl tp_ash
+Kd 0.400 0.400 0.420
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl tp_soldier
+Kd 0.360 0.350 0.370
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl tp_crack_light
+Kd 1.000 0.850 0.350
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 1.000 0.800 0.300
+
+newmtl tp_crack_dark
+Kd 0.580 0.340 0.920
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.160 0.080 0.300
+
+newmtl tp_arena
+Kd 0.360 0.350 0.370
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl tp_arena_dark
+Kd 0.310 0.300 0.320
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl tp_arena_light
+Kd 0.400 0.390 0.410
+Ka 0 0 0
+Ks 0 0 0
+d 1.0

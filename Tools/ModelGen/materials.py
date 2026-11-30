@@ -94,10 +94,33 @@ HERO = {
 }
 
 
+# Common monsters: ash-grey bodies, a faded trace of their side in the eyes
+# and the sign they bore (mon_light_faded / mon_dark_faded glow faintly).
+MON = {
+    "mon_ash": ((0.46, 0.46, 0.48), None), "mon_ash_dark": ((0.30, 0.30, 0.33), None),
+    "mon_steel": ((0.56, 0.57, 0.62), None), "mon_cloth": ((0.36, 0.36, 0.39), None),
+    "mon_leather": ((0.22, 0.20, 0.20), None), "mon_crack": ((0.09, 0.09, 0.11), None),
+    "mon_light_faded": ((0.80, 0.70, 0.42), (0.40, 0.33, 0.12)),
+    "mon_dark_faded": ((0.48, 0.34, 0.72), (0.22, 0.13, 0.40)),
+}
+
+
+# Tainted pieces: the board's white and black gone 35% to gray
+# (TaintedPieceActor.cpp). Light shines out of the cracks; dark does not.
+BOSS = {
+    "tp_white": ((0.595, 0.595, 0.615), None), "tp_black": ((0.238, 0.231, 0.251), None),
+    "tp_ash": ((0.40, 0.40, 0.42), None), "tp_soldier": ((0.36, 0.35, 0.37), None),
+    "tp_crack_light": ((1.00, 0.85, 0.35), (1.00, 0.80, 0.30)),
+    "tp_crack_dark": ((0.58, 0.34, 0.92), (0.16, 0.08, 0.30)),
+    "tp_arena": ((0.36, 0.35, 0.37), None), "tp_arena_dark": ((0.31, 0.30, 0.32), None),
+    "tp_arena_light": ((0.40, 0.39, 0.41), None),
+}
+
+
 def write_mtl(path):
     lines = ["# The Darkest Light - material slots (neutral defaults).",
              "# npc_* slots are recoloured per NPC by the game (see NpcParts.json)."]
-    for name, (kd, ke) in list(NPC_SLOTS.items()) + list(ENV.items()) + list(HERO.items()):
+    for name, (kd, ke) in list(NPC_SLOTS.items()) + list(ENV.items()) + list(HERO.items()) + list(MON.items()) + list(BOSS.items()):
         lines += ["", "newmtl %s" % name, "Kd %.3f %.3f %.3f" % kd, "Ka 0 0 0", "Ks 0 0 0", "d 1.0"]
         if ke:
             lines.append("Ke %.3f %.3f %.3f" % ke)

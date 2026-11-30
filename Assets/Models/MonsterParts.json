@@ -1,0 +1,263 @@
+{
+ "convention": "Y up, +Z forward, metres, origin = ground point between the feet. Weapons have their origin at the grip",
+ "bodyNote": "ash-grey bodies; mon_light_faded / mon_dark_faded (eyes, signs) glow faintly",
+ "glowMaterials": [
+  "mon_light_faded",
+  "mon_dark_faded"
+ ],
+ "monsters": {
+  "LightKnight": {
+   "heightMetres": 1.95,
+   "alignment": "Light",
+   "role": "melee",
+   "joints": {
+    "ArmR": [
+     0.4,
+     1.38,
+     0
+    ],
+    "ArmL": [
+     -0.4,
+     1.38,
+     0
+    ],
+    "LegR": [
+     0.14,
+     0.66,
+     0
+    ],
+    "LegL": [
+     -0.14,
+     0.66,
+     0
+    ],
+    "Head": [
+     0,
+     1.46,
+     0
+    ],
+    "Torso": [
+     0,
+     0.62,
+     0
+    ],
+    "HandGrip": [
+     0.4,
+     0.62,
+     0.05
+    ]
+   },
+   "anchors": {
+    "swordTip": [
+     0,
+     1.3,
+     0
+    ],
+    "shieldFront": [
+     -0.52,
+     1.02,
+     0.31
+    ],
+    "halo": [
+     0,
+     2.16,
+     0
+    ]
+   },
+   "note": "windup: sword raised high behind the head; shield on ArmL side (-X) faces the target",
+   "parts": [
+    "Monster_LightKnight_LegR",
+    "Monster_LightKnight_LegL",
+    "Monster_LightKnight_Torso",
+    "Monster_LightKnight_Head",
+    "Monster_LightKnight_Halo",
+    "Monster_LightKnight_ArmR",
+    "Monster_LightKnight_ArmL",
+    "Monster_LightKnight_Sword",
+    "Monster_LightKnight_Shield"
+   ],
+   "file": "Monster/Monster_LightKnight.obj"
+  },
+  "DarkKnight": {
+   "heightMetres": 1.6,
+   "alignment": "Dark",
+   "role": "melee, charges",
+   "joints": {
+    "ArmR": [
+     0.42,
+     1.2,
+     0.06
+    ],
+    "ArmL": [
+     -0.42,
+     1.2,
+     0.06
+    ],
+    "LegR": [
+     0.17,
+     0.68,
+     0
+    ],
+    "LegL": [
+     -0.17,
+     0.68,
+     0
+    ],
+    "Head": [
+     0,
+     1.2,
+     0.3
+    ],
+    "Torso": [
+     0,
+     0.66,
+     0
+    ],
+    "HandGripR": [
+     0.38,
+     0.56,
+     0.34
+    ],
+    "HandGripL": [
+     -0.38,
+     0.56,
+     0.34
+    ]
+   },
+   "anchors": {
+    "bladeTipR": [
+     0,
+     0.98,
+     0.28
+    ],
+    "bladeTipL": [
+     0,
+     0.98,
+     0.28
+    ]
+   },
+   "note": "always hunched; Blade pieces have their origin at the grip, place at HandGripR/L. In a charge: lean the Torso/Head further forward and trail the blades",
+   "parts": [
+    "Monster_DarkKnight_LegR",
+    "Monster_DarkKnight_LegL",
+    "Monster_DarkKnight_Torso",
+    "Monster_DarkKnight_Head",
+    "Monster_DarkKnight_ArmR",
+    "Monster_DarkKnight_ArmL",
+    "Monster_DarkKnight_BladeR",
+    "Monster_DarkKnight_BladeL"
+   ],
+   "file": "Monster/Monster_DarkKnight.obj"
+  },
+  "LightMage": {
+   "heightMetres": 2.05,
+   "alignment": "Light",
+   "role": "ranged, stands and chants",
+   "joints": {
+    "ArmR": [
+     0.38,
+     1.42,
+     0
+    ],
+    "ArmL": [
+     -0.38,
+     1.42,
+     0
+    ],
+    "Head": [
+     0,
+     1.52,
+     0
+    ],
+    "Torso": [
+     0,
+     1.0,
+     0
+    ],
+    "HandGrip": [
+     0.32,
+     0.94,
+     0.26
+    ]
+   },
+   "anchors": {
+    "orb": [
+     0,
+     1.32,
+     0
+    ],
+    "castOrigin": [
+     0,
+     1.32,
+     0
+    ]
+   },
+   "note": "no legs: it glides, the robe hides any stride. The staff tips forward and the orb swells when it casts",
+   "parts": [
+    "Monster_LightMage_Robe",
+    "Monster_LightMage_Torso",
+    "Monster_LightMage_Head",
+    "Monster_LightMage_ArmR",
+    "Monster_LightMage_ArmL",
+    "Monster_LightMage_Staff"
+   ],
+   "file": "Monster/Monster_LightMage.obj"
+  },
+  "DarkMage": {
+   "heightMetres": 1.9,
+   "floatHeight": 0.3,
+   "alignment": "Dark",
+   "role": "ranged, circles while casting",
+   "joints": {
+    "ArmR": [
+     0.24,
+     1.6600000000000001,
+     0
+    ],
+    "ArmL": [
+     -0.24,
+     1.6600000000000001,
+     0
+    ],
+    "Head": [
+     0,
+     1.68,
+     0
+    ],
+    "Torso": [
+     0,
+     1.3,
+     0
+    ],
+    "Orb": [
+     0,
+     1.3800000000000001,
+     0.56
+    ]
+   },
+   "anchors": {
+    "orb": [
+     0,
+     1.3800000000000001,
+     0.56
+    ],
+    "castOrigin": [
+     0,
+     1.3800000000000001,
+     0.56
+    ]
+   },
+   "note": "hangs 0.3 m off the ground (draw a smaller, fainter shadow); the Orb piece sits between the hands and swells as it casts",
+   "parts": [
+    "Monster_DarkMage_Cloak",
+    "Monster_DarkMage_Hem",
+    "Monster_DarkMage_Torso",
+    "Monster_DarkMage_Head",
+    "Monster_DarkMage_ArmR",
+    "Monster_DarkMage_ArmL",
+    "Monster_DarkMage_Orb"
+   ],
+   "file": "Monster/Monster_DarkMage.obj"
+  }
+ }
+}

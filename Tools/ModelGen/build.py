@@ -20,9 +20,11 @@ sys.path.insert(0, HERE)
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "Assets", "Models")
 
+import boss_parts as BP
 import env_models
 import hero_parts as HP
 import materials as M
+import monster_parts as MP
 import npc_parts as NP
 import npc_presets as PR
 import render as R
@@ -256,8 +258,86 @@ def preview_hero(hero_lib):
     print("preview Hero.png")
 
 
+def write_monsters(mon_lib, mon_meta):
+    os.makedirs(os.path.join(OUT, "Monster"), exist_ok=True)
+    for name, objs in mon_lib.items():
+        write_obj(os.path.join(OUT, "Monster", name + ".obj"), objs,
+                  "Common monster: %s. Objects: %s" % (name, ", ".join(o.name for o in objs)), "../Materials.mtl")
+    out = {"convention": "Y up, +Z forward, metres, origin = ground point between the feet. Weapons have their origin at the grip",
+           "bodyNote": "ash-grey bodies; mon_light_faded / mon_dark_faded (eyes, signs) glow faintly",
+           "glowMaterials": [k for k, v in M.MON.items() if v[1]], "monsters": {}}
+    for kind, m in mon_meta.items():
+        m = dict(m)
+        m["file"] = "Monster/Monster_%s.obj" % kind
+        out["monsters"][kind] = m
+    with open(os.path.join(OUT, "MonsterParts.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+
+
+def preview_monsters(mon_lib):
+    os.makedirs(os.path.join(OUT, "Preview"), exist_ok=True)
+    colors = {k: v[0] for k, v in M.MON.items()}
+    cv = R.Canvas(1600, 800, (0.62, 0.64, 0.70))
+    cell = 400
+    held = {"LightKnight": {"Sword": (.40, .62, .05)}, "DarkKnight": {"BladeR": (.38, .56, .34), "BladeL": (-.38, .56, .34)},
+            "LightMage": {"Staff": (.32, .94, .26)}, "DarkMage": {"Orb": (0, .30 + 1.08, .56)}}
+    for row, (yaw, pitch) in enumerate([(25, 15), (205, 15)]):
+        for i, kind in enumerate(MP.KINDS):
+            objs = []
+            for o in mon_lib["Monster_" + kind]:
+                part = o.name.split("_", 2)[2]
+                if part in held[kind]:
+                    d = held[kind][part]
+                    o = o.copy_as(o.name, lambda fs, d=d: move(fs, *d))
+                objs.append(o)
+            R.draw_objs(cv, objs, colors, i * cell + cell // 2, 360 + row * 400, 150, yaw, pitch)
+    R.write_png(os.path.join(OUT, "Preview", "Monsters.png"), cv.w, cv.h, cv.pix)
+    print("preview Monsters.png")
+
+
+def write_bosses(boss_lib, boss_meta):
+    os.makedirs(os.path.join(OUT, "Boss"), exist_ok=True)
+    for name, objs in boss_lib.items():
+        write_obj(os.path.join(OUT, "Boss", name + ".obj"), objs,
+                  "%s. Objects: %s" % (name, ", ".join(o.name for o in objs)), "../Materials.mtl")
+    out = {"convention": "Y up, +Z = facing, metres, origin = centre of the foot on the ground",
+           "glowMaterials": [k for k, v in M.BOSS.items() if v[1]], "bosses": {}}
+    for kind, m in boss_meta.items():
+        m = dict(m)
+        m["file"] = "Boss/Boss_%s.obj" % kind
+        out["bosses"][kind] = m
+    with open(os.path.join(OUT, "BossParts.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+
+
+def preview_bosses(boss_lib):
+    os.makedirs(os.path.join(OUT, "Preview"), exist_ok=True)
+    colors = {k: v[0] for k, v in M.BOSS.items()}
+    cv = R.Canvas(1600, 820, (0.62, 0.64, 0.70))
+    # Top row: each piece hurt to the full (all cracks). Bottom: the pawn promoted, soldier, stones.
+    for i, name in enumerate(BP.PIECES):
+        objs = [o for o in boss_lib["Boss_" + name] if not o.name.endswith("_Crown")]
+        R.draw_objs(cv, objs, colors, 270 + i * 530, 390, 140, 30, 22)
+    R.draw_objs(cv, boss_lib["Boss_TaintedPawn"], colors, 270, 790, 140, 15, 22)
+    R.draw_objs(cv, boss_lib["Boss_PawnSoldier"], colors, 640, 770, 140, 25, 25)
+    for i, o in enumerate(boss_lib["Boss_Stones"]):
+        R.draw_objs(cv, [o], colors, 890 + i * 260, 770, 140, 35, 25)
+    R.write_png(os.path.join(OUT, "Preview", "Bosses_Tainted.png"), cv.w, cv.h, cv.pix)
+    print("preview Bosses_Tainted.png")
+
+
 def main():
     check_unique(PR.PRESETS)
+    boss_lib, boss_meta = BP.build_all()
+    write_bosses(boss_lib, boss_meta)
+    print("Boss meshes: %d (%d tris)" % (sum(len(v) for v in boss_lib.values()), sum(o.tris() for v in boss_lib.values() for o in v)))
+    if "--no-preview" not in sys.argv:
+        preview_bosses(boss_lib)
+    mon_lib, mon_meta = MP.build_all()
+    write_monsters(mon_lib, mon_meta)
+    print("Monster meshes: %d (%d tris)" % (sum(len(v) for v in mon_lib.values()), sum(o.tris() for v in mon_lib.values() for o in v)))
+    if "--no-preview" not in sys.argv:
+        preview_monsters(mon_lib)
     npc_lib = NP.build_all()
     env_lib = env_models.build_all()
     hero_lib = HP.build_all()

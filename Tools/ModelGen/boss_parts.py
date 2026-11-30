@@ -1,0 +1,230 @@
+"""The tainted pieces of the god's set (field bosses), their soldiers and the
+stones the rook raises.
+
+The shapes keep the grammar of TaintedPieceActor: a stepped pedestal, a
+column narrowing as it rises, a collar, then the head - with the same
+proportions (a screen pixel up = 1/31.35 m, a tile = 1.25 m). Eight cracks are
+separate objects, in the order the game opens them as the piece is hurt.
+Origin: centre of the foot on the ground, +Z = the way it faces.
+"""
+import math
+import random
+from lowpoly import *
+
+PX = 1.0 / 31.35
+TILE = 1.25
+
+# TaintedPieceActor.cpp: where the eight cracks lie (pixels up, across, long).
+CRACK_UP = [18, 30, 12, 24, 36, 8, 28, 40]
+CRACK_ACROSS = [-4, 5, 6, -6, 2, -2, -1, 4]
+CRACK_LEN = [10, 8, 7, 9, 6, 5, 8, 5]
+
+PIECES = ["TaintedPawn", "TaintedBishop", "TaintedRook"]
+ORIGIN = {"TaintedPawn": "Dark", "TaintedBishop": "Light", "TaintedRook": "Mixed"}
+
+
+class Stack:
+    """Tapered stone blocks one on another; remembers its outline for cracks."""
+
+    def __init__(self, sides):
+        self.sides = sides
+        self.rows = []   # (y0, y1, half0, half1)
+
+    def block(self, o, mat, y_px, h_px, foot_tiles, taper):
+        y, h = y_px * PX, h_px * PX
+        w0 = foot_tiles * TILE
+        w1 = w0 * taper
+        if self.sides == 4:
+            o.add(mat, frustum(0, y, 0, w0, w0, w1, w1, h))
+        else:
+            k = 1.0 / math.cos(math.pi / 8)       # so the flats are as wide as the square would be
+            o.add(mat, frustum(0, y, 0, w0 * k, w0 * k, w1 * k, w1 * k, h, sides=8, rot=math.pi / 8))
+        self.rows.append((y, y + h, w0 / 2, w1 / 2))
+
+    def half(self, y):
+        best = 0.0
+        for y0, y1, a, b in self.rows:
+            if y0 - 1e-6 <= y <= y1 + 1e-6:
+                best = max(best, a + (b - a) * (y - y0) / (y1 - y0))
+        return best
+
+    def surface(self, y, angle):
+        """A point just proud of the stone at height y, `angle` degrees round
+        from the front."""
+        t = math.radians(angle)
+        step = 90.0 if self.sides == 4 else 45.0
+        off = math.radians((angle + step / 2) % step - step / 2)
+        r = (self.half(y) + .014) / math.cos(off)
+        return (r * math.sin(t), y, r * math.cos(t))
+
+
+def _cracks(name, stack, origin):
+    out = []
+    rng = random.Random(hash_name(name))
+    for i in range(8):
+        o = Obj("Boss_%s_Crack%d" % (name, i + 1))
+        light = origin == "Light" or (origin == "Mixed" and i % 2 == 0)
+        mat = "tp_crack_light" if light else "tp_crack_dark"
+        y0 = CRACK_UP[i] * PX
+        length = CRACK_LEN[i] * PX * 1.15
+        for side in (0, 180):                       # front and back
+            ang = side + CRACK_ACROSS[i] * 7.0
+            prev = stack.surface(y0, ang)
+            for k in range(1, 4):
+                ang_k = ang + rng.uniform(-11, 11)
+                p = stack.surface(min(y0 + length * k / 3, stack.rows[-1][1] - .01), ang_k)
+                o.add(mat, taper_rod(prev, p, .05 - .01 * (k - 1), .04 - .01 * (k - 1)))
+                prev = p
+        out.append(o)
+    return out
+
+
+def hash_name(name):
+    return sum(ord(c) * (i + 1) for i, c in enumerate(name))
+
+
+def _ash(name, radius, seed):
+    """The gray crusting up from its foot."""
+    rng = random.Random(seed)
+    o = Obj("Boss_%s_Ash" % name)
+    for i in range(14):
+        a = 2 * math.pi * i / 14 + rng.uniform(-.15, .15)
+        r = radius * rng.uniform(.92, 1.05)
+        base = (r * math.sin(a), 0.0, r * math.cos(a))
+        tip = (base[0] * rng.uniform(.80, 1.12), rng.uniform(.22, .62), base[2] * rng.uniform(.80, 1.12))
+        o.add("tp_ash", taper_rod(base, tip, rng.uniform(.14, .30), 0.0, 5))
+    return o
+
+
+def _shards(name, mats, height, radius, seed):
+    """Chunks broken off it, hanging round the head (the game may circle them)."""
+    rng = random.Random(seed)
+    o = Obj("Boss_%s_Shards" % name)
+    for i in range(7):
+        a = 2 * math.pi * i / 7 + rng.uniform(-.2, .2)
+        c = (radius * math.sin(a), height + rng.uniform(-.35, .35), radius * math.cos(a))
+        s = rng.uniform(.06, .13)
+        o.add(mats[i % len(mats)], rotate(gem(c[0], c[1], c[2], s, s * 1.8, s), rng.uniform(-30, 30), rng.uniform(0, 90),
+                                          rng.uniform(-30, 30), c))
+    return o
+
+
+def _stone(origin, band):
+    white = origin == "Light" or (origin == "Mixed" and band % 2 == 0)
+    return "tp_white" if white else "tp_black"
+
+
+def piece(name):
+    origin = ORIGIN[name]
+    st = Stack(4 if name == "TaintedRook" else 8)
+    st0, st1 = _stone(origin, 0), _stone(origin, 1)
+    ped = Obj("Boss_%s_Pedestal" % name)
+    st.block(ped, st0, 0, 6, 1.4, .9)
+    st.block(ped, st1, 6, 5, 1.15, .85)
+    col = Obj("Boss_%s_Column" % name)
+    st.block(col, st0, 11, 30, .75, .75)
+    collar = Obj("Boss_%s_Collar" % name)
+    st.block(collar, st1, 41, 4, .95, 1.0)
+    head = Obj("Boss_%s_Head" % name)
+    extra = []
+    if name == "TaintedPawn":
+        st.block(head, st0, 45, 6, .45, 1.3)
+        st.block(head, st1, 51, 12, .6, 1.15)
+        st.block(head, st0, 63, 7, .7, .35)
+        top = 70 * PX
+        crown = Obj("Boss_TaintedPawn_Crown")          # promoted only
+        y = 67 * PX
+        crown.add("tp_black", rod_ring(0, y, 0, .36, .09, 8))
+        for i in range(5):
+            x = (i - 2) * .16
+            tall = .42 if i == 2 else .28
+            crown.add("tp_black", spike((x, y, .30 - abs(x) * .3), (x * 1.35, y + tall + .12, .34 - abs(x) * .3), .12))
+            crown.add("tp_black", spike((x, y, -.28), (x * 1.35, y + tall, -.36), .11))
+        crown.add("tp_crack_dark", gem(0, y + .06, .40, .09, .07, .05))
+        extra.append(crown)
+    elif name == "TaintedBishop":
+        st.block(head, st1, 45, 4, .5, 1.3)
+        st.block(head, st0, 49, 20, .58, .4)
+        st.block(head, st1, 69, 4, .16, .6)
+        top = 73 * PX
+        head.add(st1, spike((0, top, 0), (0, top + .20, 0), .09))
+        slit = Obj("Boss_TaintedBishop_Slit")           # the split down the mitre
+        a, b = st.surface(53 * PX, -16), st.surface(66 * PX, 14)
+        slit.add("tp_crack_light", taper_rod(a, b, .075, .045))
+        extra.append(slit)
+    else:
+        st.block(head, st0, 45, 12, .9, 1.08)
+        y = 57 * PX
+        for i, (sx, sz) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+            head.add("tp_white" if i % 2 == 0 else "tp_black", box_base(sx * .47, y, sz * .47, .30, .30, .30))
+        for sx, sz in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            head.add("tp_black" if sz else "tp_white", box_base(sx * .50, y, sz * .50, .22 if sz else .12, .14, .12 if sz else .22))
+        top = y + .30
+        slits = Obj("Boss_TaintedRook_Slits")           # arrow slits on its four faces, light and dark
+        for ang in (0, 90, 180, 270):
+            a, b = st.surface(23 * PX, ang), st.surface(33 * PX, ang)
+            slits.add("tp_crack_light" if ang in (0, 180) else "tp_crack_dark", taper_rod(a, b, .07, .07))
+        extra.append(slits)
+    mats = ["tp_white", "tp_black"] if origin == "Mixed" else [_stone(origin, 0), "tp_ash"]
+    parts = [ped, col, collar, head] + extra + _cracks(name, st, origin)
+    parts += [_ash(name, .86, hash_name(name)), _shards(name, mats, top - .45, 1.0 if name == "TaintedRook" else .82, len(name))]
+    meta = {"heightMetres": round(top, 2), "origin": origin,
+            "stone": [p.name for p in (ped, col, collar, head)],
+            "cracksInOrder": ["Boss_%s_Crack%d" % (name, i + 1) for i in range(8)],
+            "cracksShown": "2 at full health, up to 8 as health falls; none on a fallen piece",
+            "extras": [p.name for p in extra], "ash": "Boss_%s_Ash" % name, "shards": "Boss_%s_Shards" % name}
+    if name == "TaintedPawn":
+        meta["promoted"] = "show Boss_TaintedPawn_Crown and scale the whole piece 1.3"
+    return parts, meta
+
+
+def soldier():
+    st = Stack(8)
+    body = Obj("Boss_PawnSoldier_Body")
+    st.block(body, "tp_soldier", 0, 4, .8, .85)
+    st.block(body, "tp_soldier", 4, 14, .45, .75)
+    st.block(body, "tp_soldier", 18, 8, .4, 1.2)
+    st.block(body, "tp_soldier", 26, 5, .48, .4)
+    crack = Obj("Boss_PawnSoldier_Crack")
+    for side in (0, 180):
+        a, b, c = st.surface(10 * PX, side + 12), st.surface(14 * PX, side + 2), st.surface(18 * PX, side + 16)
+        crack.add("tp_crack_dark", taper_rod(a, b, .045, .04) + taper_rod(b, c, .04, .02))
+    return [body, crack], {"heightMetres": round(31 * PX, 2), "origin": "Dark", "stone": [body.name], "extras": [crack.name]}
+
+
+def stones():
+    h = 64 * PX
+    p = Obj("Boss_Stone_Pillar")
+    p.add("tp_arena_dark", box_base(0, 0, 0, 1.0, 6 * PX, 1.0))
+    p.add("tp_arena", frustum(0, 6 * PX, 0, .75, .75, .68, .68, h - 12 * PX))
+    p.add("tp_arena_light", box_base(0, h - 6 * PX, 0, .94, 6 * PX, .94))
+    b = Obj("Boss_Stone_PillarBroken")
+    b.add("tp_arena_dark", frustum(0, 0, 0, .875, .875, .70, .70, 10 * PX, dx=.08))
+    for x, z in ((-.2, .1), (.15, -.18), (.25, .2)):
+        b.add("tp_arena", spike((x, 10 * PX, z), (x * 1.3, 10 * PX + .26, z * 1.2), .22))
+    b.add("tp_arena_dark", rotate(box_base(.78, 0, .35, .62, 6 * PX, .38), 0, 25, 0, (.78, 0, .35)))
+    wh = 30 * PX
+    w = Obj("Boss_Stone_Wall")
+    w.add("tp_arena", box_base(0, 0, 0, 1.125, wh, 1.125))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            w.add("tp_arena", box_base(sx * .40, wh, sz * .40, .32, 6 * PX, .32))
+    w.add("tp_arena_dark", box_base(0, wh * .5, 0, 1.15, .05, 1.15))
+    return [p, b, w], {"note": "the rook's pillars and the wall lengths it raises (the wall rises out of and sinks into the board: scale or move it in Y)",
+                       "parts": [p.name, b.name, w.name]}
+
+
+def build_all():
+    """({file: [Obj]}, meta)"""
+    lib, meta = {}, {}
+    for name in PIECES:
+        parts, m = piece(name)
+        lib["Boss_%s" % name] = parts
+        meta[name] = m
+    parts, m = soldier()
+    lib["Boss_PawnSoldier"] = parts
+    meta["PawnSoldier"] = m
+    parts, m = stones()
+    lib["Boss_Stones"] = parts
+    meta["Stones"] = m
+    return lib, meta

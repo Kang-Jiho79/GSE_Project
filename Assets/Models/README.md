@@ -23,6 +23,11 @@
 | `Hero/Hero_Body.obj` | 주인공 몸: Hood, Torso, Cloak, CloakHemDark(-X), CloakHemLight(+X), ArmL/R, LegL/R |
 | `Hero/Hero_Forms.obj` | 폼별 무기(원점 = 손잡이)와 아우라: Light(광탄 파편+구슬) / Dark(그림자 검) / Ash(낫) |
 | `HeroParts.json` | 주인공 파츠 목록, 관절, 폼별 무기·아우라 이름, 다시 칠할 재질 |
+| `Monster/Monster_<종류>.obj` | 일반 몬스터 4종(LightKnight, DarkKnight, LightMage, DarkMage), 부위별 오브젝트 + 무기(원점 = 손잡이) |
+| `MonsterParts.json` | 몬스터별 부위 목록, 관절, 무기·시전 위치, 키·떠 있는 높이 |
+| `Boss/Boss_Tainted<말>.obj` | 잠식된 폰·비숍·룩: 받침대·기둥·목 고리·머리, 균열 8개(체력 순서대로), 잿빛 껍질(Ash), 떠 있는 파편(Shards) |
+| `Boss/Boss_PawnSoldier.obj`, `Boss_Stones.obj` | 졸병 폰, 룩의 돌기둥·부러진 기둥·성벽 |
+| `BossParts.json` | 보스별 부위, 균열 순서, 승격 왕관 |
 | `Env/*.obj` | 나무·바위·폐허·집·신전·제단·수도·알현실·마을 소품·볼거리·보스 자리 |
 | `NpcParts.json` | 슬롯 목록(인덱스 순서), 메시 이름 규칙, 관절 위치, 팔레트·피부·머리색 |
 | `NpcPresets.json` / `.md` | **NPC별 파츠 인덱스** (게임이 읽을 정보) |

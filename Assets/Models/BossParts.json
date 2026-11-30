@@ -1,0 +1,111 @@
+{
+ "convention": "Y up, +Z = facing, metres, origin = centre of the foot on the ground",
+ "glowMaterials": [
+  "tp_crack_light",
+  "tp_crack_dark"
+ ],
+ "bosses": {
+  "TaintedPawn": {
+   "heightMetres": 2.23,
+   "origin": "Dark",
+   "stone": [
+    "Boss_TaintedPawn_Pedestal",
+    "Boss_TaintedPawn_Column",
+    "Boss_TaintedPawn_Collar",
+    "Boss_TaintedPawn_Head"
+   ],
+   "cracksInOrder": [
+    "Boss_TaintedPawn_Crack1",
+    "Boss_TaintedPawn_Crack2",
+    "Boss_TaintedPawn_Crack3",
+    "Boss_TaintedPawn_Crack4",
+    "Boss_TaintedPawn_Crack5",
+    "Boss_TaintedPawn_Crack6",
+    "Boss_TaintedPawn_Crack7",
+    "Boss_TaintedPawn_Crack8"
+   ],
+   "cracksShown": "2 at full health, up to 8 as health falls; none on a fallen piece",
+   "extras": [
+    "Boss_TaintedPawn_Crown"
+   ],
+   "ash": "Boss_TaintedPawn_Ash",
+   "shards": "Boss_TaintedPawn_Shards",
+   "promoted": "show Boss_TaintedPawn_Crown and scale the whole piece 1.3",
+   "file": "Boss/Boss_TaintedPawn.obj"
+  },
+  "TaintedBishop": {
+   "heightMetres": 2.33,
+   "origin": "Light",
+   "stone": [
+    "Boss_TaintedBishop_Pedestal",
+    "Boss_TaintedBishop_Column",
+    "Boss_TaintedBishop_Collar",
+    "Boss_TaintedBishop_Head"
+   ],
+   "cracksInOrder": [
+    "Boss_TaintedBishop_Crack1",
+    "Boss_TaintedBishop_Crack2",
+    "Boss_TaintedBishop_Crack3",
+    "Boss_TaintedBishop_Crack4",
+    "Boss_TaintedBishop_Crack5",
+    "Boss_TaintedBishop_Crack6",
+    "Boss_TaintedBishop_Crack7",
+    "Boss_TaintedBishop_Crack8"
+   ],
+   "cracksShown": "2 at full health, up to 8 as health falls; none on a fallen piece",
+   "extras": [
+    "Boss_TaintedBishop_Slit"
+   ],
+   "ash": "Boss_TaintedBishop_Ash",
+   "shards": "Boss_TaintedBishop_Shards",
+   "file": "Boss/Boss_TaintedBishop.obj"
+  },
+  "TaintedRook": {
+   "heightMetres": 2.12,
+   "origin": "Mixed",
+   "stone": [
+    "Boss_TaintedRook_Pedestal",
+    "Boss_TaintedRook_Column",
+    "Boss_TaintedRook_Collar",
+    "Boss_TaintedRook_Head"
+   ],
+   "cracksInOrder": [
+    "Boss_TaintedRook_Crack1",
+    "Boss_TaintedRook_Crack2",
+    "Boss_TaintedRook_Crack3",
+    "Boss_TaintedRook_Crack4",
+    "Boss_TaintedRook_Crack5",
+    "Boss_TaintedRook_Crack6",
+    "Boss_TaintedRook_Crack7",
+    "Boss_TaintedRook_Crack8"
+   ],
+   "cracksShown": "2 at full health, up to 8 as health falls; none on a fallen piece",
+   "extras": [
+    "Boss_TaintedRook_Slits"
+   ],
+   "ash": "Boss_TaintedRook_Ash",
+   "shards": "Boss_TaintedRook_Shards",
+   "file": "Boss/Boss_TaintedRook.obj"
+  },
+  "PawnSoldier": {
+   "heightMetres": 0.99,
+   "origin": "Dark",
+   "stone": [
+    "Boss_PawnSoldier_Body"
+   ],
+   "extras": [
+    "Boss_PawnSoldier_Crack"
+   ],
+   "file": "Boss/Boss_PawnSoldier.obj"
+  },
+  "Stones": {
+   "note": "the rook's pillars and the wall lengths it raises (the wall rises out of and sinks into the board: scale or move it in Y)",
+   "parts": [
+    "Boss_Stone_Pillar",
+    "Boss_Stone_PillarBroken",
+    "Boss_Stone_Wall"
+   ],
+   "file": "Boss/Boss_Stones.obj"
+  }
+ }
+}
