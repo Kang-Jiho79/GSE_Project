@@ -33,3 +33,4 @@
 - G2b단계 (3D 모델 교체): 수도 성·성문(탑 둘+아치 한 모델, 충돌 탑 위치를 모델 크기에서 계산 `kGateScale`/`kGateTowerOffset`)·알현실 기둥/단/옥좌·볼거리 7종(`LandmarkModels.cpp`)·보스 자리 벽/문턱 기둥/체스 말/거대 킹(`ArenaActor`)을 모델로. 보스 체스 말 몸체는 기울임 지원이 필요해 보류. 다음 G3(NPC), G4(주인공)
 - G3단계 (3D 모델 교체): 마을 사람·사제·왕비·키니스·행상을 NPC 모델로(`NpcActorDraw.cpp`, `NpcLooks`). 파츠를 사람마다 색을 다시 칠해 시작 때 메시 하나로 합침(`Models::Compose`), 배치 때 모습 id를 붙임(`Npcs.cpp`), 이정표·쪽지·등불도 모델. 플레이어 쪽으로 돌고 숨 쉼(`Tuning::Model::kNpc*`). 쓰러진 왕비·모델 없음은 예전 그림. 관절 회전(팔·고개)은 기울임 지원과 함께 보류. 다음 G4(주인공)
 - G4단계 (3D 모델 교체): 주인공을 모델로(`HeroModel`, `PlayerModelDraw.cpp`). 셰이더에 앞뒤·좌우 기울임(pitch/roll, `i_Extra`) 추가 — 관절에서 팔다리를 흔듦(`Models::Rebase`, `DrawList::AddMesh`의 pitch/roll). 걷기·구르기·쓰러짐·공격 뻗기·망토 날림·폼별 무기, 망토 끝단은 균형도 밝기. 효과(글로우·아우라·궤적)는 기존 그대로, 무기 잔상·눈 발광 세기는 보류
+- G5단계 (3D 모델 교체): 일반 몬스터 4종을 모델로(`MonsterRig`, `MonsterRigDraw.cpp`). 땅 위 바라보는 방향으로 몸을 돌림(방패 판정과 일치), 걷기·준비 동작·타격·돌진·마법사 구슬, 어둠 마법사는 떠 있음. 범위 표시·피격 섬광·판정·수치는 그대로 (`Tuning::Model::kMonsterScale`). 다음 G6(보스)

@@ -308,6 +308,9 @@ namespace Tuning
 		const float kNpcBreathPixels = 0.6f;
 		const float kThingScale = 1.f;
 
+		// The common monsters, next to their models' own heights.
+		const float kMonsterScale = 0.8f;
+
 		// The hero as a model: his height next to a man's, how far legs and
 		// arms swing in a stride (radians), how far an arm lifts for each
 		// pixel its hand was reached, how far arms hang out from the sides,

@@ -2,6 +2,7 @@
 #include "MonsterActor.h"
 #include "Quests.h"
 #include "MonsterModels.h"
+#include "MonsterRig.h"
 #include "ParticleActor.h"
 #include "EnemyProjectileActor.h"
 #include "LightningActor.h"
@@ -760,6 +761,8 @@ void MonsterActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	pose.worldX = WorldX();
 	pose.worldY = WorldY();
 	pose.facing = m_Facing;
+	pose.faceCol = m_FaceCol;
+	pose.faceRow = m_FaceRow;
 	pose.gait = m_GaitPhase;
 	pose.moving = m_Moving;
 	pose.time = m_Time;
@@ -780,6 +783,13 @@ void MonsterActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	}
 
 	bool light = IsLight(m_Alignment);
+	// As a jointed model; drawn by hand only if it has none.
+	MonsterRig::Kind rig = IsMage(m_Kind) ? (light ? MonsterRig::LightMage : MonsterRig::DarkMage)
+		: (light ? MonsterRig::LightKnight : MonsterRig::DarkKnight);
+	if (MonsterRig::Draw(out, rig, pose))
+	{
+		return;
+	}
 	if (IsMage(m_Kind))
 	{
 		if (light)

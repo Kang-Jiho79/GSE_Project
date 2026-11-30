@@ -13,6 +13,7 @@ but WITHOUT ANY WARRANTY.
 #include "Models.h"
 #include "NpcLooks.h"
 #include "HeroModel.h"
+#include "MonsterRig.h"
 
 const float kScreenShare = 0.9f; // the most of the screen the window may take
 
@@ -104,6 +105,7 @@ int main(int argc, char **argv)
 	// The people put together from its pieces: before the renderer reads the buffer.
 	NpcLooks::Build();
 	HeroModel::Build();
+	MonsterRig::Build();
 	g_Renderer = new Renderer(WINDOW_SIZE_X, WINDOW_SIZE_Y);
 	if (!g_Renderer->IsInitialized())
 	{

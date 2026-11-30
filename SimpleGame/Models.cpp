@@ -44,6 +44,10 @@ namespace
 		"NPC/NPC_Prop.obj",
 		"Hero/Hero_Body.obj",
 		"Hero/Hero_Forms.obj",
+		"Monster/Monster_LightKnight.obj",
+		"Monster/Monster_DarkKnight.obj",
+		"Monster/Monster_LightMage.obj",
+		"Monster/Monster_DarkMage.obj",
 	};
 
 	struct Material

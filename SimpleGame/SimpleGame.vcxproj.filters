@@ -297,6 +297,9 @@
     <ClInclude Include="SceneInternal.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="MonsterRig.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="HeroModel.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -582,6 +585,12 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="SceneMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="MonsterRig.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="MonsterRigDraw.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="PlayerModelDraw.cpp">

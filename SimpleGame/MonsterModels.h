@@ -17,6 +17,8 @@ namespace MonsterModels
 		float worldX = 0.f;   // feet in the world, for pieces laid flat like a halo
 		float worldY = 0.f;
 		float facing = 1.f;   // +1 toward the right of the screen, -1 the left
+		float faceCol = 1.f;  // the way it faces on the ground, for the model
+		float faceRow = 0.f;
 		float gait = 0.f;     // walk phase, radians
 		bool moving = false;
 		float time = 0.f;
