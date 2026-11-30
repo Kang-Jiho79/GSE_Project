@@ -59,6 +59,28 @@ protected:
 	void OnDraw(DrawList& out, const ActorContext& ctx) const override;
 
 private:
+	// What his body is doing this frame, as OnDraw works it out: how far he is
+	// folded (squash, 1 standing), leaned and bobbing, his legs' swing, how
+	// far each hand is reached (pixels), and how far through his move he is.
+	struct BodyPose
+	{
+		float squash = 1.f;
+		float lean = 0.f;
+		float bob = 0.f;
+		float swing = 0.f;
+		float rightReachX = 0.f;
+		float rightReachY = 0.f;
+		float leftReachX = 0.f;
+		float leftReachY = 0.f;
+		float act = 0.f;
+		float swell = 0.f;
+		float hold = 0.f;
+	};
+	// Draws him as the model (PlayerModelDraw.cpp); false if there is none,
+	// and he is drawn by hand.
+	bool DrawModel(DrawList& out, const ActorContext& ctx, float x, float groundY, float depth,
+		const BodyPose& pose) const;
+
 	void Move(const ActorContext& ctx);
 	void StartDodge(const ActorContext& ctx);
 	// The light's dodge: a flash straight to a spot a little way off.

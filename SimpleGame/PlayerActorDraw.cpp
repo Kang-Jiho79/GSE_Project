@@ -259,7 +259,10 @@ void PlayerActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	}
 	out.SetGlow(0.f);
 
+	// Laid with the ground, so a model standing on it is never under it.
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 26.f, 13.f);
+	out.SetGround(false);
 
 	// Everything from here to the effects is his body.
 	out.SetFigure(true);
@@ -450,6 +453,31 @@ void PlayerActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		upperX = x + lean;
 	}
 	groundY += hop;
+
+	// As a model, if he has one: it takes the place of everything drawn by
+	// hand from here down to his weapon.
+	{
+		BodyPose pose;
+		pose.squash = squash;
+		pose.lean = lean;
+		pose.bob = bob;
+		pose.swing = swing;
+		pose.rightReachX = rightReachX;
+		pose.rightReachY = rightReachY;
+		pose.leftReachX = leftReachX;
+		pose.leftReachY = leftReachY;
+		pose.act = act;
+		pose.swell = swell;
+		pose.hold = hold;
+		if (DrawModel(out, ctx, x, groundY, depth, pose))
+		{
+			out.SetFigure(false);
+			m_LightMoves.Draw(out, *this, x, groundY);
+			m_DarkMoves.Draw(out, *this, x, groundY);
+			m_AshMoves.Draw(out, *this, x, groundY);
+			return;
+		}
+	}
 
 	float legsHeight = kLegsHeight * squash;
 	float torsoHeight = kTorsoHeight * squash;

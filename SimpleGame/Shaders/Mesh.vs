@@ -14,7 +14,7 @@ in float a_Glow;
 in vec4 i_Base;  // x, y, depth, yaw
 in vec4 i_Look;  // scale, shade, fog, flash
 in vec4 i_Tint;  // r, g, b, glow
-in vec4 i_Extra; // figure
+in vec4 i_Extra; // figure, pitch, roll, lift
 
 uniform vec2 u_Scale;            // pixels to clip space, zoom included
 uniform float u_TilesPerMetre;   // across the ground
@@ -34,6 +34,15 @@ void main()
 	float c = cos(i_Base.w);
 	float s = sin(i_Base.w);
 	vec3 p = a_Position * i_Look.x;
+	// Tipped about where it is placed: its top forward (pitch, about the X
+	// axis), then toward +X (roll, about the Z axis) - a limb swinging from
+	// its joint. The normals go with it.
+	float cp = cos(i_Extra.y);
+	float sp = sin(i_Extra.y);
+	float cr = cos(i_Extra.z);
+	float sr = sin(i_Extra.z);
+	p = vec3(p.x, p.y * cp - p.z * sp, p.y * sp + p.z * cp);
+	p = vec3(p.x * cr + p.y * sr, -p.x * sr + p.y * cr, p.z);
 	// Turned about the up axis, then model X along the grid's columns and
 	// model Z along its rows - the same quarter view every tile is drawn in.
 	vec3 turned = vec3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c);
@@ -48,7 +57,9 @@ void main()
 
 	// Lit as the boxes are: tops full, faces toward the lower right a little
 	// less, toward the lower left less again.
-	vec3 n = vec3(a_Normal.x * c + a_Normal.z * s, a_Normal.y, -a_Normal.x * s + a_Normal.z * c);
+	vec3 tipped = vec3(a_Normal.x, a_Normal.y * cp - a_Normal.z * sp, a_Normal.y * sp + a_Normal.z * cp);
+	tipped = vec3(tipped.x * cr + tipped.y * sr, -tipped.x * sr + tipped.y * cr, tipped.z);
+	vec3 n = vec3(tipped.x * c + tipped.z * s, tipped.y, -tipped.x * s + tipped.z * c);
 	float light = max(n.y, 0.0) * 1.0 + max(n.x, 0.0) * 0.70 + max(n.z, 0.0) * 0.44
 		+ max(-n.x, 0.0) * 0.5 + max(-n.z, 0.0) * 0.5 + max(-n.y, 0.0) * 0.3;
 	light = clamp(light, 0.3, 1.0);
@@ -66,5 +77,6 @@ void main()
 
 	v_Color = vec4(color, 1.0);
 	v_Material = vec2(glow, i_Extra.x);
-	v_Height = turned.y;
+	// Above the ground: its height about where it is placed, and that place's.
+	v_Height = turned.y + i_Extra.w;
 }

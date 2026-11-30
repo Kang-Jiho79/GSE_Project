@@ -308,6 +308,21 @@ namespace Tuning
 		const float kNpcBreathPixels = 0.6f;
 		const float kThingScale = 1.f;
 
+		// The hero as a model: his height next to a man's, how far legs and
+		// arms swing in a stride (radians), how far an arm lifts for each
+		// pixel its hand was reached, how far arms hang out from the sides,
+		// how far his body tips and sinks (radians, metres) at the full of a
+		// roll, and how far the cloak trails behind him walking.
+		const float kHeroScale = 0.8f;
+		const float kLegSwing = 0.55f;
+		const float kArmSwing = 0.4f;
+		const float kArmReach = 0.1f;
+		const float kArmHang = 0.1f;
+		const float kFoldPitch = 1.6f;
+		const float kFoldDrop = 0.25f;
+		const float kCloakTrail = 0.25f;
+		const float kCloakFlutter = 0.08f;
+
 		// The capital's gate: one model, towers and arch, drawn this large.
 		// Its two towers stand this many metres (at its own size) either side
 		// of the way through, and are as wide - what the capital's collision

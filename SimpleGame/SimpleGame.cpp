@@ -12,6 +12,7 @@ but WITHOUT ANY WARRANTY.
 #include "GameState.h"
 #include "Models.h"
 #include "NpcLooks.h"
+#include "HeroModel.h"
 
 const float kScreenShare = 0.9f; // the most of the screen the window may take
 
@@ -102,6 +103,7 @@ int main(int argc, char **argv)
 	Models::Load();
 	// The people put together from its pieces: before the renderer reads the buffer.
 	NpcLooks::Build();
+	HeroModel::Build();
 	g_Renderer = new Renderer(WINDOW_SIZE_X, WINDOW_SIZE_Y);
 	if (!g_Renderer->IsInitialized())
 	{

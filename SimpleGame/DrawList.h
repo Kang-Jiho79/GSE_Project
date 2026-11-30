@@ -121,8 +121,13 @@ public:
 	// the up axis and scaled by scale (1 is its size in metres). Lit, fogged
 	// and flashed like any shape; a glowing material glows by glow, and
 	// SetFigure outlines it. tint multiplies its colours.
+	// pitch tips its top forward (+Z) and roll toward +X, in radians, about
+	// where it is placed - a limb swinging from its joint - before it is
+	// turned by yaw. lift is how high above the ground that place is, in
+	// metres: what of a mesh is under the ground is not drawn.
 	void AddMesh(int mesh, float worldX, float worldY, float screenX, float screenY, float yaw, float scale,
-		float glow = 1.f, const Palette::Color* tint = nullptr);
+		float glow = 1.f, const Palette::Color* tint = nullptr, float pitch = 0.f, float roll = 0.f,
+		float lift = 0.f);
 
 	// A dark patch on the ground, so a standing thing does not look pasted on.
 	void AddShadow(float depth, float x, float baseY, float width, float height);

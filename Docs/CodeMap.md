@@ -100,6 +100,7 @@ SimpleGame/
 │  ├─ DialogueBox          대화창 (한 글자씩, 선택지, 끊김·오류 연출), DialogueLog (대화 기록, L)
 │  ├─ NpcActor, Npcs       마을 사람·사제·키니스·행상의 모습과 읽을 것(이정표·쪽지·등불, `IsReadable` → "F 읽기"), 지역별 배치 표(이름 없는 판 포함), 의뢰가 내놓는 것(`SpawnErrands` — 지역이 놓일 때 등불·행상과 둘러싼 잿빛 무리)
 │  ├─ NpcActorDraw, NpcLooks  사람·이정표·쪽지·등불을 모델로 그림(`NpcActor::DrawModel`, 플레이어 쪽으로 돌고 숨 쉼). `NpcLooks`는 사람별 모습(파츠·색)을 시작 때 메시 하나로 합침 — 표 `NpcLooks.Table.inc`는 `Tools/ModelGen/npc_looks.py`가 `NpcPresets.json`에서 생성(직접 고치지 말 것). `Models::Compose`/`Commit`이 재칠한 합성 메시를 만듦
+│  ├─ HeroModel, PlayerModelDraw  주인공 모델: `HeroModel`이 부위를 관절 원점으로 만들고(`Models::Rebase`), `PlayerActor::DrawModel`이 걷기·기울임·팔 뻗기·망토·폼별 무기를 각도로 그림(손그림 몸은 모델이 없을 때만)
 │  ├─ Quests               메인 목표(진행 기록·스토리 플래그로 계산, 저장 안 함, 엔딩 조건·결탁 추궁·킹퀸전은 안내 안 함)와 게시판 의뢰 10개의 표(소탕·탐험·구출·전달, 보상 공개). 처치 집계(`NoteKill` → `Tally`), 달성(`Fulfil` — 대사 끝에서), 보고·보상(`Claim`)
 │  ├─ Prologue             리미나 습격 진행
 │  ├─ StoryEvents          키니스 첫 대면, 구원·엿듣기, 재충돌, 키니스 최종전과 엔딩 진행

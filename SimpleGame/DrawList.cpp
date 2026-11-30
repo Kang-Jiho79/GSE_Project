@@ -115,7 +115,7 @@ void DrawList::SubmitMeshes(Renderer* renderer)
 }
 
 void DrawList::AddMesh(int mesh, float worldX, float worldY, float screenX, float screenY, float yaw, float scale,
-	float glow, const Palette::Color* tint)
+	float glow, const Palette::Color* tint, float pitch, float roll, float lift)
 {
 	if (mesh < 0)
 	{
@@ -139,9 +139,9 @@ void DrawList::AddMesh(int mesh, float worldX, float worldY, float screenX, floa
 	instance.tintB = (tint != nullptr) ? tint->b : 1.f;
 	instance.glow = glow;
 	instance.figure = m_Figure ? 1.f : 0.f;
-	instance.unused0 = 0.f;
-	instance.unused1 = 0.f;
-	instance.unused2 = 0.f;
+	instance.pitch = pitch;
+	instance.roll = roll;
+	instance.lift = lift;
 	m_Meshes.push_back(entry);
 }
 

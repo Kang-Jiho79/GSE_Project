@@ -42,6 +42,8 @@ namespace
 		"NPC/NPC_Headgear.obj",
 		"NPC/NPC_Beard.obj",
 		"NPC/NPC_Prop.obj",
+		"Hero/Hero_Body.obj",
+		"Hero/Hero_Forms.obj",
 	};
 
 	struct Material
@@ -436,6 +438,45 @@ int Models::Compose(const char* name, const char* const* parts, int partCount, c
 	int mesh = (int)s_Meshes.size();
 	s_Meshes.push_back(entry);
 	s_Names[name] = mesh;
+	s_Dirty = true;
+	return mesh;
+}
+
+int Models::Rebase(const char* name, const char* newName, float x, float y, float z)
+{
+	int part = Find(name);
+	if (part < 0)
+	{
+		return -1;
+	}
+	Mesh entry;
+	entry.first = (int)(s_Vertices.size() / kVertexFloats);
+	entry.min[0] = entry.min[1] = entry.min[2] = 1e9f;
+	entry.max[0] = entry.max[1] = entry.max[2] = -1e9f;
+	const float origin[3] = { x, y, z };
+
+	int from = s_Meshes[part].first;
+	int count = s_Meshes[part].count;
+	for (int v = from; v < from + count; v++)
+	{
+		float copy[kVertexFloats];
+		for (int k = 0; k < kVertexFloats; k++)
+		{
+			copy[k] = s_Vertices[(size_t)v * kVertexFloats + k];
+		}
+		for (int axis = 0; axis < 3; axis++)
+		{
+			copy[axis] -= origin[axis];
+			entry.min[axis] = (copy[axis] < entry.min[axis]) ? copy[axis] : entry.min[axis];
+			entry.max[axis] = (copy[axis] > entry.max[axis]) ? copy[axis] : entry.max[axis];
+		}
+		s_Vertices.insert(s_Vertices.end(), copy, copy + kVertexFloats);
+		s_Slots.push_back(s_Slots[v]);
+	}
+	entry.count = count;
+	int mesh = (int)s_Meshes.size();
+	s_Meshes.push_back(entry);
+	s_Names[newName] = mesh;
 	s_Dirty = true;
 	return mesh;
 }

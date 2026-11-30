@@ -53,6 +53,10 @@ namespace Models
 	// One new mesh out of the named meshes put together, their npc_* materials
 	// repainted. Returns its id, or -1. Call Commit when all are made.
 	int Compose(const char* name, const char* const* parts, int partCount, const Paint& paint);
-	// Sends what Compose made to the GPU.
+	// A copy of a mesh with its origin moved to this point (metres), named
+	// newName: a limb whose origin is its joint, so that it swings from
+	// there. Returns its id, or -1. Call Commit when all are made.
+	int Rebase(const char* name, const char* newName, float x, float y, float z);
+	// Sends what Compose and Rebase made to the GPU.
 	void Commit();
 }

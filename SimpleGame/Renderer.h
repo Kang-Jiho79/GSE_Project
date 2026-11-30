@@ -39,7 +39,7 @@ public:
 		float x, y, depth, yaw;
 		float scale, shade, fog, flash;
 		float tintR, tintG, tintB, glow;
-		float figure, unused0, unused1, unused2;
+		float figure, pitch, roll, lift;
 	};
 
 	Renderer(int windowSizeX, int windowSizeY);
