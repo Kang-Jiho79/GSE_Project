@@ -253,6 +253,7 @@
     <ClInclude Include="Models.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="SceneInternal.h" />
+    <ClInclude Include="BossModel.h" />
     <ClInclude Include="MonsterRig.h" />
     <ClInclude Include="HeroModel.h" />
     <ClInclude Include="NpcLooks.h" />
@@ -370,6 +371,8 @@
     <ClCompile Include="SceneRender.cpp" />
     <ClCompile Include="SceneMinimap.cpp" />
     <ClCompile Include="SceneMonitor.cpp" />
+    <ClCompile Include="BossModel.cpp" />
+    <ClCompile Include="BossModelDraw.cpp" />
     <ClCompile Include="MonsterRig.cpp" />
     <ClCompile Include="MonsterRigDraw.cpp" />
     <ClCompile Include="PlayerModelDraw.cpp" />

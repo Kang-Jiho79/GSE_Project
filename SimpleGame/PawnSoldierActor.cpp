@@ -202,7 +202,14 @@ void PawnSoldierActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		}
 	}
 
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 34.f, 17.f);
+	out.SetGround(false);
+	float hopped = (m_State == State::Step) ? sinf(m_StateTime / Tuning::TaintedPawn::kStepTime * 3.14159f) * 4.f : 0.f;
+	if (DrawModel(out, x, groundY, hopped))
+	{
+		return;
+	}
 	out.SetFigure(true);
 	if (m_HitFlash > 0.f)
 	{

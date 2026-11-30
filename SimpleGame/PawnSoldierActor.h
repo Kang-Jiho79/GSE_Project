@@ -34,6 +34,9 @@ private:
 	};
 
 	void PlaceOn(float col, float row);
+	// As a model (BossModelDraw.cpp), hopped this many pixels; false if it
+	// has none.
+	bool DrawModel(DrawList& out, float x, float groundY, float bob) const;
 
 	int m_Col;
 	int m_Row;

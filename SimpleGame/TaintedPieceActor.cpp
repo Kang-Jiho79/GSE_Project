@@ -103,6 +103,30 @@ float TaintedPieceActor::Lift() const
 	return 0.f;
 }
 
+BossModel::Piece TaintedPieceActor::ModelPiece() const
+{
+	return BossModel::None;
+}
+
+float TaintedPieceActor::ModelScale() const
+{
+	return Scale();
+}
+
+bool TaintedPieceActor::ModelCrowned() const
+{
+	return false;
+}
+
+void TaintedPieceActor::Topple(float& angle, float& roll) const
+{
+	float t = m_FallTime / Tuning::TaintedPiece::kToppleTime;
+	float over = (t < kToppleShare) ? t / kToppleShare : 1.f;
+	angle = kToppleAngle * over * over;
+	float rolling = (t > kToppleShare) ? (t - kToppleShare) / (1.f - kToppleShare) : 0.f;
+	roll = kRollDistance * rolling;
+}
+
 void TaintedPieceActor::OnFall(const ActorContext& ctx)
 {
 }
@@ -174,11 +198,7 @@ void TaintedPieceActor::Part(DrawList& out, float depth, float x, float base, fl
 	float facing = m_Fallen ? m_FallFacing : Facing();
 	if (m_Fallen)
 	{
-		float t = m_FallTime / Tuning::TaintedPiece::kToppleTime;
-		float over = (t < kToppleShare) ? t / kToppleShare : 1.f;
-		angle = kToppleAngle * over * over;
-		float rolling = (t > kToppleShare) ? (t - kToppleShare) / (1.f - kToppleShare) : 0.f;
-		roll = kRollDistance * rolling;
+		Topple(angle, roll);
 	}
 	float up = cosf(angle);
 	float side = sinf(angle) * facing;
@@ -323,13 +343,25 @@ void TaintedPieceActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 
 	float lift = Lift();
 	float shadowScale = scale * (1.f - lift / 120.f);
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 70.f * shadowScale, 35.f * shadowScale);
+	out.SetGround(false);
 	DrawFury(out, depth - 0.005f, x, groundY, 70.f * scale);
 
 	out.SetFigure(true);
 	if (HitFlash() > 0.f)
 	{
 		out.SetFlash(HitFlash() * 0.75f);
+	}
+
+	// How many cracks show, and how they beat.
+	int shown = kFirstCracks + (int)((1.f - HealthFraction()) * (kCracks - kFirstCracks) + 0.5f);
+	float beat = IsDormant() ? 0.55f : 0.8f + 0.2f * sinf(Time() * 4.f);
+	if (DrawModel(out, x, groundY, shown, beat))
+	{
+		out.SetFigure(false);
+		out.SetFlash(0.f);
+		return;
 	}
 
 	// A stepped pedestal, a column narrowing as it rises, and a collar.

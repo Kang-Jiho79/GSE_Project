@@ -60,6 +60,10 @@ private:
 
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx, float x, float groundY) const;
 
+	// The piece as a model (BossModelDraw.cpp), its ward this colour; false
+	// if it has none.
+	bool DrawModel(DrawList& out, float x, float groundY, Alignment ward) const;
+
 	Kind m_Kind;
 	int m_Region;
 	State m_State = State::Wait;

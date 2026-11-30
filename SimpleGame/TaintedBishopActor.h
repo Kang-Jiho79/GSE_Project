@@ -23,6 +23,7 @@ protected:
 	void OnReset(const ActorContext& ctx) override;
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx, float x, float groundY) const override;
 	void DrawHead(DrawList& out, float depth, float x, float base, float top) const override;
+	BossModel::Piece ModelPiece() const override { return BossModel::TaintedBishop; }
 
 private:
 	enum class State

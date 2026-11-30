@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BossActor.h"
+#include "BossModel.h"
 
 // A tainted piece (잠식된 신의 말): a piece from the god's board that the gray
 // has eaten into, waiting at the far end of a field region on a board worked
@@ -54,6 +55,11 @@ protected:
 	virtual float Lift() const;
 	// Its board's reach, in squares each way from the centre.
 	virtual int BoardHalf() const;
+	// Which model it is (None: drawn by hand), how large next to that model,
+	// and whether it wears its crown.
+	virtual BossModel::Piece ModelPiece() const;
+	virtual float ModelScale() const;
+	virtual bool ModelCrowned() const;
 
 	// One piece of its body: a tapered box from `from` to `from + height`
 	// pixels up its length, toppled as it falls. foot in tiles.
@@ -82,6 +88,12 @@ protected:
 	bool HasFallen() const;
 
 private:
+	// The whole piece as a model (BossModelDraw.cpp), with this many cracks
+	// showing; false if it has none.
+	bool DrawModel(DrawList& out, float x, float groundY, int cracks, float pulse) const;
+	// Falling: how far it has tipped (radians) and rolled on (pixels).
+	void Topple(float& angle, float& roll) const;
+
 	int m_Region;
 	Origin m_Origin;
 	bool m_Whole = false;

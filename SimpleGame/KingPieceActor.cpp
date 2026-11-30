@@ -346,6 +346,14 @@ void KingPieceActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	// her guard over him, a dome of her colour.
 	float r, g, b;
 	AlignmentColor::Core(m_Light ? Alignment::Light : Alignment::Dark, r, g, b);
+	if (DrawWardModel(out, x, groundY))
+	{
+		if (m_Guarded)
+		{
+			out.AddGlow(depth + 0.2f, x, groundY + 50.f, 90.f, r, g, b, 0.3f * pulse);
+		}
+		return;
+	}
 	out.SetGlow(m_Light ? 0.7f : 0.2f);
 	out.AddGroundArc(WorldX(), WorldY(), x, groundY + 2.f, 1.3f, 1.45f, 0.f, 2.f * kPi, kSegments, r, g, b, 0.7f * pulse);
 	if (m_Guarded)

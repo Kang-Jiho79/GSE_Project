@@ -28,6 +28,7 @@ protected:
 	float Resist(float damage) override;
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx, float x, float groundY) const override;
 	void DrawHead(DrawList& out, float depth, float x, float base, float top) const override;
+	BossModel::Piece ModelPiece() const override { return BossModel::TaintedRook; }
 
 private:
 	enum class State

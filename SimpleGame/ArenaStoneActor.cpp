@@ -135,6 +135,7 @@ void ArenaStoneActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	float depth = WorldGrid::TileDepth(WorldX(), WorldY()) + 0.5f;
 
 	float height = m_Pillar ? kPillarHeight : kWallHeight;
+	float standing = 1.f; // how much of a wall is up out of the board
 	if (!m_Pillar)
 	{
 		// Pushing up out of the board, and sinking back into it.
@@ -144,14 +145,21 @@ void ArenaStoneActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		{
 			return;
 		}
-		height *= rise * sink;
+		standing = rise * sink;
+		height *= standing;
 	}
 	else if (m_Broken)
 	{
 		height = kRubbleHeight;
 	}
 
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 50.f, 25.f);
+	out.SetGround(false);
+	if (DrawModel(out, x, groundY, standing))
+	{
+		return;
+	}
 	if (m_Pillar && !m_Broken)
 	{
 		// A plinth, a shaft, and a capital.

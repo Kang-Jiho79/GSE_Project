@@ -24,6 +24,9 @@ protected:
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx, float x, float groundY) const override;
 	void DrawHead(DrawList& out, float depth, float x, float base, float top) const override;
 	float Scale() const override;
+	BossModel::Piece ModelPiece() const override { return m_Light ? BossModel::LightQueen : BossModel::DarkQueen; }
+	// Her model is already her size.
+	float ModelScale() const override { return 1.f; }
 	int BoardHalf() const override;
 
 private:

@@ -30,6 +30,8 @@ protected:
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx, float x, float groundY) const override;
 	void DrawHead(DrawList& out, float depth, float x, float base, float top) const override;
 	float Scale() const override;
+	BossModel::Piece ModelPiece() const override { return BossModel::TaintedPawn; }
+	bool ModelCrowned() const override { return m_Promoted; }
 
 private:
 	enum class State

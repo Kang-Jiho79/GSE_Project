@@ -432,7 +432,9 @@ void GodPieceActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	}
 
 	float shadowScale = 1.f - m_Lift / 120.f;
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 70.f * shadowScale, 35.f * shadowScale);
+	out.SetGround(false);
 	DrawFury(out, depth - 0.005f, x, groundY, 70.f);
 
 	// Its ward, flickering to the other colour just before it turns over.
@@ -444,6 +446,10 @@ void GodPieceActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	float wardR, wardG, wardB;
 	AlignmentColor::Core(ward, wardR, wardG, wardB);
 	float wardGlow = (ward == Alignment::Light) ? 0.8f : 0.f;
+	if (DrawModel(out, x, groundY, ward))
+	{
+		return;
+	}
 
 	out.SetGlow(wardGlow);
 	out.AddGroundArc(WorldX(), WorldY(), x, groundY + kTelegraphLift, 1.05f, 1.2f, 0.f, 2.f * kPi, kTelegraphSegments,

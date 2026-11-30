@@ -67,6 +67,7 @@ SimpleGame/
 ├─ 보스
 │  ├─ EnemyActor           공격이 닿는 모든 적의 공통 틀 (TakeHit, Shove, Pierce, BodyRadius) — 몬스터와 보스
 │  ├─ BossActor            보스 공통: 잠듦/깨어남, 원위치 복귀, 광폭화, 막힘 먼지, 처치 처리(Defeated), 길이 막히면 옆으로 돌아감(StepAlong)
+│  ├─ BossModel, BossModelDraw  신의 말 모델: `BossModel`이 말별 메시 묶음과 자세(`Pose`)를, `BossModelDraw.cpp`가 잠식된 말(균열·파편·쓰러짐)·킹의 결계/방벽·신의 말(결계 색·표식)·졸병 폰·룩의 돌기둥과 성벽을 그림(모델 없으면 손그림)
 │  ├─ Bosses               지역별 보스 배치 표, 보스 자리(Arena — 잠식된 말·신의 말·키니스 공용), 체스판이 새겨진 보스 자리(HasBoard/BoardCenter, 9×9칸)
 │  ├─ TaintedPieceActor    잠식된 신의 말 공통: 흑백 돌·균열 모델 문법(받침대+기둥+머리), 판 칸 판정·범위 표시, 넘어져 구르는 최후, 소속별 보상
 │  ├─ TaintedPawnActor     잠식된 폰 (전진·앞 대각선 공격·막아서기·승격) + PawnSoldierActor (졸병 폰)

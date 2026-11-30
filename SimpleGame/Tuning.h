@@ -308,6 +308,10 @@ namespace Tuning
 		const float kNpcBreathPixels = 0.6f;
 		const float kThingScale = 1.f;
 
+		// The god's pieces, their soldiers and stones, next to their models'
+		// own sizes (which stand about as tall as they did drawn by hand).
+		const float kBossScale = 1.f;
+
 		// The common monsters, next to their models' own heights.
 		const float kMonsterScale = 0.8f;
 

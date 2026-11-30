@@ -33,6 +33,9 @@ protected:
 
 private:
 	void Block(bool block);
+	// As a model (BossModelDraw.cpp), a wall this far up out of the board;
+	// false if it has none.
+	bool DrawModel(DrawList& out, float x, float groundY, float standing) const;
 
 	int m_Col;
 	int m_Row;

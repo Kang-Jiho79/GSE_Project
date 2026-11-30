@@ -48,6 +48,17 @@ namespace
 		"Monster/Monster_DarkKnight.obj",
 		"Monster/Monster_LightMage.obj",
 		"Monster/Monster_DarkMage.obj",
+		"Boss/Boss_TaintedPawn.obj",
+		"Boss/Boss_TaintedBishop.obj",
+		"Boss/Boss_TaintedRook.obj",
+		"Boss/Boss_PawnSoldier.obj",
+		"Boss/Boss_Stones.obj",
+		"Boss/Boss_GodRook.obj",
+		"Boss/Boss_GodKnight.obj",
+		"Boss/Boss_LightKing.obj",
+		"Boss/Boss_LightQueen.obj",
+		"Boss/Boss_DarkKing.obj",
+		"Boss/Boss_DarkQueen.obj",
 	};
 
 	struct Material

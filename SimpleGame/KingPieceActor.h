@@ -32,6 +32,11 @@ protected:
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx, float x, float groundY) const override;
 	void DrawHead(DrawList& out, float depth, float x, float base, float top) const override;
 	float Scale() const override;
+	BossModel::Piece ModelPiece() const override { return m_Light ? BossModel::LightKing : BossModel::DarkKing; }
+	// His model is already his size.
+	float ModelScale() const override { return 1.f; }
+	// His ward ring and his queen's guard as models; false if there are none.
+	bool DrawWardModel(DrawList& out, float x, float groundY) const;
 	int BoardHalf() const override;
 
 private:
