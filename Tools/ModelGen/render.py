@@ -60,7 +60,7 @@ def view(yaw=40.0, pitch=30.0):
     return f
 
 
-def draw_objs(cv, objs, colors, cx, cy, s, yaw=40.0, pitch=30.0, offset=(0, 0, 0), yscale=1.0):
+def draw_objs(cv, objs, colors, cx, cy, s, yaw=40.0, pitch=30.0, offset=(0, 0, 0), ambient=0.45):
     """objs: iterable of Obj; colors: material -> rgb. Centre of the model's
     ground point lands on pixel (cx, cy), `s` pixels per metre."""
     f = view(yaw, pitch)
@@ -74,7 +74,7 @@ def draw_objs(cv, objs, colors, cx, cy, s, yaw=40.0, pitch=30.0, offset=(0, 0, 0
             if vn[2] - vo[2] < -0.0:   # facing away from the camera
                 continue
             base = colors.get(m, (0.8, 0.2, 0.8))
-            sh = 0.45 + 0.55 * max(dot(n, light), 0.0)
+            sh = ambient + (1.0 - ambient) * max(dot(n, light), 0.0)
             col = tuple(min(c * sh, 1.0) for c in base)
             sp = []
             for p in pts:

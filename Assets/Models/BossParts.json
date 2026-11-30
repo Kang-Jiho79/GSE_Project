@@ -2,9 +2,135 @@
  "convention": "Y up, +Z = facing, metres, origin = centre of the foot on the ground",
  "glowMaterials": [
   "tp_crack_light",
-  "tp_crack_dark"
+  "tp_crack_dark",
+  "gp_ward",
+  "rp_light",
+  "rp_dark",
+  "luc_gold",
+  "luc_gem",
+  "noct_orb",
+  "kin_edge",
+  "kin_glow",
+  "god_body",
+  "god_shade",
+  "god_light",
+  "god_ward"
  ],
  "bosses": {
+  "GodRook": {
+   "heightMetres": 2.14,
+   "origin": "God",
+   "stone": [
+    "Boss_GodRook_Pedestal",
+    "Boss_GodRook_Column",
+    "Boss_GodRook_Collar",
+    "Boss_GodRook_Head"
+   ],
+   "ward": [
+    "Boss_GodRook_Seams",
+    "Boss_GodRook_WardRing"
+   ],
+   "wardNote": "recolour material gp_ward: gold ward turns light aside, violet the dark; it flickers just before turning",
+   "extras": [
+    "Boss_GodRook_Mark"
+   ],
+   "file": "Boss/Boss_GodRook.obj"
+  },
+  "GodKnight": {
+   "heightMetres": 2.23,
+   "origin": "God",
+   "stone": [
+    "Boss_GodKnight_Pedestal",
+    "Boss_GodKnight_Column",
+    "Boss_GodKnight_Collar",
+    "Boss_GodKnight_Head"
+   ],
+   "ward": [
+    "Boss_GodKnight_Seams",
+    "Boss_GodKnight_WardRing"
+   ],
+   "wardNote": "recolour material gp_ward: gold ward turns light aside, violet the dark; it flickers just before turning",
+   "extras": [
+    "Boss_GodKnight_Mark"
+   ],
+   "file": "Boss/Boss_GodKnight.obj"
+  },
+  "LightKing": {
+   "heightMetres": 3.16,
+   "origin": "Light",
+   "bakedScale": 1.375,
+   "stone": [
+    "Boss_LightKing_Pedestal",
+    "Boss_LightKing_Column",
+    "Boss_LightKing_Collar",
+    "Boss_LightKing_Head"
+   ],
+   "extras": [
+    "Boss_LightKing_Band",
+    "Boss_LightKing_Trim"
+   ],
+   "note": "a whole piece: no cracks. The checkmate ending's statues are these models standing still",
+   "ward": [
+    "Boss_LightKing_WardRing"
+   ],
+   "guard": "Boss_LightKing_Guard (show while the queen stands; draw it translucent / additive)",
+   "file": "Boss/Boss_LightKing.obj"
+  },
+  "LightQueen": {
+   "heightMetres": 2.63,
+   "origin": "Light",
+   "bakedScale": 1.25,
+   "stone": [
+    "Boss_LightQueen_Pedestal",
+    "Boss_LightQueen_Column",
+    "Boss_LightQueen_Collar",
+    "Boss_LightQueen_Head"
+   ],
+   "extras": [
+    "Boss_LightQueen_Band",
+    "Boss_LightQueen_Trim"
+   ],
+   "note": "a whole piece: no cracks. The checkmate ending's statues are these models standing still",
+   "file": "Boss/Boss_LightQueen.obj"
+  },
+  "DarkKing": {
+   "heightMetres": 3.16,
+   "origin": "Dark",
+   "bakedScale": 1.375,
+   "stone": [
+    "Boss_DarkKing_Pedestal",
+    "Boss_DarkKing_Column",
+    "Boss_DarkKing_Collar",
+    "Boss_DarkKing_Head"
+   ],
+   "extras": [
+    "Boss_DarkKing_Band",
+    "Boss_DarkKing_Trim"
+   ],
+   "note": "a whole piece: no cracks. The checkmate ending's statues are these models standing still",
+   "ward": [
+    "Boss_DarkKing_WardRing"
+   ],
+   "guard": "Boss_DarkKing_Guard (show while the queen stands; draw it translucent / additive)",
+   "file": "Boss/Boss_DarkKing.obj"
+  },
+  "DarkQueen": {
+   "heightMetres": 2.63,
+   "origin": "Dark",
+   "bakedScale": 1.25,
+   "stone": [
+    "Boss_DarkQueen_Pedestal",
+    "Boss_DarkQueen_Column",
+    "Boss_DarkQueen_Collar",
+    "Boss_DarkQueen_Head"
+   ],
+   "extras": [
+    "Boss_DarkQueen_Band",
+    "Boss_DarkQueen_Trim"
+   ],
+   "note": "a whole piece: no cracks. The checkmate ending's statues are these models standing still",
+   "file": "Boss/Boss_DarkQueen.obj"
+  },
   "TaintedPawn": {
    "heightMetres": 2.23,
    "origin": "Dark",
@@ -86,6 +212,321 @@
    "ash": "Boss_TaintedRook_Ash",
    "shards": "Boss_TaintedRook_Shards",
    "file": "Boss/Boss_TaintedRook.obj"
+  },
+  "Lucius": {
+   "heightMetres": 2.62,
+   "origin": "Light",
+   "role": "ranged: spear volleys, judgment, sanctuary",
+   "joints": {
+    "ArmR": [
+     0.5,
+     1.66,
+     0
+    ],
+    "ArmL": [
+     -0.5,
+     1.66,
+     0
+    ],
+    "ThighR": [
+     0.17,
+     0.94,
+     0
+    ],
+    "ThighL": [
+     -0.17,
+     0.94,
+     0
+    ],
+    "ShinR": [
+     0.17,
+     0.5,
+     0
+    ],
+    "ShinL": [
+     -0.17,
+     0.5,
+     0
+    ],
+    "Head": [
+     0,
+     1.84,
+     0
+    ],
+    "Torso": [
+     0,
+     1.06,
+     0
+    ],
+    "Mantle": [
+     0,
+     1.7,
+     -0.26
+    ],
+    "HandGrip": [
+     0.5,
+     0.89,
+     0.04
+    ]
+   },
+   "anchors": {
+    "spearTip": [
+     0,
+     2.16,
+     0
+    ],
+    "halo": [
+     0,
+     2.56,
+     0
+    ],
+    "sun": [
+     0,
+     1.5,
+     0.27
+    ]
+   },
+   "pose": {
+    "kneel": "lower everything above the knees about 0.4 m, fold ThighL/ShinL back, bow Head, plant the spear",
+    "volley": "spear drawn back level",
+    "judgment": "spear raised to the sky"
+   },
+   "file": "Boss/Boss_Lucius.obj"
+  },
+  "Noctis": {
+   "heightMetres": 2.35,
+   "origin": "Dark",
+   "role": "melee: counter stance, cut, lunge, snares, shades",
+   "joints": {
+    "ArmR": [
+     0.44,
+     1.46,
+     0
+    ],
+    "ArmL": [
+     -0.44,
+     1.46,
+     0
+    ],
+    "ThighR": [
+     0.13,
+     0.88,
+     0
+    ],
+    "ThighL": [
+     -0.13,
+     0.88,
+     0
+    ],
+    "ShinR": [
+     0.24,
+     0.5,
+     0.13
+    ],
+    "ShinL": [
+     -0.24,
+     0.5,
+     0.13
+    ],
+    "Head": [
+     0,
+     1.62,
+     0
+    ],
+    "Torso": [
+     0,
+     0.86,
+     0
+    ],
+    "Mantle": [
+     0,
+     1.55,
+     -0.22
+    ],
+    "HandGrip": [
+     0.5,
+     0.76,
+     0.15
+    ],
+    "CastOrb": [
+     -0.62,
+     1.6,
+     0.1
+    ]
+   },
+   "anchors": {
+    "bladeTip": [
+     0,
+     1.28,
+     0.4
+    ]
+   },
+   "likeness": "the shadow-count likeness is this same model drawn with no shadow under it",
+   "pose": {
+    "counter": "blade held level across him, crouched",
+    "casting": "off hand raised, show CastOrb",
+    "kneel": "lower about 0.4 m, bow Head, lay the blade on the ground"
+   },
+   "file": "Boss/Boss_Noctis.obj"
+  },
+  "WitnessLamp": {
+   "hangHeight": 1.47,
+   "note": "the countdown ring under it is drawn by the game",
+   "file": "Boss/Boss_WitnessLamp.obj"
+  },
+  "Snare": {
+   "radiusMetres": 1.375,
+   "note": "hidden while armed (draw faint); rise the thorns as it springs",
+   "file": "Boss/Boss_Snare.obj"
+  },
+  "Shade": {
+   "heightMetres": 1.94,
+   "joints": {
+    "HandGrip": [
+     0.42,
+     0.74,
+     0.12
+    ]
+   },
+   "note": "rises out of and sinks into the ground: move in Y",
+   "file": "Boss/Boss_Shade.obj"
+  },
+  "Kinis": {
+   "heightMetres": 2.4,
+   "origin": "Ash",
+   "role": "lance, cleave, ring of gray",
+   "joints": {
+    "ArmR": [
+     0.38,
+     1.62,
+     0
+    ],
+    "ArmL": [
+     -0.38,
+     1.62,
+     0
+    ],
+    "Head": [
+     0,
+     1.76,
+     0
+    ],
+    "Torso": [
+     0,
+     1.16,
+     0
+    ],
+    "HandGrip": [
+     0.565,
+     0.9,
+     0.2
+    ],
+    "LanceOrb": [
+     -0.72,
+     2.02,
+     0.12
+    ]
+   },
+   "pose": {
+    "cleave": "blade drawn back, then swept across",
+    "lance": "raise ArmL and show LanceOrb",
+    "fallen": "lower everything above the Hem about 0.45 m, bow Head, hide Blade/Ring/Shards; eyes and cracks dim"
+   },
+   "note": "gray and silver only; replaces the placeholder 'kinis' NPC preset",
+   "file": "Boss/Boss_Kinis.obj"
+  },
+  "God": {
+   "heightMetres": 8.89,
+   "sunkBelowGround": 1.0,
+   "origin": "Divine",
+   "joints": {
+    "Torso": [
+     0,
+     0,
+     0
+    ],
+    "Head": [
+     0,
+     7.1,
+     0
+    ],
+    "Mark": [
+     0,
+     7.95,
+     1.18
+    ],
+    "ShoulderR": [
+     2.85,
+     5.05,
+     0.0
+    ],
+    "ShoulderL": [
+     -2.85,
+     5.05,
+     0.0
+    ],
+    "ElbowR": [
+     4.35,
+     2.95,
+     0.1
+    ],
+    "ElbowL": [
+     -4.35,
+     2.95,
+     0.1
+    ],
+    "WristR": [
+     2.05,
+     1.7,
+     1.0
+    ],
+    "WristL": [
+     -2.05,
+     1.7,
+     1.0
+    ],
+    "WristInHand": [
+     0,
+     1.66,
+     0
+    ]
+   },
+   "boneLengths": {
+    "UpperArm": 2.583,
+    "Forearm": 2.768
+   },
+   "handScale": 2.0,
+   "always": [
+    "Torso",
+    "Muscles",
+    "Head",
+    "Mark"
+   ],
+   "arms": "idle: draw ArmsRest (already posed). Striking: hide it, aim UpperArm and Forearm (modelled down -Y from their upper joint) from shoulder to elbow to wrist, stretching Y as needed, and draw Hand R/L on the board",
+   "bow": "pitch Torso/Muscles/Head forward about the origin and bring Head+Mark down to the board's corner",
+   "ward": "recolour god_ward by the ward (light, dark, divine white) and show WardAura only while it stands; flicker as it turns over, put the mark out as it falls",
+   "file": "Boss/Boss_God.obj"
+  },
+  "WardCore": {
+   "shardHeight": 1.47,
+   "joints": {
+    "Shard": [
+     0,
+     1.47,
+     0
+    ],
+    "Heart": [
+     0,
+     1.47,
+     0
+    ]
+   },
+   "note": "recolour god_ward by the ward it holds up; hide Shard and Heart once broken",
+   "file": "Boss/Boss_WardCore.obj"
+  },
+  "GodMark": {
+   "note": "origin at its middle, 1 m tall: scale to size and spin about Y",
+   "file": "Boss/Boss_GodMark.obj"
   },
   "PawnSoldier": {
    "heightMetres": 0.99,

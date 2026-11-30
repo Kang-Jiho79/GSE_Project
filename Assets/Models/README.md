@@ -27,6 +27,13 @@
 | `MonsterParts.json` | 몬스터별 부위 목록, 관절, 무기·시전 위치, 키·떠 있는 높이 |
 | `Boss/Boss_Tainted<말>.obj` | 잠식된 폰·비숍·룩: 받침대·기둥·목 고리·머리, 균열 8개(체력 순서대로), 잿빛 껍질(Ash), 떠 있는 파편(Shards) |
 | `Boss/Boss_PawnSoldier.obj`, `Boss_Stones.obj` | 졸병 폰, 룩의 돌기둥·부러진 기둥·성벽 |
+| `Boss/Boss_GodRook.obj`, `Boss_GodKnight.obj` | 신의 말: 결계 색 틈(`Seams`)·바닥 고리(`WardRing`, 재질 gp_ward를 바꿔 칠함), 머리 위 흰 표식(`Mark`) |
+| `Boss/Boss_<Light/Dark><King/Queen>.obj` | 킹·퀸 말(크기 반영됨): 나라 색 띠·상감(`Band`, `Trim`), 킹은 바닥 고리와 퀸의 방벽(`Guard`) |
+| `Boss/Boss_Lucius.obj`, `Boss_Noctis.obj` | 두 왕: 부위별(다리는 허벅지·정강이, 무릎 꿇기용), 창·검(원점 = 손잡이), 후광·왕관·망토, 녹티스의 시전 구슬(`CastOrb`) |
+| `Boss/Boss_WitnessLamp.obj`, `Boss_Snare.obj`, `Boss_Shade.obj` | 증인의 등불(공중), 녹티스의 덫, 그림자 분신 |
+| `Boss/Boss_Kinis.obj` | 키니스(잿빛·은빛만): 로브·누더기 밑단·두건, 눈·균열(`Cracks`), 검, 깨진 고리, 파편, 웅덩이, 창 구슬 (NPC 프리셋 `kinis`의 임시 외형 대신 이 모델 사용) |
+| `Boss/Boss_God.obj` | 신: 얼굴 없는 머리, 근육질 흰 몸(허리 아래는 땅속 1m), 흰 표식, 허리에 손을 얹은 팔(`ArmsRest`), 공격용 팔 조각(`UpperArm`/`Forearm`)과 내리치는 손(`Hand`), 결계 오라 |
+| `Boss/Boss_WardCore.obj`, `Boss_GodMark.obj` | 신의 결계의 핵, 흰 표식 단독 |
 | `BossParts.json` | 보스별 부위, 균열 순서, 승격 왕관 |
 | `Env/*.obj` | 나무·바위·폐허·집·신전·제단·수도·알현실·마을 소품·볼거리·보스 자리 |
 | `NpcParts.json` | 슬롯 목록(인덱스 순서), 메시 이름 규칙, 관절 위치, 팔레트·피부·머리색 |

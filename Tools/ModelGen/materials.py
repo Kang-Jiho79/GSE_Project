@@ -114,6 +114,34 @@ BOSS = {
     "tp_crack_dark": ((0.58, 0.34, 0.92), (0.16, 0.08, 0.30)),
     "tp_arena": ((0.36, 0.35, 0.37), None), "tp_arena_dark": ((0.31, 0.30, 0.32), None),
     "tp_arena_light": ((0.40, 0.39, 0.41), None),
+    # the god's pieces (pale, cold stone; gp_ward is recoloured by its ward)
+    "gp_stone": ((0.50, 0.50, 0.54), None), "gp_stone_dark": ((0.45, 0.45, 0.49), None),
+    "gp_stone_light": ((0.55, 0.55, 0.59), None), "gp_ward": ((1.00, 0.85, 0.35), (0.80, 0.65, 0.25)),
+    # king and queen: clean board stone, untouched by the gray
+    "rp_white": ((0.88, 0.87, 0.84), None), "rp_black": ((0.11, 0.10, 0.14), None),
+    "rp_light": ((1.00, 0.84, 0.32), (0.75, 0.58, 0.18)), "rp_dark": ((0.60, 0.34, 0.96), (0.28, 0.14, 0.52)),
+    # Lucius, the king of light (Palette.h kLuciusArmor / kLuciusMantle)
+    "luc_armor": ((0.78, 0.76, 0.70), None), "luc_steel": ((0.86, 0.85, 0.82), None),
+    "luc_mantle": ((0.88, 0.86, 0.80), None), "luc_mantle_shade": ((0.70, 0.67, 0.58), None),
+    "luc_gold": ((1.00, 0.82, 0.28), (0.70, 0.52, 0.12)), "luc_gem": ((1.00, 0.96, 0.80), (0.90, 0.85, 0.60)),
+    "luc_face": ((0.70, 0.66, 0.60), None), "luc_hair": ((0.93, 0.91, 0.85), None),
+    "luc_eye": ((0.45, 0.32, 0.08), None), "luc_lamp_metal": ((0.50, 0.45, 0.35), None),
+    # Noctis, the king of dark: his violet gives off no light
+    "noct_armor": ((0.13, 0.12, 0.16), None), "noct_armor_light": ((0.19, 0.17, 0.24), None),
+    "noct_mantle": ((0.20, 0.13, 0.30), None), "noct_face": ((0.42, 0.40, 0.44), None),
+    "noct_edge": ((0.30, 0.28, 0.34), None), "noct_violet": ((0.60, 0.36, 0.95), None),
+    "noct_orb": ((0.55, 0.30, 0.90), (0.35, 0.18, 0.65)),
+    "shade": ((0.05, 0.045, 0.07), None), "shade_edge": ((0.09, 0.08, 0.12), None),
+    # Kinis: gray and silver only (Palette.h kAsh)
+    "kin_robe": ((0.34, 0.34, 0.36), None), "kin_robe_dark": ((0.25, 0.25, 0.27), None),
+    "kin_edge": ((0.70, 0.70, 0.73), (0.14, 0.14, 0.16)), "kin_blade": ((0.55, 0.55, 0.58), None),
+    "kin_void": ((0.03, 0.03, 0.04), None), "kin_skin": ((0.58, 0.58, 0.61), None),
+    "kin_pool": ((0.42, 0.42, 0.44), None), "kin_glow": ((0.90, 0.91, 0.95), (0.70, 0.71, 0.76)),
+    # the god: a pale, shining body; god_ward is recoloured
+    "god_body": ((0.90, 0.93, 0.92), (0.14, 0.15, 0.15)), "god_shade": ((0.78, 0.84, 0.86), (0.08, 0.09, 0.10)),
+    "god_light": ((0.98, 0.99, 0.95), (0.30, 0.31, 0.29)),
+    "god_plinth": ((0.30, 0.30, 0.32), None),
+    "god_ward": ((1.00, 0.85, 0.35), (0.80, 0.65, 0.25)),
 }
 
 

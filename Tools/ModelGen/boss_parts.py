@@ -9,6 +9,8 @@ Origin: centre of the foot on the ground, +Z = the way it faces.
 """
 import math
 import random
+import final_parts
+import king_parts
 from lowpoly import *
 
 PX = 1.0 / 31.35
@@ -214,13 +216,167 @@ def stones():
                        "parts": [p.name, b.name, w.name]}
 
 
+# ---------------------------------------------------------------- the god's own pieces
+
+
+GOD_PIECES = ["GodRook", "GodKnight"]
+ROYALS = ["LightKing", "LightQueen", "DarkKing", "DarkQueen"]
+ROYAL_SCALE = 1.25                       # Tuning::RoyalPiece::kScale
+KING_SCALE = ROYAL_SCALE * 1.1
+
+
+def _scaled(objs, s):
+    for o in objs:
+        o.faces = [(m, scale([f], s)[0]) for m, f in o.faces]
+    return objs
+
+
+def _body(name, mats):
+    """Pedestal, column and collar, the same grammar as every piece."""
+    st = Stack(8)
+    ped = Obj("Boss_%s_Pedestal" % name)
+    st.block(ped, mats[0], 0, 6, 1.4, .9)
+    st.block(ped, mats[1], 6, 5, 1.15, .85)
+    col = Obj("Boss_%s_Column" % name)
+    st.block(col, mats[2], 11, 30, .75, .75)
+    collar = Obj("Boss_%s_Collar" % name)
+    st.block(collar, mats[3], 41, 4, .95, 1.0)
+    return st, [ped, col, collar]
+
+
+def _ring(o, mat, y, inner, outer, n=16):
+    """A flat band on the ground or in the air (radii in tiles)."""
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+        pts = [(r * TILE * math.sin(a), r * TILE * math.cos(a))
+               for r, a in ((inner, a0), (outer, a0), (outer, a1), (inner, a1))]
+        o.add(mat, frustum_ring(pts, y, .03))
+
+
+def frustum_ring(pts, y, h):
+    low = [(x, y, z) for x, z in pts]
+    high = [(x, y + h, z) for x, z in pts]
+    faces = [[low[i], low[(i + 1) % 4], high[(i + 1) % 4], high[i]] for i in range(4)]
+    return orient(faces + [low[::-1], high])
+
+
+def god_piece(name):
+    st, parts = _body(name, ["gp_stone_dark", "gp_stone", "gp_stone", "gp_stone_light"])
+    head = Obj("Boss_%s_Head" % name)
+    ward = Obj("Boss_%s_Seams" % name)           # lit in the colour of its ward
+    for side in (0, 180):
+        for ang, mid in ((-26, 26), (32, 24)):
+            a, b = st.surface((mid - 11) * PX, side + ang), st.surface(min(mid + 11, 40.5) * PX, side + ang)
+            ward.add("gp_ward", taper_rod(a, b, .06, .06))
+    if name == "GodRook":
+        st.block(head, "gp_stone", 45, 12, .9, 1.08)
+        y = 57 * PX
+        for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            head.add("gp_stone_light", box_base(sx * .47, y, sz * .47, .30, .32, .30))
+        for sx, sz in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            head.add("gp_stone", box_base(sx * .50, y, sz * .50, .22 if sz else .12, .14, .12 if sz else .22))
+        for ang in (0, 90, 180, 270):
+            t = math.radians(ang)
+            p = st.surface(51 * PX, ang)
+            ward.add("gp_ward", rotate(box(p[0], p[1], p[2], .38, .07, .04), 0, ang, 0, p))
+        top = y + .32
+    else:
+        y0 = 45 * PX
+        head.add("gp_stone", taper_rod((0, y0 - .05, -.06), (0, 59 * PX, .16), .62, .46))            # a thick neck, thrust forward
+        head.add("gp_stone_light", taper_rod((0, 60 * PX, .06), (0, 57 * PX, .78), .46, .24))      # the head
+        head.add("gp_stone_dark", taper_rod((0, 55 * PX, .46), (0, 53 * PX, .76), .22, .14))      # jaw
+        for s in (-1, 1):                                                                             # ears laid back
+            head.add("gp_stone", spike((s * .13, 63 * PX, .12), (s * .17, 70 * PX, -.12), .13))
+            ward.add("gp_ward", box(s * .185, 61 * PX, .38, .04, .05, .09))
+        for i in range(5):                                                                            # mane
+            y = (46 + i * 4) * PX
+            head.add("gp_stone_dark", spike((0, y, -.24 + i * .035), (0, y + .20, -.56 + i * .05), .17 - i * .012))
+        top = 70 * PX
+    ring = Obj("Boss_%s_WardRing" % name)
+    _ring(ring, "gp_ward", .02, 1.05, 1.2)
+    mark = Obj("Boss_%s_Mark" % name).add("mark_white", gem(0, top + .55, 0, .17, .32, .17))
+    parts += [head, ward, ring, mark]
+    meta = {"heightMetres": round(top, 2), "origin": "God",
+            "stone": [p.name for p in parts[:4]], "ward": [ward.name, ring.name],
+            "wardNote": "recolour material gp_ward: gold ward turns light aside, violet the dark; it flickers just before turning",
+            "extras": [mark.name]}
+    return parts, meta
+
+
+def royal(name):
+    light = name.startswith("Light")
+    king = name.endswith("King")
+    stone = "rp_white" if light else "rp_black"
+    other = "rp_black" if light else "rp_white"
+    accent = "rp_light" if light else "rp_dark"
+    st, parts = _body(name, [stone] * 4)
+    head = Obj("Boss_%s_Head" % name)
+    band = Obj("Boss_%s_Band" % name)          # the nation's colour round its brow
+    if king:
+        st.block(head, stone, 45, 12, .7, 1.25)
+        st.block(head, stone, 57, 3, .8, 1.0)
+        head.add(stone, box_base(0, 60 * PX, 0, .15, 12 * PX, .15))
+        head.add(stone, box_base(0, 66 * PX, 0, .52, 3 * PX, .15))
+        head.add(accent, gem(0, 67.5 * PX, .09, .08, .08, .03))
+        band.add(accent, frustum(0, 57 * PX, 0, 1.12, 1.12, 1.12, 1.12, .035, sides=8, rot=math.pi / 8))
+        top = 72 * PX
+    else:
+        st.block(head, stone, 45, 10, .65, 1.35)
+        y = 55 * PX
+        for i in range(8):                     # the ring of coronet points
+            a = 2 * math.pi * i / 8
+            head.add(stone, spike((.46 * math.sin(a), y - .02, .46 * math.cos(a)), (.56 * math.sin(a), y + .26, .56 * math.cos(a)), .15))
+            band.add(accent, gem(.57 * math.sin(a), y + .29, .57 * math.cos(a), .035, .05, .035))
+        st.block(head, stone, 55, 4, .5, .6)
+        head.add(accent, sphere(0, 62 * PX, 0, .13, .13, .13, seg=6, rings=3))
+        band.add(accent, frustum(0, 48 * PX, 0, .99, .99, 1.03, 1.03, 1.5 * PX, sides=8, rot=math.pi / 8))
+        top = 66 * PX
+    trim = Obj("Boss_%s_Trim" % name)          # inlaid lines: whole pieces, no cracks
+    for y_px, w in ((5.4, 1.30), (10.4, 1.02), (40.6, .84)):
+        k = 1.0 / math.cos(math.pi / 8)
+        trim.add(accent, frustum(0, y_px * PX, 0, w * TILE * k, w * TILE * k, w * TILE * k, w * TILE * k, .028, sides=8, rot=math.pi / 8))
+    for ang in range(0, 360, 90):
+        a, b = st.surface(15 * PX, ang), st.surface(37 * PX, ang)
+        trim.add(accent, taper_rod(a, b, .05, .02))
+    parts += [head, band, trim]
+    s = KING_SCALE if king else ROYAL_SCALE
+    _scaled(parts, s)
+    meta = {"heightMetres": round(top * s, 2), "origin": "Light" if light else "Dark", "bakedScale": round(s, 3),
+            "stone": [p.name for p in parts[:4]], "extras": [band.name, trim.name],
+            "note": "a whole piece: no cracks. The checkmate ending's statues are these models standing still"}
+    if king:
+        ring = Obj("Boss_%s_WardRing" % name)
+        _ring(ring, accent, .02, 1.3, 1.45, 24)
+        guard = Obj("Boss_%s_Guard" % name)        # her guard over him, while the queen stands
+        _ring(guard, accent, 40 * PX, 1.12, 1.18, 24)
+        _ring(guard, accent, 80 * PX, .64, .70, 16)
+        for i in range(6):
+            a = 2 * math.pi * i / 6
+            pts = [(r * TILE * math.sin(a), y, r * TILE * math.cos(a)) for r, y in
+                   ((1.3, .05), (1.15, 40 * PX), (.67, 80 * PX), (0, 96 * PX))]
+            for p, q in zip(pts, pts[1:]):
+                guard.add(accent, taper_rod(p, q, .035, .035))
+        parts += [ring, guard]
+        meta["ward"] = [ring.name]
+        meta["guard"] = guard.name + " (show while the queen stands; draw it translucent / additive)"
+    return parts, meta
+
+
 def build_all():
     """({file: [Obj]}, meta)"""
     lib, meta = {}, {}
+    for name in GOD_PIECES:
+        lib["Boss_%s" % name], meta[name] = god_piece(name)
+    for name in ROYALS:
+        lib["Boss_%s" % name], meta[name] = royal(name)
     for name in PIECES:
         parts, m = piece(name)
         lib["Boss_%s" % name] = parts
         meta[name] = m
+    for module in (king_parts, final_parts):
+        more, more_meta = module.build_all()
+        lib.update(more)
+        meta.update(more_meta)
     parts, m = soldier()
     lib["Boss_PawnSoldier"] = parts
     meta["PawnSoldier"] = m

@@ -28,7 +28,7 @@ import monster_parts as MP
 import npc_parts as NP
 import npc_presets as PR
 import render as R
-from lowpoly import move, write_obj
+from lowpoly import move, rotate, scale, write_obj
 
 
 def mesh_names(p):
@@ -324,6 +324,63 @@ def preview_bosses(boss_lib):
         R.draw_objs(cv, [o], colors, 890 + i * 260, 770, 140, 35, 25)
     R.write_png(os.path.join(OUT, "Preview", "Bosses_Tainted.png"), cv.w, cv.h, cv.pix)
     print("preview Bosses_Tainted.png")
+
+    # The god's pieces (top), then each royal pair; a king's guard only on the first.
+    colors["mark_white"] = M.ENV["mark_white"][0]
+    cv = R.Canvas(1600, 900, (0.50, 0.52, 0.58))
+    for i, name in enumerate(BP.GOD_PIECES):
+        R.draw_objs(cv, boss_lib["Boss_" + name], colors, 420 + i * 700, 400, 125, 40, 22)
+    for i, name in enumerate(BP.ROYALS):
+        objs = [o for o in boss_lib["Boss_" + name] if i == 0 or not o.name.endswith("_Guard")]
+        R.draw_objs(cv, objs, colors, 210 + i * 395, 840, 105, 30, 22)
+    R.write_png(os.path.join(OUT, "Preview", "Bosses_Pieces.png"), cv.w, cv.h, cv.pix)
+    print("preview Bosses_Pieces.png")
+
+    # The kings from the front and the back, then the lamp, snare and shade.
+    def held(name):
+        grips = {"Lucius": {"Spear": (.50, .89, .04)}, "Noctis": {"Blade": (.50, .76, .15), "CastOrb": (-.62, 1.60, .10)},
+                 "Shade": {"Blade": (.42, .74, .12)}}[name]
+        out = []
+        for o in boss_lib["Boss_" + name]:
+            part = o.name.rsplit("_", 1)[1]
+            if part in grips:
+                o = o.copy_as(o.name, lambda fs, d=grips[part]: move(fs, *d))
+            out.append(o)
+        return out
+    cv = R.Canvas(1700, 820, (0.50, 0.52, 0.58))
+    for i, (name, yaw) in enumerate((("Lucius", 20), ("Lucius", 200), ("Noctis", 20), ("Noctis", 200))):
+        R.draw_objs(cv, held(name), colors, 220 + i * 360, 560, 165, yaw, 15)
+    R.draw_objs(cv, boss_lib["Boss_WitnessLamp"], colors, 300, 800, 100, 25, 20)
+    R.draw_objs(cv, boss_lib["Boss_Snare"], colors, 780, 740, 100, 25, 30)
+    R.draw_objs(cv, held("Shade"), colors, 1330, 800, 100, 25, 18)
+    R.write_png(os.path.join(OUT, "Preview", "Bosses_Kings.png"), cv.w, cv.h, cv.pix)
+    print("preview Bosses_Kings.png")
+
+    # Kinis front and back, then the god at rest (hands at the waist) beside a ward core.
+    def placed(objs, places):
+        out = []
+        for o in objs:
+            part = o.name.rsplit("_", 1)[1]
+            if part in places:
+                o = o.copy_as(o.name, lambda fs, d=places[part]: move(fs, *d))
+            out.append(o)
+        return out
+    cv = R.Canvas(1700, 900, (0.30, 0.31, 0.36))
+    kin = placed(boss_lib["Boss_Kinis"], {"Blade": (.565, .90, .20), "LanceOrb": (-.72, 2.02, .12)})
+    for i, yaw in enumerate((20, 200)):
+        R.draw_objs(cv, kin, colors, 230 + i * 370, 800 - i * 0, 170, yaw, 15)
+    god = {o.name.rsplit("_", 1)[1]: o for o in boss_lib["Boss_God"]}
+    joints = BP.final_parts.god()[1]["joints"]
+    objs = [god[k] for k in ("Torso", "Muscles", "Head", "ArmsRest")]
+    objs += placed([god["Mark"]], {"Mark": joints["Mark"]})
+    R.draw_objs(cv, objs, colors, 1230, 790, 80, 8, 8, ambient=0.68)
+    # What is sunk below the board is cut from the picture, as the game cuts it.
+    for y in range(798, cv.h):
+        cv.pix[(y * cv.w + 780) * 3:(y + 1) * cv.w * 3] = bytes((77, 79, 92)) * (cv.w - 780)
+    core = placed(boss_lib["Boss_WardCore"], {"Shard": (0, 46 / 31.35, 0), "Heart": (0, 46 / 31.35, 0)})
+    R.draw_objs(cv, core, colors, 830, 870, 70, 25, 20)
+    R.write_png(os.path.join(OUT, "Preview", "Bosses_Final.png"), cv.w, cv.h, cv.pix)
+    print("preview Bosses_Final.png")
 
 
 def main():

@@ -543,3 +543,255 @@ Kd 0.400 0.390 0.410
 Ka 0 0 0
 Ks 0 0 0
 d 1.0
+
+newmtl gp_stone
+Kd 0.500 0.500 0.540
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl gp_stone_dark
+Kd 0.450 0.450 0.490
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl gp_stone_light
+Kd 0.550 0.550 0.590
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl gp_ward
+Kd 1.000 0.850 0.350
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.800 0.650 0.250
+
+newmtl rp_white
+Kd 0.880 0.870 0.840
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl rp_black
+Kd 0.110 0.100 0.140
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl rp_light
+Kd 1.000 0.840 0.320
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.750 0.580 0.180
+
+newmtl rp_dark
+Kd 0.600 0.340 0.960
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.280 0.140 0.520
+
+newmtl luc_armor
+Kd 0.780 0.760 0.700
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_steel
+Kd 0.860 0.850 0.820
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_mantle
+Kd 0.880 0.860 0.800
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_mantle_shade
+Kd 0.700 0.670 0.580
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_gold
+Kd 1.000 0.820 0.280
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.700 0.520 0.120
+
+newmtl luc_gem
+Kd 1.000 0.960 0.800
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.900 0.850 0.600
+
+newmtl luc_face
+Kd 0.700 0.660 0.600
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_hair
+Kd 0.930 0.910 0.850
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_eye
+Kd 0.450 0.320 0.080
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl luc_lamp_metal
+Kd 0.500 0.450 0.350
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_armor
+Kd 0.130 0.120 0.160
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_armor_light
+Kd 0.190 0.170 0.240
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_mantle
+Kd 0.200 0.130 0.300
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_face
+Kd 0.420 0.400 0.440
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_edge
+Kd 0.300 0.280 0.340
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_violet
+Kd 0.600 0.360 0.950
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl noct_orb
+Kd 0.550 0.300 0.900
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.350 0.180 0.650
+
+newmtl shade
+Kd 0.050 0.045 0.070
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl shade_edge
+Kd 0.090 0.080 0.120
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_robe
+Kd 0.340 0.340 0.360
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_robe_dark
+Kd 0.250 0.250 0.270
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_edge
+Kd 0.700 0.700 0.730
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.140 0.140 0.160
+
+newmtl kin_blade
+Kd 0.550 0.550 0.580
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_void
+Kd 0.030 0.030 0.040
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_skin
+Kd 0.580 0.580 0.610
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_pool
+Kd 0.420 0.420 0.440
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl kin_glow
+Kd 0.900 0.910 0.950
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.700 0.710 0.760
+
+newmtl god_body
+Kd 0.900 0.930 0.920
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.140 0.150 0.150
+
+newmtl god_shade
+Kd 0.780 0.840 0.860
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.080 0.090 0.100
+
+newmtl god_light
+Kd 0.980 0.990 0.950
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.300 0.310 0.290
+
+newmtl god_plinth
+Kd 0.300 0.300 0.320
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+
+newmtl god_ward
+Kd 1.000 0.850 0.350
+Ka 0 0 0
+Ks 0 0 0
+d 1.0
+Ke 0.800 0.650 0.250
