@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "WardCoreActor.h"
+#include "GodModel.h"
 #include "BurstActor.h"
 #include "SparkActor.h"
 #include "SceneGraph.h"
@@ -112,7 +113,15 @@ void WardCoreActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	AlignmentColor::Glow(m_Alignment, glowR, glowG, glowB);
 
 	// The plinth, and the ring on the ground round it.
+	out.SetGround(true);
 	out.AddShadow(depth - 0.01f, x, groundY, 30.f, 15.f);
+	out.SetGround(false);
+	float struck = (m_Glance > 0.f) ? m_Glance / kGlanceTime : 0.f;
+	if (GodModel::DrawCore(out, WorldX(), WorldY(), x, groundY, m_Alignment, m_Age, struck))
+	{
+		out.AddGlow(depth + 0.01f, x, groundY + kHang, 40.f + 20.f * struck, glowR, glowG, glowB, 0.8f);
+		return;
+	}
 	out.AddBox(depth, x, groundY, 0.45f, 0.45f, 8.f, 0.30f, 0.30f, 0.32f);
 	out.SetGlow(m_Alignment == Alignment::Dark ? 0.f : 0.6f);
 	out.AddGroundArc(WorldX(), WorldY(), x, groundY + 2.f, kRingRadius - kRingWidth, kRingRadius, 0.f, 2.f * kPi,

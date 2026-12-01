@@ -84,8 +84,8 @@ void Renderer::InitializeMeshes()
 
 	glGenBuffers(1, &m_MeshInstances);
 	glBindBuffer(GL_ARRAY_BUFFER, m_MeshInstances);
-	const char* instanceAttribs[4] = { "i_Base", "i_Look", "i_Tint", "i_Extra" };
-	for (int i = 0; i < 4; i++)
+	const char* instanceAttribs[5] = { "i_Base", "i_Look", "i_Tint", "i_Extra", "i_More" };
+	for (int i = 0; i < 5; i++)
 	{
 		GLint location = m_MeshShader.GetAttribLocation(instanceAttribs[i]);
 		if (location < 0)

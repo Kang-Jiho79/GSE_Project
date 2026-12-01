@@ -297,6 +297,9 @@
     <ClInclude Include="SceneInternal.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="GodModel.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="BossRig.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -591,6 +594,9 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="SceneMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="GodModel.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="BossRig.cpp">

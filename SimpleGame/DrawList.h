@@ -124,10 +124,11 @@ public:
 	// pitch tips its top forward (+Z) and roll toward +X, in radians, about
 	// where it is placed - a limb swinging from its joint - before it is
 	// turned by yaw. lift is how high above the ground that place is, in
-	// metres: what of a mesh is under the ground is not drawn.
+	// metres: what of a mesh is under the ground is not drawn. stretch draws it
+	// out along its own up axis - a bone made to reach.
 	void AddMesh(int mesh, float worldX, float worldY, float screenX, float screenY, float yaw, float scale,
 		float glow = 1.f, const Palette::Color* tint = nullptr, float pitch = 0.f, float roll = 0.f,
-		float lift = 0.f);
+		float lift = 0.f, float stretch = 1.f);
 
 	// A dark patch on the ground, so a standing thing does not look pasted on.
 	void AddShadow(float depth, float x, float baseY, float width, float height);

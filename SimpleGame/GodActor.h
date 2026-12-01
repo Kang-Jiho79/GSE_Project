@@ -94,6 +94,8 @@ private:
 
 	void DrawTelegraph(DrawList& out, const ActorContext& ctx) const;
 	void DrawBody(DrawList& out, const ActorContext& ctx) const;
+	// Body, arms and hands as the model; false if there is none.
+	bool DrawModel(DrawList& out, const ActorContext& ctx) const;
 	void DrawHand(DrawList& out, const ActorContext& ctx, int hand) const;
 	// The hand's wrist on screen, where its arm meets it.
 	void HandScreen(const ActorContext& ctx, int hand, float& x, float& y, float& depth) const;

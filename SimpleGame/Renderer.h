@@ -40,6 +40,7 @@ public:
 		float scale, shade, fog, flash;
 		float tintR, tintG, tintB, glow;
 		float figure, pitch, roll, lift;
+		float stretch, spare0, spare1, spare2;
 	};
 
 	Renderer(int windowSizeX, int windowSizeY);

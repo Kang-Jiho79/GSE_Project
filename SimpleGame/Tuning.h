@@ -311,6 +311,9 @@ namespace Tuning
 		// The god's pieces, their soldiers and stones, next to their models'
 		// own sizes (which stand about as tall as they did drawn by hand).
 		const float kBossScale = 1.f;
+		// The god, next to its model; and its hands, next to the god.
+		const float kGodScale = 1.f;
+		const float kGodHandScale = 1.2f;
 
 		// The common monsters, next to their models' own heights.
 		const float kMonsterScale = 0.8f;

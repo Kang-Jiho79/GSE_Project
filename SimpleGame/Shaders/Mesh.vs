@@ -15,6 +15,7 @@ in vec4 i_Base;  // x, y, depth, yaw
 in vec4 i_Look;  // scale, shade, fog, flash
 in vec4 i_Tint;  // r, g, b, glow
 in vec4 i_Extra; // figure, pitch, roll, lift
+in vec4 i_More;  // stretch along its own up axis
 
 uniform vec2 u_Scale;            // pixels to clip space, zoom included
 uniform float u_TilesPerMetre;   // across the ground
@@ -34,6 +35,7 @@ void main()
 	float c = cos(i_Base.w);
 	float s = sin(i_Base.w);
 	vec3 p = a_Position * i_Look.x;
+	p.y *= i_More.x;
 	// Tipped about where it is placed: its top forward (pitch, about the X
 	// axis), then toward +X (roll, about the Z axis) - a limb swinging from
 	// its joint. The normals go with it.
@@ -57,7 +59,9 @@ void main()
 
 	// Lit as the boxes are: tops full, faces toward the lower right a little
 	// less, toward the lower left less again.
-	vec3 tipped = vec3(a_Normal.x, a_Normal.y * cp - a_Normal.z * sp, a_Normal.y * sp + a_Normal.z * cp);
+	// A stretched face leans the other way from its stretch.
+	vec3 face = normalize(vec3(a_Normal.x, a_Normal.y / i_More.x, a_Normal.z));
+	vec3 tipped = vec3(face.x, face.y * cp - face.z * sp, face.y * sp + face.z * cp);
 	tipped = vec3(tipped.x * cr + tipped.y * sr, -tipped.x * sr + tipped.y * cr, tipped.z);
 	vec3 n = vec3(tipped.x * c + tipped.z * s, tipped.y, -tipped.x * s + tipped.z * c);
 	float light = max(n.y, 0.0) * 1.0 + max(n.x, 0.0) * 0.70 + max(n.z, 0.0) * 0.44

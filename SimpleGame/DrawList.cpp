@@ -115,7 +115,7 @@ void DrawList::SubmitMeshes(Renderer* renderer)
 }
 
 void DrawList::AddMesh(int mesh, float worldX, float worldY, float screenX, float screenY, float yaw, float scale,
-	float glow, const Palette::Color* tint, float pitch, float roll, float lift)
+	float glow, const Palette::Color* tint, float pitch, float roll, float lift, float stretch)
 {
 	if (mesh < 0)
 	{
@@ -142,6 +142,10 @@ void DrawList::AddMesh(int mesh, float worldX, float worldY, float screenX, floa
 	instance.pitch = pitch;
 	instance.roll = roll;
 	instance.lift = lift;
+	instance.stretch = stretch;
+	instance.spare0 = 0.f;
+	instance.spare1 = 0.f;
+	instance.spare2 = 0.f;
 	m_Meshes.push_back(entry);
 }
 

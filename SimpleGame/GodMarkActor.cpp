@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "GodMarkActor.h"
+#include "GodModel.h"
 #include "DrawList.h"
 #include "WorldGrid.h"
 #include "Palette.h"
@@ -62,5 +63,12 @@ void GodMarkActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 	grown = 1.f - (1.f - grown) * (1.f - grown);
 	float groundY = y + WorldGrid::GroundHeightAt(WorldX(), WorldY());
 	float depth = WorldGrid::TileDepth(WorldX(), WorldY()) + 0.9f;
+	if (GodModel::DrawMark(out, WorldX(), WorldY(), x, groundY, m_Lift, m_Size * grown, m_Age * kSpinRate, grown))
+	{
+		const Palette::Color& bone = Palette::kUiBone;
+		out.AddGlow(depth - 0.01f, x, groundY + m_Lift, m_Size * grown * kGlowRadius, bone.r, bone.g, bone.b,
+			0.5f * grown);
+		return;
+	}
 	DrawMark(out, depth, x, groundY + m_Lift, m_Size * grown, m_Age * kSpinRate, grown);
 }

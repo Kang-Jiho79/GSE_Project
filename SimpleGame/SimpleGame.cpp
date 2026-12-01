@@ -15,6 +15,7 @@ but WITHOUT ANY WARRANTY.
 #include "HeroModel.h"
 #include "MonsterRig.h"
 #include "BossRig.h"
+#include "GodModel.h"
 
 const float kScreenShare = 0.9f; // the most of the screen the window may take
 
@@ -108,6 +109,7 @@ int main(int argc, char **argv)
 	HeroModel::Build();
 	MonsterRig::Build();
 	BossRig::Build();
+	GodModel::Build();
 	g_Renderer = new Renderer(WINDOW_SIZE_X, WINDOW_SIZE_Y);
 	if (!g_Renderer->IsInitialized())
 	{

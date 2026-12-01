@@ -69,6 +69,7 @@ SimpleGame/
 │  ├─ BossActor            보스 공통: 잠듦/깨어남, 원위치 복귀, 광폭화, 막힘 먼지, 처치 처리(Defeated), 길이 막히면 옆으로 돌아감(StepAlong)
 │  ├─ BossModel, BossModelDraw  신의 말 모델: `BossModel`이 말별 메시 묶음과 자세(`Pose`)를, `BossModelDraw.cpp`가 잠식된 말(균열·파편·쓰러짐)·킹의 결계/방벽·신의 말(결계 색·표식)·졸병 폰·룩의 돌기둥과 성벽을 그림(모델 없으면 손그림)
 │  ├─ BossRig, BossRigDraw  인물 보스(루키우스·녹티스·키니스) 관절 모델과 증인의 등불·올가미·그림자: 보스는 `BossRig::Pose`(걷기·준비·타격·무릎·`Move`)만 채우고 자세는 `BossRigDraw.cpp`가 각도로 만듦(모델 없으면 각 액터의 `DrawBody`). 키니스 NPC도 같은 모델
+│  ├─ GodModel             신의 모델(몸·머리·표식, 어깨→팔꿈치→손목을 매 프레임 조준·늘리는 팔, 손, 결계 오라), 결계핵과 흰 표식 모델. 결계 색은 금색 모델에 틴트
 │  ├─ Bosses               지역별 보스 배치 표, 보스 자리(Arena — 잠식된 말·신의 말·키니스 공용), 체스판이 새겨진 보스 자리(HasBoard/BoardCenter, 9×9칸)
 │  ├─ TaintedPieceActor    잠식된 신의 말 공통: 흑백 돌·균열 모델 문법(받침대+기둥+머리), 판 칸 판정·범위 표시, 넘어져 구르는 최후, 소속별 보상
 │  ├─ TaintedPawnActor     잠식된 폰 (전진·앞 대각선 공격·막아서기·승격) + PawnSoldierActor (졸병 폰)

@@ -65,6 +65,9 @@ namespace
 		"Boss/Boss_WitnessLamp.obj",
 		"Boss/Boss_Snare.obj",
 		"Boss/Boss_Shade.obj",
+		"Boss/Boss_God.obj",
+		"Boss/Boss_WardCore.obj",
+		"Boss/Boss_GodMark.obj",
 	};
 
 	struct Material

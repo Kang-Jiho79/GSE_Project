@@ -16,6 +16,7 @@
 #include <cmath>
 #include <cstdlib>
 #include "GodActorInternal.h"
+#include "GodModel.h"
 
 // How the god is drawn: the giant, its hands, the mark on its face, and the ground it is about to strike.
 
@@ -270,6 +271,47 @@ void GodActor::DrawBody(DrawList& out, const ActorContext& ctx) const
 		m_Clock * kMarkSpin, flicker * (1.f - fall));
 }
 
+bool GodActor::DrawModel(DrawList& out, const ActorContext& ctx) const
+{
+	GodModel::Pose pose;
+	pose.worldX = WorldX();
+	pose.worldY = WorldY();
+	ctx.ToScreen(WorldX(), WorldY(), pose.x, pose.groundY);
+	pose.groundY += WorldGrid::GroundHeightAt(WorldX(), WorldY());
+	pose.depth = WorldGrid::TileDepth(WorldX(), WorldY()) + 0.6f;
+	FacePoint(pose.faceWorldX, pose.faceWorldY);
+	pose.bow = Smooth(m_Bow);
+	pose.fall = m_Fallen ? ((m_FallenTime < kFallTime) ? m_FallenTime / kFallTime : 1.f) : 0.f;
+	pose.time = m_Clock;
+	bool shifting = (m_State == State::Shift) && !m_Fallen;
+	pose.flicker = shifting ? 0.5f + 0.5f * sinf(m_Clock * 30.f) : 1.f;
+	pose.wardUp = m_WardUp;
+	pose.ward = WardAlignment();
+	for (int i = 0; i < kHands; i++)
+	{
+		GodModel::Hand& hand = pose.hands[i];
+		WorldGrid::IsoPosition(m_HandCol[i], m_HandRow[i], hand.worldX, hand.worldY);
+		ctx.ToScreen(hand.worldX, hand.worldY, hand.x, hand.groundY);
+		hand.groundY += WorldGrid::GroundHeightAt(hand.worldX, hand.worldY);
+		hand.lift = m_HandLift[i];
+		hand.closeness = 1.f - m_HandLift[i] / kHandRaisedLift;
+	}
+
+	if (!GodModel::Draw(out, pose))
+	{
+		return false;
+	}
+	// The power of its ward, hanging about it while the ward stands.
+	if (m_WardUp && !m_Fallen)
+	{
+		float r, g, b;
+		AlignmentColor::Glow(WardAlignment(), r, g, b);
+		out.AddGlow(pose.depth - 0.01f, pose.x, pose.groundY + kTorsoHeight * 0.6f, kWardAura, r, g, b,
+			0.6f * pose.flicker);
+	}
+	return true;
+}
+
 void GodActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 {
 	float x, y;
@@ -287,6 +329,11 @@ void GodActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		out.SetFlash(HitFlash() * 0.5f);
 	}
 	DrawFury(out, depth - 0.005f, x, groundY, 110.f);
+	if (DrawModel(out, ctx))
+	{
+		out.SetFlash(0.f);
+		return;
+	}
 	DrawBody(out, ctx);
 	out.SetFlash(0.f);
 
