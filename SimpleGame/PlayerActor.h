@@ -21,6 +21,13 @@ public:
 	// Puts him back on his feet at a new spot with nothing left over from
 	// before - no roll, combo or slash still in progress.
 	void Respawn(float x, float y);
+	// Not drawn at all - an ending's scenes without him.
+	void SetHidden(bool hidden) { m_Hidden = hidden; }
+	// In an ending's scene, moved by it and not by the keys: walking off this
+	// way (tiles; 0,0 stays), fallen, or sitting. Respawn ends them all.
+	void Stroll(float dirCol, float dirRow);
+	void Fall() { m_Stance = Stance::Fallen; }
+	void Sit() { m_Stance = Stance::Sitting; }
 
 	// Puts him in a form without the burst a switch sets off - how a king's
 	// duel begins. Whatever the old form had under way is dropped.
@@ -141,4 +148,18 @@ private:
 	// climb rather than a jump cut.
 	float m_GroundHeight = 0.f;
 	bool m_GroundInitialized = false;
+	bool m_Hidden = false;
+	// What an ending's scene has him doing.
+	enum class Stance
+	{
+		Free,
+		Strolling,
+		Fallen,
+		Sitting,
+	};
+	Stance m_Stance = Stance::Free;
+	float m_StrollCol = 0.f;
+	float m_StrollRow = 0.f;
+	// His walk, or his stillness, in a scene.
+	void Perform(const ActorContext& ctx);
 };

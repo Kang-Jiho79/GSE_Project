@@ -113,6 +113,9 @@ void PlayerActor::Respawn(float x, float y)
 	m_LungeTimer = 0.f;
 	m_Action = Action::None;
 	m_ActionTimer = 0.f;
+	m_Stance = Stance::Free;
+	m_Hidden = false;
+	m_Moving = false;
 	m_LightMoves = LightFormMoves();
 	m_DarkMoves = DarkFormMoves();
 	m_AshMoves = AshFormMoves();
@@ -178,10 +181,51 @@ bool PlayerActor::IsTravelling() const
 	return m_DodgeTimer > 0.f || m_LungeTimer > 0.f;
 }
 
+void PlayerActor::Stroll(float dirCol, float dirRow)
+{
+	float length = sqrtf(dirCol * dirCol + dirRow * dirRow);
+	if (length < 0.001f)
+	{
+		return;
+	}
+	m_Stance = Stance::Strolling;
+	m_StrollCol = dirCol / length;
+	m_StrollRow = dirRow / length;
+	float screenX, screenY;
+	WorldGrid::IsoPosition(m_StrollCol, m_StrollRow, screenX, screenY);
+	m_Heading = atan2f(screenY, screenX);
+	m_Facing = (screenX < 0.f) ? -1.f : 1.f;
+	m_StrideX = cosf(m_Heading);
+	m_StrideY = sinf(m_Heading);
+}
+
+void PlayerActor::Perform(const ActorContext& ctx)
+{
+	m_Moving = (m_Stance == Stance::Strolling);
+	if (m_Moving)
+	{
+		// Straight on, through whatever is there - off the edge of the board.
+		float tiles = Tuning::Cutscene::kStrollSpeed * ctx.deltaTime;
+		float col, row, x, y;
+		WorldGrid::InverseIso(LocalX(), LocalY(), col, row);
+		WorldGrid::IsoPosition(col + m_StrollCol * tiles, row + m_StrollRow * tiles, x, y);
+		SetLocalPosition(x, y);
+		m_WalkPhase += tiles * kStrideRate;
+	}
+	m_GroundHeight = WorldGrid::GroundHeightAt(WorldX(), WorldY());
+	m_GroundInitialized = true;
+}
+
 void PlayerActor::OnUpdate(const ActorContext& ctx)
 {
 	ctx.status->Tick(ctx.deltaTime);
 	m_Time += ctx.deltaTime;
+
+	if (m_Stance != Stance::Free)
+	{
+		Perform(ctx);
+		return;
+	}
 
 	if (m_DodgeCooldown > 0.f)
 	{

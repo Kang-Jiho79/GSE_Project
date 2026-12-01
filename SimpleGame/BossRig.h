@@ -29,6 +29,7 @@ namespace BossRig
 		Cleave,    // Kinis: drawn back, then swept across
 		Lance,     // Kinis: the other hand raised and burning
 		Ring,      // Kinis: the gray swelling round him
+		Greet,     // a king: weapon put away, his right hand held out
 	};
 
 	struct Pose

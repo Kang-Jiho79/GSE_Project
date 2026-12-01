@@ -33,6 +33,29 @@ namespace Cutscenes
 		// The very end, one nation's pair left standing: they rise round him
 		// out of the white, check, and checkmate. Anchored at him.
 		CheckmateEnd,
+		// The endings, place by place (EndingReel).
+		EndSaviorKinera,
+		EndSaviorLimina,
+		EndSaviorLumen,
+		EndSaviorTenebrae,
+		EndSaviorWar,
+		EndAshKinera,
+		EndAshLumen,
+		EndAshTenebrae,
+		EndAshLimina,
+		EndAshBellum,
+		EndSchemeKinera,
+		EndSchemeThrone,
+		EndSchemeHunt,
+		EndSchemeBoard,
+		EndCheckmateBoard,
+		EndTrueRealm,
+		EndTrueLumen,
+		EndTrueTenebrae,
+		EndTrueTreuga,
+		EndTrueHome,
+		EndTrueLand,
+		EndTrueMeeting,
 
 		Count,
 	};
@@ -49,6 +72,10 @@ namespace Cutscenes
 		CueRestorePair, // the pieces gone: king and queen left fallen
 		CueCheckmateRise, // the pieces left standing close round him
 		CueCheckmateEnd,  // and that is the end
+		CueReelStep,      // an ending's stage: its next step - more arrive, pieces move
+		CueReelStroll,    // and he walks off
+		CueReelFall,      // he falls
+		CueReelVanish,    // he is gone from it
 	};
 
 	// Where the camera looks over the shot.
@@ -110,6 +137,11 @@ namespace Cutscenes
 
 		int portrait;     // Portrait, or NoPortrait
 		bool gray;        // the world drained of colour
+		bool dawn;        // the world lit as at daybreak (left out: no)
+		// How far drained of colour at its start and end, where not wholly (by
+		// gray): the gray lifting (left out: not at all).
+		float grayFrom;
+		float grayTo;
 	};
 
 	struct Script

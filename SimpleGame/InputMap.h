@@ -68,6 +68,8 @@ namespace InputMap
 	const int kToggleMonitor = GLFW_KEY_F4;
 	// Debug: the test cutscene, to see the camera, bars and washes at work.
 	const int kDebugCutscene = GLFW_KEY_F5;
+	// Debug: the endings told in the world, one each press in turn.
+	const int kDebugEnding = GLFW_KEY_F6;
 
 	// Moving between choices and through the log, besides W and S.
 	const int kMenuUp = GLFW_KEY_UP;

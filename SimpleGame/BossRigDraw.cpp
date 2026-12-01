@@ -247,9 +247,16 @@ namespace
 		{
 			arm = Lerp(arm, -2.9f, w);
 		}
+		else if (pose.move == Move::Greet)
+		{
+			arm = Lerp(arm, -1.35f, w);
+		}
 		body.SetUpper(BossRig::ArmR, arm);
 		body.SetUpper(BossRig::ArmL, body.pitch + step * 0.2f);
-		body.Set(BossRig::Weapon, body.Hand(arm), spear);
+		if (pose.move != Move::Greet)
+		{
+			body.Set(BossRig::Weapon, body.Hand(arm), spear);
+		}
 	}
 
 	void PoseNoctis(Body& body)
@@ -304,8 +311,15 @@ namespace
 			arm = Lerp(arm, -1.4f, pose.strike);
 			blade = Lerp(blade, 1.7f, pose.strike);
 		}
+		if (pose.move == Move::Greet)
+		{
+			arm = Lerp(-0.1f, -1.35f, w);
+		}
 		body.SetUpper(BossRig::ArmR, arm);
-		body.Set(BossRig::Weapon, body.Hand(arm), blade, across);
+		if (pose.move != Move::Greet)
+		{
+			body.Set(BossRig::Weapon, body.Hand(arm), blade, across);
+		}
 
 		// The off hand, raised and cupping a darkness while he works something.
 		bool casting = (pose.move == Move::Casting);

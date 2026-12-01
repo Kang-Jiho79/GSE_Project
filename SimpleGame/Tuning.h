@@ -1213,6 +1213,25 @@ namespace Tuning
 		const float kCaptionFade = 0.35f;
 		// Seconds F, Space or Enter must be held to skip.
 		const float kSkipHold = 1.f;
+		// The same, in an ending seen before.
+		const float kSkipSeen = 0.3f;
+		// In an ending's scenes: how fast he walks (tiles a second), and how
+		// large the god's hand is next to the god.
+		const float kStrollSpeed = 1.4f;
+		// Where a scene out in the wild stands, tiles down each axis from the
+		// waystone; how wide it is cleared of trees; and when the gray starts
+		// to lift in one.
+		const float kStageAside = 5.f;
+		const float kStageClearing = 8.f;
+		const float kTideDelay = 1.6f;
+		// The land coming back: how far the colour must reach (tiles) for the
+		// air to have turned with it.
+		const float kRestoreScreen = 12.f;
+		const float kReelHandScale = 1.5f;
+		// Daybreak: how much farther the light and the fog reach, and how far
+		// the fog turns toward the dawn's colour.
+		const float kDawnReach = 1.6f;
+		const float kDawnTint = 0.6f;
 		// Kept from harm while one plays, a little at a time.
 		const float kShield = 0.1f;
 		// The pale mark over a king asked about the collusion: pixels above

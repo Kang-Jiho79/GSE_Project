@@ -75,6 +75,12 @@ public:
 	int TakeConversation();
 	// An ending the story has reached (a Dialogue::EndingId), or -1. Taken once.
 	int TakeEnding();
+	// Begins telling an ending in the world; false if it has nothing to show
+	// there and is told in pages. seen: he has reached it before, and may
+	// pass it over quickly.
+	bool StartEnding(int ending, bool seen);
+	// An ending whose telling has just finished, or -1. Taken once.
+	int TakeReelEnd();
 	// The last fight is under way or over, or a cutscene is playing: nothing
 	// should be saved.
 	bool HoldsSave() const;
@@ -165,6 +171,11 @@ private:
 	// A boss of the god's pieces awake in a place, if any: its place.
 	int AwakeBossRegion();
 
+	// An ending's current place set out and its cutscene begun; and on to
+	// the next once that is over.
+	void StageSegment();
+	void UpdateReel();
+
 	void WaystoneTile(float& col, float& row) const;
 	void ArrivalPoint(int region, float& x, float& y) const;
 	// Where he gets up in a place: beside its altar if that is where he last
@@ -253,6 +264,18 @@ private:
 	float m_LiminaSeal[4][4] = {};
 
 	Cutscene m_Cutscene;
+	// An ending being told: which, how far along, and the middle of the place
+	// it is in. m_Ended holds from its start until he sets out again - nothing
+	// is saved meanwhile.
+	bool m_Ended = false;
+	bool m_Staging = false;
+	bool m_ReelSeen = false;
+	bool m_ReelRestored = false; // its gray has lifted
+	int m_ReelEnding = 0;
+	int m_ReelIndex = 0;
+	int m_ReelDone = -1;
+	float m_ReelCol = 0.f;
+	float m_ReelRow = 0.f;
 	// Where the camera looks and how close: on him at no zoom, unless a
 	// cutscene has it. Settled each update, before anything is drawn.
 	float m_CamX = 0.f;

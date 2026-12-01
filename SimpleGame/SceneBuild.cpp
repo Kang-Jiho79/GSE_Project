@@ -2,6 +2,7 @@
 
 #include "stdafx.h"
 #include "SceneInternal.h"
+#include "Restoration.h"
 
 // Building the places he walks in: the one world and the places off it, where he arrives and rests, and starting or continuing a journey.
 
@@ -235,7 +236,11 @@ void Scene::BuildWorld()
 		std::unique_ptr<WaystoneActor> waystone(new WaystoneActor());
 		waystone->SetLocalPosition(x, y);
 		m_Graph.Spawn(std::move(waystone));
-		Npcs::Spawn(region, m_Progress, m_Settlements[region], m_Graph);
+		// Not in an ending's scene: it sets its own people.
+		if (!m_Staging)
+		{
+			Npcs::Spawn(region, m_Progress, m_Settlements[region], m_Graph);
+		}
 	}
 
 	m_InWorld = true;
@@ -304,10 +309,14 @@ void Scene::BuildIsolated(int region)
 	float x, y;
 	ArrivalPoint(region, x, y);
 	AddPlayer(x, y);
-	SpawnMonsters(region);
+	// An ending's scene is set with its own people; nothing else is set out.
+	if (!m_Staging)
+	{
+		SpawnMonsters(region);
+	}
 
 	// The king at the carpet's end, and the queen by the throne.
-	if (Regions::IsCastle(region))
+	if (Regions::IsCastle(region) && !m_Staging)
 	{
 		m_King = dynamic_cast<KingActor*>(Bosses::Spawn(region, m_Progress, m_Settlements[region], m_Graph));
 		m_AskedKing = AskedKing();
@@ -317,7 +326,10 @@ void Scene::BuildIsolated(int region)
 	m_InWorld = false;
 	m_Region = region;
 	m_Progress.visited[region] = true;
-	m_Events.Enter(region, m_Progress, m_Settlements[region], m_Graph, waystoneCol, waystoneRow);
+	if (!m_Staging)
+	{
+		m_Events.Enter(region, m_Progress, m_Settlements[region], m_Graph, waystoneCol, waystoneRow);
+	}
 	m_BannerTimer = kBannerTime;
 	m_PairRisen = PairRisen();
 	m_PairBroken = PairBroken();
@@ -325,6 +337,10 @@ void Scene::BuildIsolated(int region)
 
 void Scene::EnterRegion(int region)
 {
+	m_Ended = false;
+	m_Staging = false;
+	m_ReelDone = -1;
+	Restoration::Off();
 	m_Cutscene = Cutscene();
 	m_Intervening = false;
 	m_AtWaystone = false;

@@ -2,6 +2,7 @@
 
 #include "stdafx.h"
 #include "SceneInternal.h"
+#include "Restoration.h"
 
 // The scene: its accessors, the frame's context, and the update that moves the world on.
 
@@ -27,6 +28,39 @@ int Scene::CurrentRegion() const
 Regions::Atmosphere Scene::CurrentAtmosphere() const
 {
 	Regions::Atmosphere air = Regions::AtmosphereOf(m_Region);
+	float restored = Restoration::Progress();
+	if (restored > 0.f)
+	{
+		// The land come back: its colour full again, and its air with it.
+		const Palette::Color& fog = (Regions::Get(m_Region).style == Regions::Style::Light) ? Palette::kAirLight
+			: ((Regions::Get(m_Region).style == Regions::Style::Dark) ? Palette::kAirDark : Palette::kAirBetween);
+		air.fog.r += (fog.r - air.fog.r) * restored;
+		air.fog.g += (fog.g - air.fog.g) * restored;
+		air.fog.b += (fog.b - air.fog.b) * restored;
+		air.saturation += (1.15f - air.saturation) * restored;
+		air.tint.r += (1.f - air.tint.r) * restored;
+		air.tint.g += (1.f - air.tint.g) * restored;
+		air.tint.b += (1.f - air.tint.b) * restored;
+		air.lightRadius *= 1.f + 0.5f * restored;
+		air.fogStart *= 1.f + 0.4f * restored;
+		air.fogEnd *= 1.f + 0.4f * restored;
+	}
+	if (m_Cutscene.IsDawn())
+	{
+		// Daybreak: farther light, thinner and warmer fog.
+		const Palette::Color& dawn = Palette::kEndingTrueDawn;
+		air.fog.r += (dawn.r - air.fog.r) * Tuning::Cutscene::kDawnTint;
+		air.fog.g += (dawn.g - air.fog.g) * Tuning::Cutscene::kDawnTint;
+		air.fog.b += (dawn.b - air.fog.b) * Tuning::Cutscene::kDawnTint;
+		air.lightRadius *= Tuning::Cutscene::kDawnReach;
+		air.fogStart *= Tuning::Cutscene::kDawnReach;
+		air.fogEnd *= Tuning::Cutscene::kDawnReach;
+		return air;
+	}
+	if (restored > 0.f)
+	{
+		return air;
+	}
 	if (!m_InWorld || m_Player == nullptr)
 	{
 		return air;
@@ -110,7 +144,7 @@ int Scene::TakeEnding()
 
 bool Scene::HoldsSave() const
 {
-	return m_Events.HoldsSave() || m_Cutscene.IsPlaying();
+	return m_Events.HoldsSave() || m_Cutscene.IsPlaying() || m_Ended;
 }
 
 ActorContext Scene::MakeContext(float deltaTime, PlayerStatus& status)
@@ -147,6 +181,17 @@ void Scene::Update(const InputState& input, float deltaTime, PlayerStatus& statu
 	for (int cue = m_Cutscene.TakeCue(); cue != Cutscenes::NoCue; cue = m_Cutscene.TakeCue())
 	{
 		PlayCue(cue, status);
+	}
+	// An ending being told: only its camera and its people move.
+	if (m_Staging)
+	{
+		status.GrantInvuln(Tuning::Cutscene::kShield);
+		UpdateReel();
+		SettleCamera();
+		ActorContext staged = MakeContext(deltaTime * m_Cutscene.TimeScale(), status);
+		m_Graph.Update(staged);
+		SettleCamera();
+		return;
 	}
 	// Under the white, the old battlefield is built and he comes to there.
 	if (m_Intervening)

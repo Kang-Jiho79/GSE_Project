@@ -27,6 +27,8 @@ namespace
 
 	// The sword in the ground: crouched over it.
 	const float kPlantSquash = 0.82f;
+	// Sitting, in an ending's last scene.
+	const float kSitSquash = 0.7f;
 
 	// Arms as limbs from shoulder to hand, wide at the shoulder.
 	const float kShoulderWidth = 5.f;
@@ -195,6 +197,10 @@ namespace
 
 void PlayerActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 {
+	if (m_Hidden)
+	{
+		return;
+	}
 	float x, y;
 	ctx.ToScreen(WorldX(), WorldY(), x, y);
 
@@ -326,7 +332,15 @@ void PlayerActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 		bob = 0.f;
 	}
 
-	if (ctx.status->health <= 0.f)
+	if (m_Stance == Stance::Sitting)
+	{
+		squash = kSitSquash;
+		swing = 0.f;
+		leftLift = 0.f;
+		rightLift = 0.f;
+	}
+
+	if (ctx.status->health <= 0.f || m_Stance == Stance::Fallen)
 	{
 		squash = 1.f - kFallSquash;
 		lean = m_Facing * kFallLean;

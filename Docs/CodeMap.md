@@ -29,12 +29,15 @@ SimpleGame/
 │  │   ├─ SceneRegions.cpp   가까워지면 몬스터·보스를 놓고 멀어지면 치움(`UpdatePlaces`/`Activate`/`Deactivate`/`RefillAll`), 봉쇄(`UpdateSeals`), `SpawnMonsters`
 │  │   ├─ SceneInteract.cpp  `AvailableInteraction`, 문·신전·대화·결투·이동 시작, 암전(`UpdateFade`/`FadeTimes`)
 │  │   ├─ SceneCutscene.cpp  컷신 재생, 필살기 시작(`BeginLimit`), 카메라(`SettleCamera`), 컷신 신호(`PlayCue`)
+│  │   ├─ SceneEnding.cpp    엔딩을 인게임으로 들려줌(`StartEnding`/`StageSegment`/`UpdateReel`)
 │  │   ├─ SceneRender.cpp    `Render`, `RenderText`(이름 배너·목표·왕의 말), `DrawFade`, `DrawErosionTint`
 │  │   ├─ SceneMinimap.cpp   미니맵(`RenderMinimap`), 보스 막대(`RenderBossBar`)
 │  │   └─ SceneMonitor.cpp   모니터 스냅숏(`WriteSnapshot`)
 │  ├─ DrawList             깊이 정렬 큐 + 박스·테이퍼 박스·바닥 고리/띠·그림자·발광 도형, 안개, 재질 상태(SetGlow/SetFigure/SetFlash)
 │  ├─ Impact               히트 스톱, 화면 흔들림
 │  ├─ Cutscene, Cutscenes  컷신 재생기(컷마다 카메라 위치·줌, 레터박스, 검게/하얗게 번짐, 자막, 세계 시간 그대로/느리게/멈춤, 신호(cue)·대화 대기, F·Space·Enter 1초 눌러 넘기기)와 컷신 데이터 표(시험, 신의 개입, 필살기 컷인 3종). 컷마다 얼굴 띠(`portrait`)·흑백(`gray`)도 지정. 기준점은 웨이스톤 또는 지정한 지점(`Scene::PlayCutscene(id, x, y)`)
+│  ├─ EndingReel, ReelActor  엔딩 5종의 장면 순서 표(지역·컷신·세울 것·주인공 걷기/앉기)와 배치(`Set`/`Arrive`). `ReelActor`는 장면 전용 배우(소품·킹/퀸 말·무릎 꿇은 왕·흰 표식·졸병·신의 손, `Step`에 맞춰 움직임). 끝나면 `EndingScreen` 결말 카드
+│  ├─ Restoration          엔딩에서 잿빛이 걷힌 땅: 퍼진 범위와 타일의 빛/어둠 판정. `TerrainActor`·`PropsActor`·`CurrentAtmosphere`가 읽음
 │  ├─ WorldGrid            아이소 좌표 변환, 노이즈 지형, 높이. 지금 맵의 크기·시드, 지역 격자(SetZones/ZoneAt — 지역 밖은 걸을 수도 쏠 수도 없음, 지형 단계는 지역별), 건물 충돌(AddBlocker / RemoveBlocker / Move — 이미 무언가에 끼어 있으면 자유롭게 빠져나옴)
 │  ├─ Regions              지역 35곳(이름 있는 21곳 + 새 마을 5곳 + 이름 없는 판 9곳) + 신의 영역(지도에 없음, IsOffMap)의 표(크기·지형·몬스터·격자 위치·신전·볼거리 Feature), 지역별 분위기(AtmosphereOf). 월드 배치(5×7 격자, 60타일 판을 맞붙임, 잿빛 지대 둘레만 막힘): Center/Bounds/DistanceOutside, 타일 → 지역(RegionAt), 이어짐(AreLinked = 맞닿고 막히지 않음), 월드맵 위치(MapPosition)
 │  ├─ Settlement           마을·수도 배치 생성 (광장, 신전·제단, 게시판, 집, 수도의 성문 탑·거리·대신전·성·카펫·성 문)

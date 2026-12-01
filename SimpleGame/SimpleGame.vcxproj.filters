@@ -297,6 +297,15 @@
     <ClInclude Include="SceneInternal.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="Restoration.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="ReelActor.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="EndingReel.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="GodModel.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -594,6 +603,18 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="SceneMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Restoration.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="ReelActor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="EndingReel.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneEnding.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="GodModel.cpp">

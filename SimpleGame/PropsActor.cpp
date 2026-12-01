@@ -5,6 +5,7 @@
 #include "Props.h"
 #include "Models.h"
 #include "Regions.h"
+#include "Restoration.h"
 #include "Tuning.h"
 #include <algorithm>
 #include <cmath>
@@ -103,6 +104,11 @@ namespace
 	// 0 the light's land, 1 the dark's, 2 anyone else's: the gray's.
 	int LandAt(int col, int row)
 	{
+		// Come back from the gray, it is whoever's it has come back to.
+		if (Restoration::Amount(col, row) > 0.5f)
+		{
+			return Restoration::IsLight(col, row) ? 0 : 1;
+		}
 		int zone = WorldGrid::ZoneAt(col, row);
 		if (zone < 0 || zone >= Regions::Count)
 		{
@@ -184,6 +190,15 @@ namespace
 	int TreeMesh(int col, int row, int variant)
 	{
 		const PropMeshes& meshes = Meshes();
+		// Living again where the land has come back.
+		if (Restoration::Amount(col, row) > 0.5f)
+		{
+			int living = Restoration::IsLight(col, row) ? meshes.lightTree : meshes.darkTree;
+			if (living >= 0)
+			{
+				return living;
+			}
+		}
 		int zone = WorldGrid::ZoneAt(col, row);
 		if (zone >= 0 && zone < Regions::Count)
 		{

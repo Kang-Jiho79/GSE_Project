@@ -2,6 +2,8 @@
 
 #include "stdafx.h"
 #include "SceneInternal.h"
+#include "EndingReel.h"
+#include "ReelActor.h"
 
 // Cutscenes and the camera, the specials' cut-ins, and what a shot asks the story to do.
 
@@ -58,7 +60,7 @@ bool Scene::BeginLimit(PlayerStatus& status, float aimX, float aimY)
 
 float Scene::Desaturation() const
 {
-	return m_Cutscene.IsGray() ? 1.f : 0.f;
+	return m_Cutscene.Gray();
 }
 
 bool Scene::IsInCutscene() const
@@ -160,6 +162,43 @@ void Scene::PlayCue(int cue, PlayerStatus& status)
 	case Cutscenes::CueCheckmateEnd:
 	{
 		m_Events.EndInCheckmate();
+		break;
+	}
+	case Cutscenes::CueReelStep:
+	{
+		if (m_Staging)
+		{
+			EndingReel::Arrive(EndingReel::Get(m_ReelEnding, m_ReelIndex).stage, m_Graph, m_ReelCol, m_ReelRow);
+			m_Graph.ForEach<ReelActor>([](ReelActor& actor)
+			{
+				actor.Step();
+			});
+		}
+		break;
+	}
+	case Cutscenes::CueReelStroll:
+	{
+		if (m_Staging)
+		{
+			const EndingReel::Segment& segment = EndingReel::Get(m_ReelEnding, m_ReelIndex);
+			m_Player->Stroll(segment.walkCol, segment.walkRow);
+		}
+		break;
+	}
+	case Cutscenes::CueReelFall:
+	{
+		if (m_Staging)
+		{
+			m_Player->Fall();
+		}
+		break;
+	}
+	case Cutscenes::CueReelVanish:
+	{
+		if (m_Staging)
+		{
+			m_Player->SetHidden(true);
+		}
 		break;
 	}
 	default:

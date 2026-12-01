@@ -47,6 +47,11 @@ public:
 	// Which of NpcLooks he is made of as a model, by id; one not found leaves
 	// the look his kind and people give him.
 	void SetLook(const char* id);
+	// Stands facing this way (radians, 0 = down the rows) and does not turn:
+	// someone placed in a scene.
+	void Hold(float yaw);
+	// Walks from here to a world point over this long, facing the way.
+	void March(float x, float y, float seconds);
 
 protected:
 	void OnUpdate(const ActorContext& ctx) override;
@@ -67,5 +72,13 @@ private:
 	// The model's look, and which way it is turned (radians, 0 = down the rows).
 	int m_Look = -1;
 	float m_Yaw = 0.7853982f;
+	bool m_Held = false;
+	// A walk under way: from where, to where, how long, and how far in.
+	float m_MarchFromX = 0.f;
+	float m_MarchFromY = 0.f;
+	float m_MarchToX = 0.f;
+	float m_MarchToY = 0.f;
+	float m_MarchSeconds = 0.f;
+	float m_MarchTime = 0.f;
 	float m_Time = 0.f;
 };

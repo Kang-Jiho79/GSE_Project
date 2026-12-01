@@ -19,7 +19,10 @@ class Cutscene
 public:
 	// anchorX/Y: the world point shot offsets are measured from. startX/Y:
 	// where the camera is now, so the first shot eases from there.
-	void Play(int id, float anchorX, float anchorY, float startX, float startY);
+	// skipHold: seconds the skip must be held (0: the usual).
+	void Play(int id, float anchorX, float anchorY, float startX, float startY, float skipHold = 0.f);
+	// Whether the last one played was skipped ahead in.
+	bool WasSkipped() const;
 	bool IsPlaying() const;
 
 	// Real seconds, not world time: a stopped world does not stop the camera.
@@ -32,7 +35,10 @@ public:
 	// What the world's time is multiplied by under the current shot.
 	float TimeScale() const;
 	// Whether the current shot drains the world of colour.
-	bool IsGray() const;
+	// How far the world is drained of colour now, 0..1.
+	float Gray() const;
+	// Whether it lights the world as at daybreak.
+	bool IsDawn() const;
 
 	// Cues and a conversation the shots have begun, each taken once; -1 when
 	// there are none left.
@@ -73,6 +79,8 @@ private:
 	float m_Letterbox = 0.f; // 0..1, easing in and out
 	float m_PortraitTime = 0.f; // real seconds the eyes have been showing
 	float m_SkipHeld = 0.f;  // seconds the skip has been held
+	float m_SkipNeeded = 1.f; // how long it must be
+	bool m_Skipped = false;
 
 	std::vector<int> m_Cues;
 	int m_Conversation = -1;

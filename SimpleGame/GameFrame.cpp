@@ -13,6 +13,12 @@ but WITHOUT ANY WARRANTY.
 
 // One frame: the world and its screens drawn, and the game updated.
 
+namespace
+{
+	// Whether the ending being told in the world is a new one, for its card.
+	bool s_FirstEnding = false;
+}
+
 void RenderScene(void)
 {
 	g_Renderer->ResetCounts();
@@ -143,7 +149,19 @@ void Idle(void)
 		{
 			bool firstTime = !SaveGame::HasSeenEnding(ending);
 			SaveGame::RecordEnding(ending);
-			g_Ending.Open(ending, firstTime);
+			// Told in the world, and its card after.
+			s_FirstEnding = firstTime;
+			if (!g_Scene.StartEnding(ending, !firstTime))
+			{
+				g_Ending.Open(ending, firstTime, g_Progress);
+			}
+			ResetInput();
+			interact = false;
+		}
+		int told = g_Scene.TakeReelEnd();
+		if (told >= 0)
+		{
+			g_Ending.Open(told, s_FirstEnding, g_Progress);
 			ResetInput();
 			interact = false;
 		}

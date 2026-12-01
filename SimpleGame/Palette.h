@@ -94,6 +94,14 @@ namespace Palette
 	const Color kEndingSchemeBack = { 0.018f, 0.016f, 0.024f };
 	const Color kEndingSchemeName = { 0.50f, 0.46f, 0.60f };
 	const Color kEndingTrueBack = { 0.030f, 0.030f, 0.036f };
+	// The land come back from the gray: what its ground is, as a share over
+	// the gray's shade, and the air over it - the light's, the dark's, and
+	// where the two meet.
+	const Color kLandLight = { 2.7f, 2.2f, 1.05f };
+	const Color kLandDark = { 1.15f, 0.8f, 2.5f };
+	const Color kAirLight = { 0.17f, 0.13f, 0.07f };
+	const Color kAirDark = { 0.07f, 0.045f, 0.15f };
+	const Color kAirBetween = { 0.10f, 0.08f, 0.10f };
 	const Color kEndingTrueDawn = { 0.20f, 0.17f, 0.14f };
 	const Color kEndingTrueName = { 0.96f, 0.90f, 0.78f };
 	const Color kEndingCheckmateBack = { 0.020f, 0.020f, 0.026f };

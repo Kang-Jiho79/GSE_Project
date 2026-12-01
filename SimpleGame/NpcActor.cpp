@@ -122,6 +122,26 @@ NpcActor::NpcActor(Kind kind, Regions::Style style, int conversation)
 	m_Look = NpcLooks::Find(DefaultLook(kind, style));
 }
 
+void NpcActor::Hold(float yaw)
+{
+	m_Held = true;
+	m_Yaw = yaw;
+}
+
+void NpcActor::March(float x, float y, float seconds)
+{
+	m_Held = true;
+	m_MarchFromX = LocalX();
+	m_MarchFromY = LocalY();
+	m_MarchToX = x;
+	m_MarchToY = y;
+	m_MarchSeconds = seconds;
+	m_MarchTime = 0.f;
+	float dc, dr;
+	WorldGrid::InverseIso(x - m_MarchFromX, y - m_MarchFromY, dc, dr);
+	m_Yaw = atan2f(dc, dr);
+}
+
 void NpcActor::SetLook(const char* id)
 {
 	int look = NpcLooks::Find(id);
@@ -165,6 +185,14 @@ void NpcActor::OnUpdate(const ActorContext& ctx)
 {
 	m_Time += ctx.deltaTime;
 
+	if (m_MarchSeconds > 0.f && m_MarchTime < m_MarchSeconds)
+	{
+		m_MarchTime += ctx.deltaTime;
+		float t = (m_MarchTime < m_MarchSeconds) ? m_MarchTime / m_MarchSeconds : 1.f;
+		SetLocalPosition(m_MarchFromX + (m_MarchToX - m_MarchFromX) * t,
+			m_MarchFromY + (m_MarchToY - m_MarchFromY) * t);
+	}
+
 	// A lost lantern is gone once it has been found.
 	if (m_Kind == Kind::Lantern && ctx.progress != nullptr
 		&& Quests::StageOf(*ctx.progress, Quests::LostLantern) != Quests::Active)
@@ -202,7 +230,7 @@ void NpcActor::OnUpdate(const ActorContext& ctx)
 		m_Facing = (ctx.playerX < WorldX()) ? -1.f : 1.f;
 	}
 	// The model turns toward him by the shorter way, at its own speed.
-	if (dc * dc + dr * dr <= kNoticeRange * kNoticeRange && dc * dc + dr * dr > 0.01f)
+	if (!m_Held && dc * dc + dr * dr <= kNoticeRange * kNoticeRange && dc * dc + dr * dr > 0.01f)
 	{
 		const float kPi = 3.14159265f;
 		float turn = atan2f(dc, dr) - m_Yaw;

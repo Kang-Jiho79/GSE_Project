@@ -56,8 +56,10 @@ namespace
 	const float kSkipMargin = 40.f;
 }
 
-void Cutscene::Play(int id, float anchorX, float anchorY, float startX, float startY)
+void Cutscene::Play(int id, float anchorX, float anchorY, float startX, float startY, float skipHold)
 {
+	m_SkipNeeded = (skipHold > 0.f) ? skipHold : Tuning::Cutscene::kSkipHold;
+	m_Skipped = false;
 	m_Script = &Cutscenes::Get(id);
 	m_Playing = m_Script->count > 0;
 	m_AnchorX = anchorX;
@@ -152,8 +154,14 @@ void Cutscene::BeginShot(int index)
 	}
 }
 
+bool Cutscene::WasSkipped() const
+{
+	return m_Skipped;
+}
+
 void Cutscene::SkipAhead()
 {
+	m_Skipped = true;
 	for (int i = m_Index + 1; i < m_Script->count; i++)
 	{
 		const Cutscenes::Shot& shot = m_Script->shots[i];
@@ -183,7 +191,7 @@ void Cutscene::Update(float deltaTime, float playerX, float playerY, bool skipHe
 	m_PlayerY = playerY;
 
 	m_SkipHeld = skipHeld ? m_SkipHeld + deltaTime : 0.f;
-	if (m_SkipHeld >= Tuning::Cutscene::kSkipHold)
+	if (m_SkipHeld >= m_SkipNeeded)
 	{
 		m_SkipHeld = 0.f;
 		SkipAhead();
@@ -268,9 +276,23 @@ float Cutscene::TimeScale() const
 	}
 }
 
-bool Cutscene::IsGray() const
+float Cutscene::Gray() const
 {
-	return m_Playing && Current().gray;
+	if (!m_Playing)
+	{
+		return 0.f;
+	}
+	const Cutscenes::Shot& shot = Current();
+	if (shot.gray)
+	{
+		return 1.f;
+	}
+	return shot.grayFrom + (shot.grayTo - shot.grayFrom) * Clamp01(m_ShotTime / shot.seconds);
+}
+
+bool Cutscene::IsDawn() const
+{
+	return m_Playing && Current().dawn;
 }
 
 int Cutscene::TakeCue()
@@ -323,7 +345,7 @@ void Cutscene::Render(Renderer* renderer, int windowSizeX, int windowSizeY) cons
 
 	if (m_SkipHeld > 0.f)
 	{
-		float share = Clamp01(m_SkipHeld / Tuning::Cutscene::kSkipHold);
+		float share = Clamp01(m_SkipHeld / m_SkipNeeded);
 		float right = windowSizeX / 2.f - kSkipMargin;
 		float y = -windowSizeY / 2.f + kSkipMargin;
 		renderer->DrawSolidRect(right - kSkipBarWidth / 2.f, y, kSkipBarWidth, kSkipBarHeight,

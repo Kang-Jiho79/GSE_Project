@@ -4,6 +4,7 @@
 #include "WorldGrid.h"
 #include "Palette.h"
 #include "Tuning.h"
+#include "Restoration.h"
 #include <algorithm>
 #include <cmath>
 
@@ -72,6 +73,19 @@ void TerrainActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			// Everything is gray; only the grain and the lighting vary.
 			float grain = (WorldGrid::Hash(col, row) % 100) / 100.f * 0.04f;
 			float shade = 0.17f + grain + elevation * 0.0016f;
+			// What the shade is multiplied by: the gray's own cast - or, as the
+			// land comes back, the colour of whoever holds it.
+			float tintR = 1.f;
+			float tintG = 0.98f;
+			float tintB = 1.07f;
+			float restored = Restoration::Amount(col, row);
+			if (restored > 0.f)
+			{
+				const Palette::Color& land = Restoration::IsLight(col, row) ? Palette::kLandLight : Palette::kLandDark;
+				tintR += (land.r - tintR) * restored;
+				tintG += (land.g - tintG) * restored;
+				tintB += (land.b - tintB) * restored;
+			}
 
 			// A wall is only drawn where the neighbour that way sits lower, so
 			// flat ground costs nothing and only the cliffs show thickness.
@@ -82,8 +96,8 @@ void TerrainActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 					x + WorldGrid::kTileWidth / 4.f, topY - WorldGrid::kTileHeight / 4.f - rightDrop / 2.f,
 					WorldGrid::kTileWidth / 2.f, WorldGrid::kTileHeight / 2.f,
 					0.f, rightDrop,
-					shade * SurfaceLight::kRight, shade * SurfaceLight::kRight * 0.98f,
-					shade * SurfaceLight::kRight * 1.08f, 1.f);
+					shade * SurfaceLight::kRight * tintR, shade * SurfaceLight::kRight * tintG,
+					shade * SurfaceLight::kRight * tintB, 1.f);
 			}
 
 			float leftDrop = elevation - WorldGrid::Elevation(col, row + 1);
@@ -93,8 +107,8 @@ void TerrainActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 					x - WorldGrid::kTileWidth / 4.f, topY - WorldGrid::kTileHeight / 4.f - leftDrop / 2.f,
 					WorldGrid::kTileWidth / 2.f, -WorldGrid::kTileHeight / 2.f,
 					0.f, leftDrop,
-					shade * SurfaceLight::kLeft, shade * SurfaceLight::kLeft * 0.98f,
-					shade * SurfaceLight::kLeft * 1.08f, 1.f);
+					shade * SurfaceLight::kLeft * tintR, shade * SurfaceLight::kLeft * tintG,
+					shade * SurfaceLight::kLeft * tintB, 1.f);
 			}
 
 			// Level ground lies under everything standing. A tile on a cliff's
@@ -137,8 +151,8 @@ void TerrainActor::OnDraw(DrawList& out, const ActorContext& ctx) const
 			}
 
 			out.AddDiamond(depth, x, topY, WorldGrid::kTileWidth - 1.f, WorldGrid::kTileHeight - 1.f,
-				shade * SurfaceLight::kTop, shade * SurfaceLight::kTop * 0.98f,
-				shade * SurfaceLight::kTop * 1.06f, 1.f);
+				shade * SurfaceLight::kTop * tintR, shade * SurfaceLight::kTop * tintG,
+				shade * SurfaceLight::kTop * tintB, 1.f);
 			out.SetGround(false);
 		}
 	}

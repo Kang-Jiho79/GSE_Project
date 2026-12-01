@@ -543,6 +543,19 @@ void SpecialKeyInput(int key, int x, int y)
 		}
 		break;
 	}
+	case InputMap::kDebugEnding:
+	{
+		// Nothing is saved or recorded; it ends at the title, and the
+		// journey goes on from its last save.
+		if (!IsOverlayOpen() && !g_Scene.IsInCutscene())
+		{
+			static int next = 0;
+			g_Scene.StartEnding(next % Dialogue::EndingCount, false);
+			next++;
+			ResetInput();
+		}
+		break;
+	}
 	case InputMap::kRunKeyLeft:
 	case InputMap::kRunKeyRight:
 	{
